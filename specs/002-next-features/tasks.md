@@ -170,9 +170,9 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 **Independent Test**: With `icicles` on, light and dark pages each show contrasting icicles; no animation under reduced motion; clicks pass through.
 
-- [ ] T050 [P] [US5] Test `<Icicles />`: one icicle per ~28 px (density), lengths stable across re-renders (seeded), `aria-hidden`, `pointer-events: none`, the colour prop overrides auto, reduced motion disables the glint, in tests/icicles.test.tsx
-- [ ] T051 [US5] Implement `<Icicles density? maxLength? color? />` as one SVG with a gradient from `paletteAtPoints` in src/react/Icicles.tsx
-- [ ] T052 [US5] Add the `icicles` prop (default false) to src/react/LetItSnow.tsx, export `Icicles` from src/index.ts, and document it in README.md
+- [X] T050 [P] [US5] Test `<Icicles />`: one icicle per ~28 px (density), lengths stable across re-renders (seeded), `aria-hidden`, `pointer-events: none`, the colour prop overrides auto, reduced motion disables the glint, in tests/icicles.test.tsx
+- [X] T051 [US5] Implement `<Icicles density? maxLength? color? />` as one SVG with a gradient from `paletteAtPoints` in src/react/Icicles.tsx
+- [X] T052 [US5] Add the `icicles` prop (default false) to src/react/LetItSnow.tsx, export `Icicles` from src/index.ts, and document it in README.md
 
 ---
 

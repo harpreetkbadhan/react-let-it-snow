@@ -12,6 +12,8 @@ export { Fireworks } from "./react/Fireworks";
 export type { FireworksProps } from "./react/Fireworks";
 export { FireworksEngine, DEFAULT_FIREWORK_COLORS } from "./engine/fireworks";
 export type { FireworksOptions } from "./engine/fireworks";
+export { Icicles } from "./react/Icicles";
+export type { IciclesProps } from "./react/Icicles";
 export { Countdown } from "./react/Countdown";
 export type { CountdownPosition, CountdownProps } from "./react/Countdown";
 export { countdownText, daysUntilChristmas, DEFAULT_COUNTDOWN_TEXTS } from "./react/christmasDate";

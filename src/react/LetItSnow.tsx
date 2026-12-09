@@ -6,6 +6,8 @@ import { SnowControls } from "./SnowControls";
 import { Countdown } from "./Countdown";
 import type { CountdownProps } from "./Countdown";
 import { Fireworks } from "./Fireworks";
+import { Icicles } from "./Icicles";
+import type { IciclesProps } from "./Icicles";
 import { SantaSleigh } from "./SantaSleigh";
 import type { SantaSleighProps } from "./SantaSleigh";
 import { SnowMenu } from "./SnowMenu";
@@ -50,6 +52,8 @@ export interface LetItSnowProps extends SnowfallProps {
    * 31 December and 1 January.
    */
   season?: Season;
+  /** A row of icicles along the top edge. false (default), true, or Icicles props. */
+  icicles?: boolean | IciclesProps;
   /** A small "🎄 16 days to Christmas" badge. false (default), true, or Countdown props. */
   countdown?: boolean | CountdownProps;
   /** Receives the controls (pause, gust, melt…) once the snow has started; null when it stops. */
@@ -99,6 +103,7 @@ export function LetItSnow({
   menu,
   santa = true,
   countdown = false,
+  icicles = false,
   pileSelector = AUTO_PILE_SELECTOR,
   controlsRef,
   ...snowProps
@@ -126,6 +131,7 @@ export function LetItSnow({
 
   return (
     <SnowProvider>
+      {icicles && <Icicles {...(icicles === true ? {} : icicles)} />}
       {santa && <SantaSleigh {...(santa === true ? {} : santa)} />}
       {lights && <ChristmasLights {...(lights === true ? {} : lights)} />}
       <Snowfall pileSelector={pileSelector} {...snowProps} />

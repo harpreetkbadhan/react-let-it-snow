@@ -38,7 +38,7 @@ components** with Preact bundled in (only in that file), so there's one source o
 
 **Performance Goals**: 60 fps with snow + sleigh + presents; fireworks ≤ 400 live particles.
 
-**Constraints**: npm package ≤ 20 kB gzipped total; site using no new decorations grows ≤ 1 kB; `snow.global.js` ≤ 25 kB gzipped; zero runtime deps in the npm package.
+**Constraints**: npm package ≤ 20 kB minified + gzipped (as sites ship it; measured by scripts/check-size.mjs); site using no new decorations grows ≤ 1 kB; `snow.global.js` ≤ 25 kB gzipped; zero runtime deps in the npm package.
 
 **Scale/Scope**: ~10 new source modules, 6 new public components/functions, 2 workflows, 1 CDN bundle.
 

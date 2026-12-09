@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -21,7 +22,7 @@ describe("size check", () => {
 
   it("passes under budget, fails over it, and skips optional missing files", () => {
     writeFileSync(join(dir, "small.js"), "x".repeat(100));
-    writeFileSync(join(dir, "big.js"), random(20000));
+    writeFileSync(join(dir, "big.js"), `export const s = ${JSON.stringify(random(20000))};`);
     const res = checkBudgets([
       { file: join(dir, "small.js"), maxKb: 1 },
       { file: join(dir, "big.js"), maxKb: 1 },

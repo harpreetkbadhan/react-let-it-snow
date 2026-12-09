@@ -67,6 +67,7 @@ light sites.
 | `season` | `"always"` | `"december"` or `"winter"` (Dec–Feb) to switch it on only then; `"new-year"` = snow as usual, **fireworks on 31 Dec – 1 Jan** |
 | `lights` | `false` | `true` to add twinkling lights along the top, or [ChristmasLights props](#christmaslights) |
 | `controls` | `"menu"` | `"menu"` = one small ❄ button in a corner; `"bar"` = the full row of buttons; `false` = none |
+| `icicles` | `false` | `true` hangs a row of icicles along the top edge, coloured to match the page; or `{ density, maxLength, color }` |
 | `countdown` | `false` | `true` shows a small "🎄 16 days to Christmas" badge (Merry Christmas! on 24–26 Dec); or [Countdown props](#countdown) |
 | `santa` | `true` | Santa's sleigh flies across every 5–10 s. `false` to hide, or [SantaSleigh props](#santasleigh) |
 | `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`) |
@@ -292,7 +293,7 @@ A small badge counting the days to 25 December in the visitor's own time zone. I
 <LetItSnow countdown={{ texts: { days: "Noch {n} Tage bis Weihnachten", greeting: "Frohe Weihnachten!" } }} />
 ```
 
-Script tag: `data-countdown="true"`. Helpers `daysUntilChristmas(date)` and `countdownText(date, texts)` are exported too.
+Script tag: `data-countdown="true"`, `data-icicles="true"`. Helpers `daysUntilChristmas(date)` and `countdownText(date, texts)` are exported too.
 
 ## New Year fireworks
 
