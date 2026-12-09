@@ -42,9 +42,9 @@ Pool: ≤ 400 particles; excess bursts are skipped, not queued.
 | Field | Type | Constraint |
 |-------|------|------------|
 | today | local calendar date | from `new Date()` at render, refreshed at local midnight |
-| daysLeft | integer ≥ 0 | whole calendar days to 25 Dec (this year, or next if after 26 Dec) |
+| daysLeft | integer ≥ 0 | whole calendar days to 25 Dec (this year, or next year from 26 Dec) |
 | mode | "countdown" \| "greeting" | greeting on 24–26 Dec |
-| texts | { days, one, greeting } | `{n}` replaced with daysLeft |
+| texts | { days, greeting } | `{n}` replaced with daysLeft (no singular form needed: 1 day left is 24 Dec, which shows the greeting) |
 | dismissed | boolean | in memory only |
 
 ## Season (extended)

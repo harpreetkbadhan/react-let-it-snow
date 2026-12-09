@@ -3,6 +3,8 @@ import { ChristmasLights } from "./ChristmasLights";
 import type { ChristmasLightsProps } from "./ChristmasLights";
 import { SnowProvider } from "./context";
 import { SnowControls } from "./SnowControls";
+import { Countdown } from "./Countdown";
+import type { CountdownProps } from "./Countdown";
 import { SantaSleigh } from "./SantaSleigh";
 import type { SantaSleighProps } from "./SantaSleigh";
 import { SnowMenu } from "./SnowMenu";
@@ -44,6 +46,8 @@ export interface LetItSnowProps extends SnowfallProps {
   santa?: boolean | SantaSleighProps;
   /** When to show it. Default "always". */
   season?: Season;
+  /** A small "🎄 16 days to Christmas" badge. false (default), true, or Countdown props. */
+  countdown?: boolean | CountdownProps;
   /** Receives the controls (pause, gust, melt…) once the snow has started; null when it stops. */
   controlsRef?: { current: SnowControlsApi | null };
 }
@@ -90,6 +94,7 @@ export function LetItSnow({
   season = "always",
   menu,
   santa = true,
+  countdown = false,
   pileSelector = AUTO_PILE_SELECTOR,
   controlsRef,
   ...snowProps
@@ -108,6 +113,7 @@ export function LetItSnow({
       {(controls === true || controls === "menu") && <SnowMenu {...menu} />}
       {controls === "bar" && <SnowControls />}
       {typeof controls === "object" && <SnowControls {...controls} />}
+      {countdown && <Countdown {...(countdown === true ? {} : countdown)} />}
       {controlsRef && <ControlsBridge target={controlsRef} />}
     </SnowProvider>
   );

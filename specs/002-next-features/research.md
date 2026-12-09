@@ -26,7 +26,7 @@
 
 ## R5. Countdown (US4)
 
-- **Decision**: Pure `daysUntilChristmas(now)` using local calendar dates (no time-of-day maths, avoids DST bugs): count from today's local date to 25 Dec of this year (or next year after the 26th). 24–26 Dec → greeting. Text via templates `{ days: "🎄 {n} days to Christmas", one: "🎄 1 day to Christmas", greeting: "Merry Christmas!" }`. Dismiss = component state (no storage, per constitution).
+- **Decision**: Pure `daysUntilChristmas(now)` using local calendar dates (no time-of-day maths, avoids DST bugs): count from today's local date to 25 Dec of this year (or next year after the 26th). 24–26 Dec → greeting. Text via templates `{ days: "🎄 {n} days to Christmas", greeting: "Merry Christmas!" }` (no singular: 1 day left falls on 24 Dec, already greeting). Dismiss = component state (no storage, per constitution).
 - **Alternatives**: `Intl.RelativeTimeFormat` (doesn't give "days to X" phrasing; can be used by owners via custom text).
 
 ## R6. Icicles (US5)

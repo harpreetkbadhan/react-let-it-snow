@@ -67,6 +67,7 @@ light sites.
 | `season` | `"always"` | `"december"` or `"winter"` (Dec–Feb) to switch it on only then |
 | `lights` | `false` | `true` to add twinkling lights along the top, or [ChristmasLights props](#christmaslights) |
 | `controls` | `"menu"` | `"menu"` = one small ❄ button in a corner; `"bar"` = the full row of buttons; `false` = none |
+| `countdown` | `false` | `true` shows a small "🎄 16 days to Christmas" badge (Merry Christmas! on 24–26 Dec); or [Countdown props](#countdown) |
 | `santa` | `true` | Santa's sleigh flies across every 5–10 s. `false` to hide, or [SantaSleigh props](#santasleigh) |
 | `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`) |
 | …and every [`<Snowfall>` option](#snowfall-options) | | e.g. `<LetItSnow count={250} controls={false} />` |
@@ -274,6 +275,24 @@ rest of the page, stay clickable as normal. Turn this off with `santa={{ clickab
 ```tsx
 <LetItSnow santa={{ interval: [20, 40] }} />   // rarer visits
 ```
+
+## `<Countdown>`
+
+A small badge counting the days to 25 December in the visitor's own time zone. It shows a greeting on
+24–26 December, updates at midnight, and has an ✕ that hides it for that page view.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `texts` | `{ days: "🎄 {n} days to Christmas", greeting: "Merry Christmas!" }` | Your own words or language; `{n}` is the number of days |
+| `position` | `"top-right"` | `"top-left"`, `"bottom-left"`, `"bottom-right"` |
+| `showOnMobile` | `false` | Hidden below 480 px wide unless `true` |
+| `onDismiss` | – | Called when the visitor hides it |
+
+```tsx
+<LetItSnow countdown={{ texts: { days: "Noch {n} Tage bis Weihnachten", greeting: "Frohe Weihnachten!" } }} />
+```
+
+Script tag: `data-countdown="true"`. Helpers `daysUntilChristmas(date)` and `countdownText(date, texts)` are exported too.
 
 ## Without React
 

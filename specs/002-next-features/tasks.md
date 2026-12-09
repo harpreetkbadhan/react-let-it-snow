@@ -128,15 +128,15 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T038 [P] [US4] Test `daysUntilChristmas` and `countdownText` across 1 Dec, 23 Dec, 24–26 Dec, 27 Dec (rolls to next year), 31 Dec, and a DST date, using local calendar dates (data-model.md Countdown.today, Countdown.daysLeft, Countdown.mode, Countdown.texts) in tests/countdown.test.ts
-- [ ] T039 [P] [US4] Test the `<Countdown />` render: text, custom texts with `{n}`, ✕ dismiss held in memory only (data-model.md Countdown.dismissed), the `position` prop, a refresh at local midnight with fake timers, and `<LetItSnow countdown />` in tests/countdown-component.test.tsx
+- [X] T038 [P] [US4] Test `daysUntilChristmas` and `countdownText` across 1 Dec, 23 Dec, 24–26 Dec, 27 Dec (rolls to next year), 31 Dec, and a DST date, using local calendar dates (data-model.md Countdown.today, Countdown.daysLeft, Countdown.mode, Countdown.texts) in tests/countdown.test.ts
+- [X] T039 [P] [US4] Test the `<Countdown />` render: text, custom texts with `{n}`, ✕ dismiss held in memory only (data-model.md Countdown.dismissed), the `position` prop, a refresh at local midnight with fake timers, and `<LetItSnow countdown />` in tests/countdown-component.test.tsx
 
 ### Implementation for User Story 4
 
-- [ ] T040 [US4] Implement `daysUntilChristmas(date)` and `countdownText(date, texts?)` in src/react/countdown.ts
-- [ ] T041 [US4] Implement the `<Countdown />` badge (small glass pill matching SnowMenu, ✕ button, `aria-live="polite"`, hidden under 480 px unless `showOnMobile`) in src/react/Countdown.tsx
-- [ ] T042 [US4] Add the `countdown` prop (default false) to src/react/LetItSnow.tsx and export `Countdown`, `daysUntilChristmas` and `countdownText` from src/index.ts
-- [ ] T043 [US4] Document the countdown in README.md
+- [X] T040 [US4] Implement `daysUntilChristmas(date)` and `countdownText(date, texts?)` in src/react/christmasDate.ts
+- [X] T041 [US4] Implement the `<Countdown />` badge (small glass pill matching SnowMenu, ✕ button, `aria-live="polite"`, hidden under 480 px unless `showOnMobile`) in src/react/Countdown.tsx
+- [X] T042 [US4] Add the `countdown` prop (default false) to src/react/LetItSnow.tsx and export `Countdown`, `daysUntilChristmas` and `countdownText` from src/index.ts
+- [X] T043 [US4] Document the countdown in README.md
 
 **Checkpoint**: Release **0.7.0** before 20 Dec.
 

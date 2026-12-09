@@ -26,6 +26,7 @@ describe("readScriptOptions", () => {
   it("controls accepts menu, bar or false; lights and santa accept booleans", () => {
     expect(readScriptOptions(tag({ controls: "bar", lights: "true", santa: "false" }))).toEqual({ controls: "bar", lights: true, santa: false });
     expect(readScriptOptions(tag({ controls: "false" }))).toEqual({ controls: false });
+    expect(readScriptOptions(tag({ countdown: "true" }))).toEqual({ countdown: true });
   });
 
   it("santa-* attributes become santa options", () => {
