@@ -154,3 +154,9 @@ button:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
 .install-page h2 { font-size: 19px; margin: 36px 0 8px; }
 .install-page pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
 .install-page .note { color: #6b7280; font-size: 14px; }
+
+.extras { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; font-size: 14px; color: #374151; }
+.extras-title { font-weight: 600; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.extras a { color: #2563eb; }
+.extras .hint { color: #6b7280; width: 100%; text-align: center; }

@@ -193,11 +193,11 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 ## Phase 11: Polish & Cross-Cutting
 
-- [ ] T057 [P] Add all new features (present click, countdown, fireworks toggle, icicles, snowman) to the demo controls in examples/next-demo/app/page.tsx
-- [ ] T058 [P] Update specs/002-next-features/contracts/public-api.md if any signature changed during implementation
+- [X] T057 [P] Add all new features (present click, countdown, fireworks toggle, icicles, snowman) to the demo controls in examples/next-demo/app/page.tsx
+- [X] T058 [P] Update specs/002-next-features/contracts/public-api.md if any signature changed during implementation
 - [ ] T059 Run the code-reviewer agent over src/ changes; fix CRITICAL and HIGH findings
 - [ ] T060 Run every row of specs/002-next-features/quickstart.md in a browser on light and dark pages and on a 390 px viewport
-- [ ] T061 Confirm `npm run size` stays within budget and coverage is ≥ 80% (CI)
+- [X] T061 Confirm `npm run size` stays within budget and coverage is ≥ 80% (CI)
 
 ---
 

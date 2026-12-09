@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New Year fireworks preview</title>
+    <style>
+      body { margin: 0; min-height: 100vh; background: #070a16; color: #e5e7eb; font: 16px/1.6 system-ui, sans-serif; }
+      main { max-width: 680px; margin: 0 auto; padding: 72px 24px; }
+      button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 0; background: #e5e7eb; color: #111; cursor: pointer; }
+    </style>
+    <script>
+      // Preview only: pretend it's New Year's Eve, 23:00, so the fireworks show today.
+      (function () {
+        const Real = Date;
+        const fixed = new Real(new Real().getFullYear(), 11, 31, 23, 0, 0).getTime();
+        const offset = fixed - Real.now();
+        function Fake(...args) { return args.length ? new Real(...args) : new Real(Real.now() + offset); }
+        Fake.prototype = Real.prototype;
+        Fake.now = () => Real.now() + offset;
+        Fake.UTC = Real.UTC;
+        Fake.parse = Real.parse;
+        window.Date = Fake;
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>New Year's Eve</h1>
+      <p>With <code>data-season="new-year"</code> the snow turns into fireworks on 31 December and 1 January.
+        Click anywhere to launch one; this button still works:</p>
+      <button type="button" onclick="this.textContent = 'Clicked!'">Click me</button>
+    </main>
+    <script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer data-season="new-year" data-countdown="true"></script>
+  </body>
+</html>

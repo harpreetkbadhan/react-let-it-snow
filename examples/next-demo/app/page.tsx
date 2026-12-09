@@ -1,6 +1,13 @@
 "use client";
 
-import { SantaSleigh, SnowProvider, Snowfall, useSnow } from "react-let-it-snow";
+import { useState } from "react";
+import { Countdown, Icicles, SantaSleigh, SnowProvider, Snowfall, useSnow } from "react-let-it-snow";
+
+interface Extras {
+  countdown: boolean;
+  icicles: boolean;
+  snowman: boolean;
+}
 
 const STYLE_NAMES = { dot: "Soft", crystal: "Crystal", sparkle: "Sparkle" } as const;
 
@@ -38,7 +45,26 @@ function BottomButtons() {
   );
 }
 
-function MockSite() {
+function ExtraToggles({ extras, onChange }: { extras: Extras; onChange: (next: Extras) => void }) {
+  const item = (key: keyof Extras, label: string) => (
+    <label className="toggle">
+      <input type="checkbox" checked={extras[key]} onChange={(e) => onChange({ ...extras, [key]: e.target.checked })} />
+      {label}
+    </label>
+  );
+  return (
+    <div className="extras">
+      <span className="extras-title">Extras:</span>
+      {item("countdown", "Countdown")}
+      {item("icicles", "Icicles")}
+      {item("snowman", "Snowman")}
+      <a href="/plain/new-year.html">New Year fireworks preview →</a>
+      <span className="hint">Tip: click Santa's sleigh to drop a present.</span>
+    </div>
+  );
+}
+
+function MockSite({ snowman }: { snowman: boolean }) {
   return (
     <div className="window">
       <div className="window-bar">
@@ -48,7 +74,7 @@ function MockSite() {
         <span className="url" />
       </div>
       <div className="window-body">
-        <Snowfall fullScreen={false} zIndex={2} count={180} />
+        <Snowfall fullScreen={false} zIndex={2} count={180} snowman={snowman ? { height: 56 } : false} maxGroundHeight={snowman ? 34 : 22} />
         <header className="site-nav">
           <span className="logo" data-snow-pile />
           <span className="bar w-160" />
@@ -80,8 +106,11 @@ function MockSite() {
 }
 
 export default function Page() {
+  const [extras, setExtras] = useState<Extras>({ countdown: false, icicles: false, snowman: false });
   return (
     <SnowProvider>
+      {extras.countdown && <Countdown />}
+      {extras.icicles && <Icicles />}
       <SantaSleigh firstDelay={2} />
       <main className="page">
         <section className="intro">
@@ -92,9 +121,10 @@ export default function Page() {
         </section>
         <section className="stage">
           <TopButtons />
-          <MockSite />
+          <MockSite snowman={extras.snowman} />
         </section>
         <BottomButtons />
+        <ExtraToggles extras={extras} onChange={setExtras} />
       </main>
     </SnowProvider>
   );

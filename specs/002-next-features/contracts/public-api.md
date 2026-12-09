@@ -34,3 +34,15 @@
 
 - No existing prop, default or export changes behaviour.
 - Every new visual: `aria-hidden`, `pointer-events: none` (except sleigh shapes when `clickable`), nothing rendered on the server, nothing animated under reduced motion.
+
+## As built (2026-12-09) — differences from the draft above
+
+- `<LetItSnow>` also takes `controlsRef?: { current: SnowControlsApi | null }` (used by the script tag; handy for custom code).
+- `snowman` is `boolean | { corner?: "bottom-left" | "bottom-right"; height?: number }` on `<LetItSnow>`; on the engine/`<Snowfall>` it is `false | SnowmanOptions` (`SnowmanOptions` exported).
+- `season="new-year"` keeps snow outside 31 Dec – 1 Jan (it is not "off"); `inSeason("new-year", date)` still reports only the window.
+- `<Countdown>` adds `textFor?: (date) => string` (used for "🎆 New Year's Eve" → "🎆 Happy New Year!"); `CountdownTexts` is `{ days, greeting }` (no singular form; 1 day left is 24 Dec, already greeting). Helpers live in `christmasDate.ts` (macOS case-insensitive file names clash with `Countdown.tsx`).
+- `<Icicles>` props: `density`, `maxLength`, `color`, `zIndex`, `className`, `style`.
+- `<SantaSleigh clickable>`: only the drawn `<g>` catches clicks; the outer `<svg>` stays `pointer-events: none` (its box would otherwise block clicks around the sleigh).
+- Engine: `dropPresent(x, y)` takes viewport coordinates; `inspect()` also returns `presents`.
+- Script tag booleans added: `data-countdown`, `data-icicles`, `data-snowman`.
+- Size budget is measured minified + gzipped (what sites ship), not raw gzip.
