@@ -195,8 +195,8 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 - [X] T057 [P] Add all new features (present click, countdown, fireworks toggle, icicles, snowman) to the demo controls in examples/next-demo/app/page.tsx
 - [X] T058 [P] Update specs/002-next-features/contracts/public-api.md if any signature changed during implementation
-- [ ] T059 Run the code-reviewer agent over src/ changes; fix CRITICAL and HIGH findings
-- [ ] T060 Run every row of specs/002-next-features/quickstart.md in a browser on light and dark pages and on a 390 px viewport
+- [X] T059 Run the code-reviewer agent over src/ changes; fix CRITICAL and HIGH findings
+- [X] T060 Run every row of specs/002-next-features/quickstart.md in a browser on light and dark pages and on a 390 px viewport
 - [X] T061 Confirm `npm run size` stays within budget and coverage is ≥ 80% (CI)
 
 ---
@@ -242,6 +242,7 @@ US5 ‖ US7:     T050 ‖ T053, T051 ‖ T054
 
 ## Owner Actions (cannot be automated)
 
+- Not run (need NPM_TOKEN): quickstart rows "PR with failing test turns red" and "push tag publishes". CI on main runs green; release.yml validated as YAML only.
 - Status 2026-12-09: README "Live demo" link and package.json `homepage` still point to GitHub; swap in the Vercel URL after deploying.
 
 - Add the `NPM_TOKEN` repository secret (npm → Access Tokens → Granular, publish rights for react-let-it-snow) before T013 is used.

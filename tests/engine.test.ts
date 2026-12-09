@@ -240,3 +240,19 @@ describe("dropPresent", () => {
     e.destroy();
   });
 });
+
+describe("review fixes (002)", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it("no present while paused (it would hang mid-air)", () => {
+    const e = makeEngine();
+    e.start();
+    e.pause();
+    e.dropPresent(100, 100);
+    expect(e.inspect().presents).toHaveLength(0);
+    e.destroy();
+  });
+});

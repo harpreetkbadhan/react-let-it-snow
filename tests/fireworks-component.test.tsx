@@ -71,6 +71,13 @@ describe("<Fireworks />", () => {
     act(() => vi.advanceTimersByTime(15_000));
     expect(eve.getByRole("status")).toHaveTextContent("Happy New Year!");
     eve.unmount();
+    vi.setSystemTime(new Date(2026, 11, 30, 23, 59, 50));
+    const crossing = render(<LetItSnow season="new-year" />);
+    act(() => vi.advanceTimersByTime(20));
+    expect(crossing.container.querySelector("canvas[data-rlis-fireworks]")).toBeNull();
+    act(() => vi.advanceTimersByTime(15_000));
+    expect(crossing.container.querySelector("canvas[data-rlis-fireworks]")).not.toBeNull();
+    crossing.unmount();
     vi.setSystemTime(new Date(2026, 11, 30, 20));
     const before = render(<LetItSnow season="new-year" />);
     act(() => vi.advanceTimersByTime(20));

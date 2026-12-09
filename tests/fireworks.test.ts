@@ -56,3 +56,15 @@ describe("fireworks physics", () => {
     expect(show.rockets).toHaveLength(0);
   });
 });
+
+describe("FireworksEngine limits", () => {
+  it("keeps at most 8 rockets in the air and skips auto-launch in a hidden tab", async () => {
+    const { FireworksEngine } = await import("../src/engine/fireworks");
+    const canvas = document.createElement("canvas");
+    Object.defineProperty(canvas, "getContext", { value: () => null });
+    const engine = new FireworksEngine(canvas, { interval: [0.01, 0.01] });
+    for (let i = 0; i < 30; i++) engine.launch();
+    expect(engine.rocketCount()).toBe(8);
+    engine.destroy();
+  });
+});

@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 
 export const BUDGETS = [
   { file: "dist/index.js", maxKb: 20 },
-  { file: "dist/snow.global.js", maxKb: 25, optional: true },
+  // Optional locally; CI sets REQUIRE_ALL_BUILDS=1 so a missing CDN build fails.
+  { file: "dist/snow.global.js", maxKb: 25, optional: process.env.REQUIRE_ALL_BUILDS !== "1" },
 ];
 
 export function gzipSize(file) {

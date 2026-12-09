@@ -205,10 +205,12 @@ export class SnowEngine {
     this.renderIfStill();
   }
 
-  /** Drop a present at (x, y) in viewport coordinates; it falls onto the ground snow. Not while melting. */
+  /** Drop a present at (x, y) in viewport coordinates; it falls onto the ground snow. Not while paused or melting. */
   dropPresent(x: number, y: number): void {
-    if (this.state.melting || this.destroyed) return;
-    if (this.rectsDirty) this.refreshPiles();
+    // Paused: the loop is stopped, so a present would hang mid-air. Melting: snow is going away.
+    if (this.state.melting || this.state.paused || this.destroyed) return;
+    // Re-read the snow area's position: it may have moved without a scroll event.
+    this.refreshPiles();
     this.presents = addPresent(this.presents, createPresent(x - this.originX, y - this.originY, this.rng));
     this.renderIfStill();
   }

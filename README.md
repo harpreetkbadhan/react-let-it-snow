@@ -305,7 +305,9 @@ Script tag: `data-countdown="true"`, `data-icicles="true"`, `data-snowman="true"
 Snow falls as usual. On 31 December and 1 January (visitor's local time) the snow is replaced by
 fireworks: rockets burst every couple of seconds, and clicking anywhere launches one there. The
 click still reaches your page. With `countdown`, the badge says "🎆 New Year's Eve", then
-"🎆 Happy New Year!" from midnight. Nothing runs for people who ask for reduced motion.
+"🎆 Happy New Year!" from midnight. Nothing runs for people who ask for reduced motion. During
+fireworks there is no snow, so Santa, the ❄ menu and `controlsRef`/`LetItSnow.controls()` are off
+(the controls come back with the snow on 2 January). An open tab switches over at midnight by itself.
 
 Use `<Fireworks />` on its own any time (props: `interval`, `clickToLaunch`, `colors`, `zIndex`).
 Script tag: `data-season="new-year"`. Preview it today: `examples/plain-html/new-year.html`.

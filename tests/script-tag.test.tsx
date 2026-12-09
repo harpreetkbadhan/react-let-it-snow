@@ -47,8 +47,13 @@ describe("script tag API", () => {
     expect(container.querySelector("canvas")).toBeNull();
   });
 
-  it("stop() removes everything", async () => {
+  it("stop() removes everything, and a waiting React <LetItSnow /> takes over", async () => {
+    const waiting = render(<LetItSnow />);
+    await act(async () => {});
+    expect(waiting.container.querySelector("canvas")).toBeNull();
     act(() => window.LetItSnow?.stop());
+    await vi.waitFor(() => expect(waiting.container.querySelector("canvas")).not.toBeNull());
+    waiting.unmount();
     expect(roots()).toHaveLength(0);
     expect(window.LetItSnow?.controls()).toBeNull();
   });

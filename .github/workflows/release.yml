@@ -40,13 +40,29 @@ jobs:
           npx vitest run --coverage
           npm run build
           npm run size
+        env:
+          REQUIRE_ALL_BUILDS: "1"
 
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        # Pre-releases (versions with "-", e.g. 0.6.0-beta.1) go to the "next" tag, not "latest".
+        run: |
+          if [[ "$VERSION" == *-* ]]; then npm publish --provenance --access public --tag next
+          else npm publish --provenance --access public; fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --generate-notes --title "$GITHUB_REF_NAME"
+  github-release:
+    # Separate job: if only this fails, re-run it without re-publishing to npm.
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: GitHub release (skip if it already exists)
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists"
+          else
+            PRE=""; [[ "$GITHUB_REF_NAME" == *-* ]] && PRE="--prerelease"
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes --title "$GITHUB_REF_NAME" $PRE
+          fi
         env:
           GH_TOKEN: ${{ github.token }}

@@ -16,6 +16,7 @@ import type { SnowMenuProps } from "./SnowMenu";
 import type { SnowControlsProps } from "./SnowControls";
 import { Snowfall } from "./Snowfall";
 import type { SnowfallProps } from "./Snowfall";
+import { msUntilMidnight } from "./christmasDate";
 import { useSnow } from "./useSnow";
 import type { SnowControls as SnowControlsApi } from "./useSnow";
 
@@ -65,23 +66,49 @@ export interface LetItSnowProps extends Omit<SnowfallProps, "snowman"> {
 
 /** Only one snow layer per page, even if the script tag and the React component are both present. */
 const OWNER_KEY = "__rlisOwner";
+const RELEASED_EVENT = "rlis:released";
 type OwnerWindow = Window & { [OWNER_KEY]?: object };
 
+/** Claims the page; an instance that loses waits and takes over when the owner goes away. */
 function useSinglePageOwner(enabled: boolean): boolean {
   const token = useRef({});
   const [owns, setOwns] = useState(false);
   useEffect(() => {
     if (!enabled) return;
     const w = window as OwnerWindow;
-    if (w[OWNER_KEY] && w[OWNER_KEY] !== token.current) return;
-    w[OWNER_KEY] = token.current;
-    setOwns(true);
+    const tryClaim = () => {
+      if (w[OWNER_KEY] && w[OWNER_KEY] !== token.current) return false;
+      w[OWNER_KEY] = token.current;
+      setOwns(true);
+      return true;
+    };
+    if (!tryClaim()) w.addEventListener(RELEASED_EVENT, tryClaim);
     return () => {
-      if (w[OWNER_KEY] === token.current) delete w[OWNER_KEY];
+      w.removeEventListener(RELEASED_EVENT, tryClaim);
+      if (w[OWNER_KEY] === token.current) {
+        delete w[OWNER_KEY];
+        w.dispatchEvent(new Event(RELEASED_EVENT));
+      }
       setOwns(false);
     };
   }, [enabled]);
   return owns;
+}
+
+/** Re-checks the date at each local midnight, so an open tab switches snow ↔ fireworks on time. */
+function useToday(): Date | null {
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const now = new Date();
+      setToday(now);
+      timer = setTimeout(tick, msUntilMidnight(now) + 50);
+    };
+    tick();
+    return () => clearTimeout(timer);
+  }, []);
+  return today;
 }
 
 function ControlsBridge({ target }: { target: { current: SnowControlsApi | null } }) {
@@ -113,14 +140,14 @@ export function LetItSnow({
   ...snowProps
 }: LetItSnowProps) {
   // Decided after mount so the server and browser render the same markup.
-  const [inSeasonNow, setInSeasonNow] = useState(false);
-  const [newYearNow, setNewYearNow] = useState(false);
-  useEffect(() => {
-    const now = new Date();
-    setNewYearNow(season === "new-year" && inSeason("new-year", now));
-    setInSeasonNow(season === "new-year" || inSeason(season, now));
-  }, [season]);
+  const today = useToday();
+  const inSeasonNow = today !== null && (season === "new-year" || inSeason(season, today));
+  const newYearNow = today !== null && season === "new-year" && inSeason("new-year", today);
   const owns = useSinglePageOwner(inSeasonNow);
+  // Fireworks mode has no snow controls: make sure nobody holds stale ones.
+  useEffect(() => {
+    if (newYearNow && controlsRef) controlsRef.current = null;
+  }, [newYearNow, controlsRef]);
   if (!inSeasonNow || !owns) return null;
 
   if (newYearNow) {

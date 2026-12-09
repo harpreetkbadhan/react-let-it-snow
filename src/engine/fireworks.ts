@@ -25,6 +25,7 @@ export interface Show {
 }
 
 export const MAX_PARTICLES = 400;
+export const MAX_ROCKETS = 8;
 export const SPARK_GRAVITY = 120;
 const ROCKET_DECEL = 200;
 const DRAG_PER_FRAME = 0.98;
@@ -156,8 +157,13 @@ export class FireworksEngine {
 
   /** Launch a rocket; with (x, y) it bursts at that point (viewport coordinates). */
   launch(x?: number, y?: number): void {
-    if (this.destroyed) return;
+    if (this.destroyed || this.show.rockets.length >= MAX_ROCKETS) return;
     this.show = launchRocket(this.show, createRocket(this.width, this.height, this.rng, x, y));
+  }
+
+  /** Rockets currently in the air (for tests and debugging). */
+  rocketCount(): number {
+    return this.show.rockets.length;
   }
 
   destroy(): void {
@@ -170,7 +176,8 @@ export class FireworksEngine {
   private scheduleAuto(): void {
     const [min, max] = this.interval;
     this.timer = setTimeout(() => {
-      this.launch();
+      // A hidden tab doesn't animate; don't queue rockets that would all burst on return.
+      if (!document.hidden) this.launch();
       this.scheduleAuto();
     }, (min + this.rng() * (max - min)) * 1000);
   }

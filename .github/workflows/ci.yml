@@ -26,6 +26,8 @@ jobs:
         run: npm run build
       - name: Size budget
         run: npm run size
+        env:
+          REQUIRE_ALL_BUILDS: "1"
       - name: Browser test (script tag)
         run: |
           npx playwright install --with-deps chromium
