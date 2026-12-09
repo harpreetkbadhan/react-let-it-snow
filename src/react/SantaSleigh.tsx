@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { SnowContext } from "./context";
 import type { CSSProperties } from "react";
 import { SantaArt } from "./SantaArt";
 
@@ -13,6 +14,8 @@ export interface SantaSleighProps {
   width?: number;
   /** Highest and lowest flight path, as a fraction of window height. Default [0.06, 0.16]. */
   altitude?: readonly [number, number];
+  /** Clicking the sleigh drops a present into the snow. Default true. */
+  clickable?: boolean;
   /** Default 9997: behind the snow and the lights. */
   zIndex?: number;
   className?: string;
@@ -55,10 +58,12 @@ export function SantaSleigh({
   width,
   altitude = [0.06, 0.16],
   zIndex = 9997,
+  clickable = true,
   className,
   style,
 }: SantaSleighProps) {
   const [flight, setFlight] = useState<Flight | null>(null);
+  const engine = useContext(SnowContext)?.engine ?? null;
   const settings = useRef({ interval, duration, altitude });
   settings.current = { interval, duration, altitude };
 
@@ -106,7 +111,11 @@ export function SantaSleigh({
       <style>{CSS}</style>
       <div style={{ width: "100%", height: "100%", animation: "rlis-bob 1.6s ease-in-out infinite" }}>
         <div style={{ width: "100%", height: "100%", transform: flight.dir === "rtl" ? "scaleX(-1)" : undefined }}>
-          <SantaArt />
+          <SantaArt
+            // Only the drawn shapes catch clicks; everything around them stays click-through.
+            pointerEvents={clickable ? "visiblePainted" : "none"}
+            onPointerDown={clickable ? (e) => engine?.dropPresent(e.clientX, e.clientY) : undefined}
+          />
         </div>
       </div>
     </div>

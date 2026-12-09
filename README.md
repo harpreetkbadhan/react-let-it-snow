@@ -195,6 +195,7 @@ function WindButton() {
 | `moreSnow(amount?)` | Add flakes (default: half as many again), up to `maxCount` |
 | `setFlakeStyle(style)`, `cycleFlakeStyle()` | `"dot"`, `"crystal"` or `"sparkle"` |
 | `melt()` | Fade the flakes and melt the piles. `restart()` brings the snow back |
+| `dropPresent(x, y)` | Drop a present at a point on the screen (viewport coordinates) |
 
 For a compact version, use `<SnowMenu />`: one small ❄ button that opens the same actions.
 Props: `corner`, `actions`, `labels`, `zIndex`, `className`, `style`.
@@ -254,7 +255,11 @@ You can change any of these props while the snow is running.
 ## `<SantaSleigh>`
 
 Santa's sleigh and two reindeer fly across the top of the window, alternating direction. It flies behind
-the snow, never blocks clicks, and doesn't appear for people who ask for reduced motion.
+the snow and doesn't appear for people who ask for reduced motion.
+
+**Click (or tap) the sleigh and Santa drops a present** that falls and lands in the snow, then fades
+after a few seconds. Only the drawn sleigh catches the click; the empty space around it, and the
+rest of the page, stay clickable as normal. Turn this off with `santa={{ clickable: false }}`.
 
 | Prop | Default | Description |
 |------|---------|-------------|
@@ -263,6 +268,7 @@ the snow, never blocks clicks, and doesn't appear for people who ask for reduced
 | `duration` | `8` | Seconds per crossing |
 | `width` | 130–220 px (scales with window) | Sleigh width |
 | `altitude` | `[0.06, 0.16]` | Flight height range as a fraction of window height |
+| `clickable` | `true` | Clicking the sleigh drops a present |
 | `zIndex`, `className`, `style` | `9997` | |
 
 ```tsx

@@ -79,3 +79,56 @@ describe("<SantaSleigh />", () => {
     expect(sleigh(off.container)).toBeNull();
   });
 });
+
+describe("clicking the sleigh", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    setReducedMotion(false);
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  async function setup(santaProps = {}) {
+    const { SnowProvider, Snowfall } = await import("../src");
+    const { SnowContext } = await import("../src/react/context");
+    const { useContext } = await import("react");
+    const box: { engine: import("../src").SnowEngine | null } = { engine: null };
+    function Probe() {
+      box.engine = useContext(SnowContext)?.engine ?? null;
+      return null;
+    }
+    const utils = render(
+      <SnowProvider>
+        <Snowfall />
+        <SantaSleigh firstDelay={0} {...santaProps} />
+        <Probe />
+      </SnowProvider>,
+    );
+    act(() => vi.advanceTimersByTime(10));
+    return { ...utils, box };
+  }
+
+  it("only the drawing catches clicks, and a click drops a present", async () => {
+    const { container, box } = await setup();
+    const wrapper = sleigh(container) as HTMLElement;
+    const svg = wrapper.querySelector("svg") as SVGElement;
+    const art = wrapper.querySelector("[data-rlis-santa-art]") as SVGElement;
+    expect(wrapper.style.pointerEvents).toBe("none");
+    expect(svg.style.pointerEvents).toBe("none");
+    expect(art.style.pointerEvents.toLowerCase()).toBe("visiblepainted");
+    expect(wrapper.querySelector("[tabindex]")).toBeNull();
+    act(() => {
+      art.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, clientX: 300, clientY: 80 }));
+    });
+    expect(box.engine?.inspect().presents).toHaveLength(1);
+  });
+
+  it("clickable: false turns it off", async () => {
+    const { container } = await setup({ clickable: false });
+    const art = (sleigh(container) as HTMLElement).querySelector("[data-rlis-santa-art]") as SVGElement;
+    expect(art.style.pointerEvents).toBe("none");
+  });
+});

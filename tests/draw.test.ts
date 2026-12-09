@@ -75,6 +75,10 @@ describe("draw", () => {
     frames.shift()?.(32);
     expect(calls).toContain("clearRect");
     expect(calls).toContain("drawImage");
+    engine.dropPresent(100, 100);
+    frames.shift()?.(48);
+    const lastPile = calls.lastIndexOf("quadraticCurveTo");
+    expect(calls.lastIndexOf("fillRect")).toBeGreaterThan(lastPile);
     engine.pause();
     window.dispatchEvent(new Event("resize"));
     window.dispatchEvent(new Event("scroll"));

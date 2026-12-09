@@ -13,6 +13,8 @@ import { fixedPalette, paletteAtPoints } from "./color";
 import type { SnowPalette } from "./color";
 import { drawFlakes, drawPiles } from "./draw";
 import { createFlake, isBelow, stepFlake } from "./flakes";
+import { addPresent, createPresent, drawPresents, isGone, stepPresent } from "./presents";
+import type { Present } from "./presents";
 import {
   containsX,
   createPile,
@@ -50,6 +52,7 @@ export class SnowEngine {
   private flakes: Flake[] = [];
   private piles: Pile[] = [];
   private ground: Pile | null = null;
+  private presents: Present[] = [];
   private width = 0;
   private height = 0;
   private dpr = 1;
@@ -135,6 +138,7 @@ export class SnowEngine {
 
   /** Clear all snow and start falling again from the top. */
   restart(): void {
+    this.presents = [];
     this.piles = [];
     this.ground = null;
     this.rectsDirty = true;
@@ -200,6 +204,14 @@ export class SnowEngine {
     this.renderIfStill();
   }
 
+  /** Drop a present at (x, y) in viewport coordinates; it falls onto the ground snow. Not while melting. */
+  dropPresent(x: number, y: number): void {
+    if (this.state.melting || this.destroyed) return;
+    if (this.rectsDirty) this.refreshPiles();
+    this.presents = addPresent(this.presents, createPresent(x - this.originX, y - this.originY, this.rng));
+    this.renderIfStill();
+  }
+
   /** Y (px, in the snow area) of the ground snow surface above x; the bottom edge if there's no ground snow. */
   groundSurfaceAt(x: number): number {
     return this.ground ? surfaceAt(this.ground, x) : this.height;
@@ -213,14 +225,16 @@ export class SnowEngine {
     this.updateWind(t);
     if (this.options.interactive) this.applyPointer(t);
     this.updateFlakes(t);
+    this.updatePresents(t);
     if (this.state.melting) this.updateMelt(t);
     else this.topUpFlakes();
   }
 
   /** Snapshot for tests and debugging. */
-  inspect(): { flakes: readonly Flake[]; piles: readonly Pile[]; wind: number; fade: number } {
+  inspect(): { flakes: readonly Flake[]; piles: readonly Pile[]; presents: readonly Present[]; wind: number; fade: number } {
     return {
       flakes: this.flakes,
+      presents: this.presents,
       piles: this.allPiles(),
       wind: this.options.wind + this.gustVelocity,
       fade: this.fade,
@@ -307,6 +321,12 @@ export class SnowEngine {
       }
     }
     this.flakes = next;
+  }
+
+  private updatePresents(dt: number): void {
+    if (this.presents.length === 0) return;
+    const surface = (x: number) => this.groundSurfaceAt(x);
+    this.presents = this.presents.map((p) => stepPresent(p, dt, surface)).filter((p) => !isGone(p));
   }
 
   // ---------- cursor ----------
@@ -530,6 +550,7 @@ export class SnowEngine {
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, this.width, this.height);
     drawPiles(ctx, this.allPiles(), this.palette.pile, this.palette.pileShadow);
+    drawPresents(ctx, this.presents);
     drawFlakes(ctx, this.flakes, this.state.flakeStyle, this.palette.flake, this.dpr, this.fade);
   }
 }

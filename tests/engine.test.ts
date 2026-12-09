@@ -203,3 +203,40 @@ describe("groundSurfaceAt", () => {
     e.destroy();
   });
 });
+
+describe("dropPresent", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    Object.defineProperty(window, "innerWidth", { value: 800, configurable: true });
+    Object.defineProperty(window, "innerHeight", { value: 600, configurable: true });
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it("drops a present that lands on the ground snow", () => {
+    const e = makeEngine();
+    e.start();
+    e.dropPresent(400, 100);
+    expect(e.inspect().presents).toHaveLength(1);
+    for (let i = 0; i < 40; i++) e.step(0.05);
+    const p = e.inspect().presents[0];
+    expect(p?.landed).toBe(true);
+    expect((p?.y ?? 0) + (p?.size ?? 0) / 2).toBeCloseTo(e.groundSurfaceAt(p?.x ?? 0), 0);
+    e.destroy();
+  });
+
+  it("none while melting; restart clears them; they disappear after resting", () => {
+    const e = makeEngine();
+    e.start();
+    e.dropPresent(400, 100);
+    e.restart();
+    expect(e.inspect().presents).toHaveLength(0);
+    e.melt();
+    e.dropPresent(400, 100);
+    expect(e.inspect().presents).toHaveLength(0);
+    e.restart();
+    e.dropPresent(400, 100);
+    for (let i = 0; i < 260; i++) e.step(0.05);
+    expect(e.inspect().presents).toHaveLength(0);
+    e.destroy();
+  });
+});

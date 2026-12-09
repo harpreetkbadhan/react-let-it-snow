@@ -1,3 +1,5 @@
+import type { PointerEvent as ReactPointerEvent } from "react";
+
 /** Original drawing of Santa's sleigh pulled by two reindeer, facing right. viewBox 240 × 80. */
 
 const FUR = "#8a5a33";
@@ -85,13 +87,33 @@ function Sparkles() {
   );
 }
 
-export function SantaArt() {
+interface SantaArtProps {
+  pointerEvents?: "visiblePainted" | "none";
+  onPointerDown?: (e: ReactPointerEvent<SVGGElement>) => void;
+}
+
+export function SantaArt({ pointerEvents = "none", onPointerDown }: SantaArtProps) {
   return (
-    <svg viewBox="-40 -14 290 80" width="100%" height="100%" aria-hidden="true" focusable="false" style={{ overflow: "visible" }}>
-      <Sparkles />
-      <Sleigh />
-      <Reindeer x={112} delay="0s" />
-      <Reindeer x={170} delay="0.15s" />
+    <svg
+      viewBox="-40 -14 290 80"
+      width="100%"
+      height="100%"
+      aria-hidden="true"
+      focusable="false"
+      // The outer <svg> box would catch clicks over its whole rectangle, so it stays click-through;
+      // only the drawn shapes inside the <g> do.
+      style={{ overflow: "visible", pointerEvents: "none" }}
+    >
+      <g
+        data-rlis-santa-art=""
+        style={{ pointerEvents, cursor: onPointerDown ? "pointer" : undefined }}
+        onPointerDown={onPointerDown}
+      >
+        <Sparkles />
+        <Sleigh />
+        <Reindeer x={112} delay="0s" />
+        <Reindeer x={170} delay="0.15s" />
+      </g>
     </svg>
   );
 }

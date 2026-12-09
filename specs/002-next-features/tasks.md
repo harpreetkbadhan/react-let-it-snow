@@ -106,17 +106,17 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T030 [P] [US3] Test the pure present functions: create at the click point, fall under gravity with terminal speed, land on the surface, fade timing, cap of 10 with the oldest removed (data-model.md Present.x, Present.y, Present.vy, Present.vx, Present.size, Present.color, Present.landed, Present.fadeIn) in tests/presents.test.ts
-- [ ] T031 [P] [US3] Test engine `dropPresent`: none while melting, restart clears, presents drawn after the ground pile; and `useSnow().dropPresent` in tests/engine.test.ts and tests/react.test.tsx
-- [ ] T032 [P] [US3] Test sleigh clicks: the svg has `pointer-events: visiblePainted`, the wrapper `none`; a click calls `dropPresent` at the click point; `santa={{ clickable: false }}` disables it; no tabIndex, in tests/santa.test.tsx
+- [X] T030 [P] [US3] Test the pure present functions: create at the click point, fall under gravity with terminal speed, land on the surface, fade timing, cap of 10 with the oldest removed (data-model.md Present.x, Present.y, Present.vy, Present.vx, Present.size, Present.color, Present.landed, Present.fadeIn) in tests/presents.test.ts
+- [X] T031 [P] [US3] Test engine `dropPresent`: none while melting, restart clears, presents drawn after the ground pile; and `useSnow().dropPresent` in tests/engine.test.ts and tests/react.test.tsx
+- [X] T032 [P] [US3] Test sleigh clicks: the svg has `pointer-events: visiblePainted`, the wrapper `none`; a click calls `dropPresent` at the click point; `santa={{ clickable: false }}` disables it; no tabIndex, in tests/santa.test.tsx
 
 ### Implementation for User Story 3
 
-- [ ] T033 [US3] Implement `createPresent`, `stepPresent`, `isGone` and present sprite drawing (wrapping colour + gold ribbon) per data-model.md Present.* in src/engine/presents.ts
-- [ ] T034 [US3] Add the presents array to the engine (step, land on `groundSurfaceAt`, cap per data-model.md Present rules, draw after piles) and `dropPresent(x, y)` in src/engine/engine.ts
-- [ ] T035 [US3] Expose `dropPresent` on the hook in src/react/useSnow.ts
-- [ ] T036 [US3] Make the sleigh clickable (svg `pointer-events: visiblePainted`, `onPointerDown` → `useSnow().dropPresent(clientX, clientY)` when inside a provider, `clickable` prop default true) in src/react/SantaSleigh.tsx
-- [ ] T037 [US3] Document the present drop and `santa={{ clickable }}` in README.md
+- [X] T033 [US3] Implement `createPresent`, `stepPresent`, `isGone` and present sprite drawing (wrapping colour + gold ribbon) per data-model.md Present.* in src/engine/presents.ts
+- [X] T034 [US3] Add the presents array to the engine (step, land on `groundSurfaceAt`, cap per data-model.md Present rules, draw after piles) and `dropPresent(x, y)` in src/engine/engine.ts
+- [X] T035 [US3] Expose `dropPresent` on the hook in src/react/useSnow.ts
+- [X] T036 [US3] Make the sleigh clickable (svg `pointer-events: visiblePainted`, `onPointerDown` → `useSnow().dropPresent(clientX, clientY)` when inside a provider, `clickable` prop default true) in src/react/SantaSleigh.tsx
+- [X] T037 [US3] Document the present drop and `santa={{ clickable }}` in README.md
 
 ---
 

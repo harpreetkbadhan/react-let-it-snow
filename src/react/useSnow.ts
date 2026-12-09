@@ -15,6 +15,8 @@ export interface SnowControls extends SnowState {
   setFlakeStyle: (style: FlakeStyle) => void;
   cycleFlakeStyle: () => void;
   melt: () => void;
+  /** Drop a present at (x, y) in viewport coordinates. */
+  dropPresent: (x: number, y: number) => void;
 }
 
 const IDLE_STATE: SnowState = {
@@ -47,6 +49,7 @@ export function useSnow(): SnowControls {
         engine?.cycleFlakeStyle();
       },
       melt: () => engine?.melt(),
+      dropPresent: (x: number, y: number) => engine?.dropPresent(x, y),
     }),
     [engine, state],
   );
