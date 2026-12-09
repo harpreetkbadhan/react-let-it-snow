@@ -27,6 +27,7 @@ describe("readScriptOptions", () => {
     expect(readScriptOptions(tag({ controls: "bar", lights: "true", santa: "false" }))).toEqual({ controls: "bar", lights: true, santa: false });
     expect(readScriptOptions(tag({ controls: "false" }))).toEqual({ controls: false });
     expect(readScriptOptions(tag({ countdown: "true" }))).toEqual({ countdown: true });
+    expect(readScriptOptions(tag({ icicles: "true", snowman: "true" }))).toEqual({ icicles: true, snowman: true });
   });
 
   it("santa-* attributes become santa options", () => {

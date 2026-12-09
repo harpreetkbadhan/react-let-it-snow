@@ -182,10 +182,10 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 **Independent Test**: With `snowman` on, after 60 s his lower half is under the snow; Melt uncovers him.
 
-- [ ] T053 [P] [US7] Test snowman placement per corner, the size default, hidden under 480 px, and draw order (snowman before the ground pile) via a fake 2D context (data-model.md Snowman.corner, Snowman.height, Snowman.x) in tests/snowman.test.ts
-- [ ] T054 [US7] Implement the snowman sprite (original drawing: three snowballs, twig arms, scarf, hat) and `snowmanRect(width, height, opts)` in src/engine/snowman.ts
-- [ ] T055 [US7] Add the `snowman` option to SnowOptions and draw it before `drawPiles` in src/engine/engine.ts and src/engine/types.ts
-- [ ] T056 [US7] Add the `snowman` prop (default false) to src/react/LetItSnow.tsx and document it in README.md
+- [X] T053 [P] [US7] Test snowman placement per corner, the size default, hidden under 480 px, and draw order (snowman before the ground pile) via a fake 2D context (data-model.md Snowman.corner, Snowman.height, Snowman.x) in tests/snowman.test.ts
+- [X] T054 [US7] Implement the snowman sprite (original drawing: three snowballs, twig arms, scarf, hat) and `snowmanRect(width, height, opts)` in src/engine/snowman.ts
+- [X] T055 [US7] Add the `snowman` option to SnowOptions and draw it before `drawPiles` in src/engine/engine.ts and src/engine/types.ts
+- [X] T056 [US7] Add the `snowman` prop (default false) to src/react/LetItSnow.tsx and document it in README.md
 
 **Checkpoint**: Release **0.9.0**. After a week with no issues → **1.0.0**.
 

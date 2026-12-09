@@ -14,6 +14,7 @@ import type { SnowPalette } from "./color";
 import { drawFlakes, drawPiles } from "./draw";
 import { createFlake, isBelow, stepFlake } from "./flakes";
 import { addPresent, createPresent, drawPresents, isGone, stepPresent } from "./presents";
+import { drawSnowman, snowmanRect } from "./snowman";
 import type { Present } from "./presents";
 import {
   containsX,
@@ -549,6 +550,10 @@ export class SnowEngine {
     if (!ctx) return;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, this.width, this.height);
+    if (this.options.snowman) {
+      const spot = snowmanRect(this.width, this.height, this.options.snowman);
+      if (spot) drawSnowman(ctx, spot);
+    }
     drawPiles(ctx, this.allPiles(), this.palette.pile, this.palette.pileShadow);
     drawPresents(ctx, this.presents);
     drawFlakes(ctx, this.flakes, this.state.flakeStyle, this.palette.flake, this.dpr, this.fade);

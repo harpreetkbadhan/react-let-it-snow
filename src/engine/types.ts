@@ -1,3 +1,5 @@
+import type { SnowmanOptions } from "./snowman";
+
 export type FlakeStyle = "dot" | "crystal" | "sparkle";
 
 export const FLAKE_STYLES: readonly FlakeStyle[] = ["dot", "crystal", "sparkle"];
@@ -67,6 +69,8 @@ export interface SnowOptions {
   pointerRadius: number;
   /** Width (px) of the path the cursor clears through piled snow. Default 28. */
   sweepRadius: number;
+  /** A small snowman in a bottom corner who gets buried by the ground snow. Default false. */
+  snowman: false | SnowmanOptions;
 }
 
 export interface SnowState {

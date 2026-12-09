@@ -16,6 +16,7 @@ export const DEFAULT_OPTIONS: Readonly<SnowOptions> = Object.freeze({
   interactive: true,
   pointerRadius: 110,
   sweepRadius: 28,
+  snowman: false,
 });
 
 /** Width of one pile column in px. */

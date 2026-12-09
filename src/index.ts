@@ -31,3 +31,4 @@ export { FLAKE_STYLES } from "./engine/types";
 export { paletteAtPoints } from "./engine/color";
 export type { SnowPalette } from "./engine/color";
 export type { FlakeStyle, SnowOptions, SnowState } from "./engine/types";
+export type { SnowmanOptions } from "./engine/snowman";

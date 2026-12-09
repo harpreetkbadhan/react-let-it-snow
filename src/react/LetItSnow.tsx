@@ -7,6 +7,7 @@ import { Countdown } from "./Countdown";
 import type { CountdownProps } from "./Countdown";
 import { Fireworks } from "./Fireworks";
 import { Icicles } from "./Icicles";
+import type { SnowmanOptions } from "../engine/snowman";
 import type { IciclesProps } from "./Icicles";
 import { SantaSleigh } from "./SantaSleigh";
 import type { SantaSleighProps } from "./SantaSleigh";
@@ -35,7 +36,7 @@ export function inSeason(season: Season, date: Date = new Date()): boolean {
 /** Snow piles only where you ask for it, plus along the bottom of the window. */
 export const AUTO_PILE_SELECTOR = "[data-snow-pile]";
 
-export interface LetItSnowProps extends SnowfallProps {
+export interface LetItSnowProps extends Omit<SnowfallProps, "snowman"> {
   /** Twinkling lights along the top. false (default), true, or ChristmasLights props. */
   lights?: boolean | ChristmasLightsProps;
   /**
@@ -52,6 +53,8 @@ export interface LetItSnowProps extends SnowfallProps {
    * 31 December and 1 January.
    */
   season?: Season;
+  /** A small snowman in a bottom corner who gets buried by the snow. false (default), true, or { corner, height }. */
+  snowman?: boolean | SnowmanOptions;
   /** A row of icicles along the top edge. false (default), true, or Icicles props. */
   icicles?: boolean | IciclesProps;
   /** A small "🎄 16 days to Christmas" badge. false (default), true, or Countdown props. */
@@ -104,6 +107,7 @@ export function LetItSnow({
   santa = true,
   countdown = false,
   icicles = false,
+  snowman = false,
   pileSelector = AUTO_PILE_SELECTOR,
   controlsRef,
   ...snowProps
@@ -134,7 +138,7 @@ export function LetItSnow({
       {icicles && <Icicles {...(icicles === true ? {} : icicles)} />}
       {santa && <SantaSleigh {...(santa === true ? {} : santa)} />}
       {lights && <ChristmasLights {...(lights === true ? {} : lights)} />}
-      <Snowfall pileSelector={pileSelector} {...snowProps} />
+      <Snowfall pileSelector={pileSelector} snowman={snowman === true ? {} : snowman} {...snowProps} />
       {(controls === true || controls === "menu") && <SnowMenu {...menu} />}
       {controls === "bar" && <SnowControls />}
       {typeof controls === "object" && <SnowControls {...controls} />}
