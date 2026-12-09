@@ -39,7 +39,7 @@ export interface Pile {
 export interface SnowOptions {
   /** Number of flakes. Default 160. */
   count: number;
-  /** Flake colour. Default "#ffffff". */
+  /** Flake colour, or "auto" (default): white on dark pages, icy blue on light pages. */
   color: string;
   /** Flake look. Default "dot". */
   flakeStyle: FlakeStyle;

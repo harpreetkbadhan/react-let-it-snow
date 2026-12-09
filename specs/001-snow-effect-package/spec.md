@@ -131,6 +131,28 @@ under the path disappears and a puff rises. Hold the cursor still in falling sno
 
 ---
 
+### User Story 7 - One-step setup (Priority: P2)
+
+*Added 2026-12-09: "is there no easy setup? can we make it more easy"*
+
+A site owner adds the whole Christmas theme with a single command, or a single line, and no
+other decisions. The snow is visible on light and dark sites alike.
+
+**Independent Test**: In a fresh Next.js app, run the one setup command, start the site: snow,
+lights and controls appear, visible on the default white page. The remove command restores the
+original file exactly.
+
+**Acceptance Scenarios**:
+
+1. **Given** a Next.js app (either router), **When** the owner runs the setup command in its folder, **Then** the package is installed with the app's own package manager and the theme is added to the root layout.
+2. **Given** the theme is already added, **When** the command runs again, **Then** nothing is duplicated.
+3. **Given** the layout can't be edited automatically, **When** the command runs, **Then** nothing is changed and manual instructions are shown.
+4. **Given** the remove command, **When** it runs, **Then** the layout is restored to exactly what it was.
+5. **Given** a white page, **When** snow falls, **Then** it is clearly visible (coloured to contrast with the background).
+6. **Given** `season="december"`, **When** the site is visited in July, **Then** nothing is shown.
+
+---
+
 ### Edge Cases
 
 - The window or section is resized: snow fills the new size; piled snow stretches to the new element width.

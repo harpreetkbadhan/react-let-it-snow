@@ -1,3 +1,5 @@
+export { LetItSnow, inSeason, AUTO_PILE_SELECTOR } from "./react/LetItSnow";
+export type { LetItSnowProps, Season } from "./react/LetItSnow";
 export { Snowfall } from "./react/Snowfall";
 export type { SnowfallProps } from "./react/Snowfall";
 export { SnowProvider } from "./react/context";

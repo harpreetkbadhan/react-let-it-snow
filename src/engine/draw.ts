@@ -118,9 +118,10 @@ export function drawPiles(
   ctx: CanvasRenderingContext2D,
   piles: readonly Pile[],
   color: string,
+  shadow = "rgba(255,255,255,0.35)",
 ): void {
   ctx.fillStyle = color;
-  ctx.shadowColor = "rgba(255,255,255,0.35)";
+  ctx.shadowColor = shadow;
   ctx.shadowBlur = 6;
   for (const pile of piles) {
     if (!pile.visible || isEmpty(pile)) continue;

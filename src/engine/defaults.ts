@@ -2,7 +2,7 @@ import type { SnowOptions } from "./types";
 
 export const DEFAULT_OPTIONS: Readonly<SnowOptions> = Object.freeze({
   count: 160,
-  color: "#ffffff",
+  color: "auto",
   flakeStyle: "dot",
   radius: [1, 3.5] as const,
   speed: [30, 90] as const,

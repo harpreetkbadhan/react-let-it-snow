@@ -1,0 +1,59 @@
+import { render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LetItSnow, inSeason } from "../src";
+
+describe("inSeason", () => {
+  it("always is always on", () => {
+    expect(inSeason("always", new Date(2026, 6, 1))).toBe(true);
+  });
+  it("december is only December", () => {
+    expect(inSeason("december", new Date(2026, 11, 24))).toBe(true);
+    expect(inSeason("december", new Date(2026, 0, 2))).toBe(false);
+  });
+  it("winter is December to February", () => {
+    expect(inSeason("winter", new Date(2027, 1, 10))).toBe(true);
+    expect(inSeason("winter", new Date(2027, 2, 1))).toBe(false);
+  });
+});
+
+describe("<LetItSnow />", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }),
+    });
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  it("renders snow, lights and controls with no setup", async () => {
+    const { container } = render(<LetItSnow />);
+    expect(await screen.findByRole("toolbar", { name: "Snow controls" })).toBeInTheDocument();
+    expect(container.querySelector("canvas")).not.toBeNull();
+    expect(container.querySelectorAll(".rlis-bulb").length).toBeGreaterThan(0);
+  });
+
+  it("lights and controls can be turned off or configured", async () => {
+    const { container } = render(<LetItSnow lights={false} controls={{ actions: ["pause"] }} />);
+    expect(await screen.findByRole("button", { name: "Pause" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Restart" })).toBeNull();
+    expect(container.querySelector(".rlis-bulb")).toBeNull();
+  });
+
+  it("controls={false} shows no buttons", async () => {
+    const { container } = render(<LetItSnow controls={false} />);
+    await vi.waitFor(() => expect(container.querySelector("canvas")).not.toBeNull());
+    expect(screen.queryByRole("toolbar")).toBeNull();
+  });
+
+  it("shows nothing out of season", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 6, 1));
+    const { container } = render(<LetItSnow season="december" />);
+    await Promise.resolve();
+    expect(container.innerHTML).toBe("");
+  });
+});

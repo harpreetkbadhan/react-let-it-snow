@@ -9,6 +9,8 @@ import {
   clamp,
   resolveOptions,
 } from "./defaults";
+import { backgroundsFrom, fixedPalette, paletteFor } from "./color";
+import type { SnowPalette } from "./color";
 import { drawFlakes, drawPiles } from "./draw";
 import { createFlake, isBelow, stepFlake } from "./flakes";
 import {
@@ -65,6 +67,7 @@ export class SnowEngine {
   private resizeObserver: ResizeObserver | null = null;
   private readonly pointer = new PointerTracker();
   private originX = 0;
+  private palette: SnowPalette = fixedPalette("#ffffff");
   private originY = 0;
 
   constructor(canvas: HTMLCanvasElement, options: Partial<SnowOptions> = {}, config: EngineConfig = {}) {
@@ -187,6 +190,7 @@ export class SnowEngine {
       patch.flakeStyle = this.options.flakeStyle;
     }
     if (partial.pileSelector !== undefined || partial.ground !== undefined) this.rectsDirty = true;
+    if (this.options.color !== prev.color) this.updatePalette();
     if (Object.keys(patch).length > 0) this.setState(patch);
     if (this.regularCount() > this.state.count) {
       const regular = this.flakes.filter((f) => !f.puff).slice(0, this.state.count);
@@ -415,6 +419,18 @@ export class SnowEngine {
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
     this.rectsDirty = true;
+    this.updatePalette();
+  }
+
+  /** With color "auto", match the snow to the background behind it. */
+  private updatePalette(): void {
+    const { color } = this.options;
+    if (color !== "auto") {
+      this.palette = fixedPalette(color);
+      return;
+    }
+    const from = this.container ?? document.body;
+    this.palette = paletteFor(backgroundsFrom(from));
   }
 
   private refreshPiles(): void {
@@ -504,7 +520,7 @@ export class SnowEngine {
     if (!ctx) return;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, this.width, this.height);
-    drawPiles(ctx, this.allPiles(), this.options.color);
-    drawFlakes(ctx, this.flakes, this.state.flakeStyle, this.options.color, this.dpr, this.fade);
+    drawPiles(ctx, this.allPiles(), this.palette.pile, this.palette.pileShadow);
+    drawFlakes(ctx, this.flakes, this.state.flakeStyle, this.palette.flake, this.dpr, this.fade);
   }
 }

@@ -87,6 +87,16 @@
 - [x] T044 [US6] Wire pointer listeners, sweep along path, capped puffs that never replace regular flakes in src/engine/engine.ts (data-model.md: SnowOptions.interactive, SnowOptions.pointerRadius, SnowOptions.sweepRadius)
 - [x] T045 [US6] Document options and add demo hint in README.md and examples/next-demo/app/page.tsx
 
+## Phase 6c: User Story 7 - One-step setup (P2)
+
+- [x] T046 [P] [US7] Tests for layout/_app edits, entry detection, installer choice, init/remove in tests/cli.test.ts
+- [x] T047 [US7] Pure add/remove transforms in src/cli/transform.ts
+- [x] T048 [US7] Project detection, install and init/remove commands in src/cli/project.ts and src/cli/index.ts (bin: react-let-it-snow)
+- [x] T049 [P] [US7] All-in-one LetItSnow component with season and auto header/footer piles in src/react/LetItSnow.tsx, tests in tests/let-it-snow.test.tsx
+- [x] T050 [US7] Automatic snow colour from page background in src/engine/color.ts, tests in tests/color.test.ts
+- [x] T051 [US7] End-to-end: fresh create-next-app → init → build → browser → remove restores file
+- [ ] T052 [US7] Owner publishes 0.2.0 (manual)
+
 ## Phase 7: User Story 5 - Publish and share (P5)
 
 **Goal**: Public npm package and live demo.

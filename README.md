@@ -11,13 +11,59 @@ wind and melts. One canvas, zero dependencies, about 9 kB gzipped.
 - Never blocks clicks, is hidden from screen readers, and turns off for people who ask for reduced motion
 - Works with the Next.js App Router out of the box (the bundle is marked `"use client"`)
 
-## Install
+## Easiest setup (Next.js): one command
+
+Run this in your Next.js project folder:
+
+```bash
+npx react-let-it-snow init
+```
+
+It installs the package and adds `<LetItSnow />` to `app/layout` (or `pages/_app`). Start your
+dev server and the snow, lights and buttons are there. To take it out again:
+
+```bash
+npx react-let-it-snow remove
+```
+
+## Or add one line yourself
 
 ```bash
 npm install react-let-it-snow
 ```
 
-## Quick start
+```tsx
+// app/layout.tsx
+import { LetItSnow } from "react-let-it-snow";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <LetItSnow />
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+`<LetItSnow />` includes the snow, the lights and the control bar, and it piles snow on your
+`<header>`, your `<footer>` and anything marked `data-snow-pile`. The snow colour adapts to the page:
+white on dark sites, icy blue on light sites.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `season` | `"always"` | `"december"` or `"winter"` (Dec–Feb) to switch it on only then |
+| `lights` | `true` | `false` to hide, or [ChristmasLights props](#christmaslights) |
+| `controls` | `true` | `false` to hide, or [SnowControls props](#buttons-pause-wind-melt) |
+| …and every [`<Snowfall>` option](#snowfall-options) | | e.g. `<LetItSnow count={250} controls={false} />` |
+
+## Building blocks
+
+The pieces below are what `<LetItSnow />` is made of. Use them directly for more control.
+
+### Just the snow
 
 ```tsx
 import { Snowfall } from "react-let-it-snow";
@@ -123,7 +169,7 @@ section's bottom edge. The parent shouldn't scroll on its own (`overflow: auto`)
 | Prop | Default | Description |
 |------|---------|-------------|
 | `count` | `160` | Number of flakes |
-| `color` | `"#ffffff"` | Flake and pile colour |
+| `color` | `"auto"` | `"auto"` picks white on dark pages and icy blue on light pages; or any CSS colour |
 | `flakeStyle` | `"dot"` | `"dot"`, `"crystal"` or `"sparkle"` |
 | `radius` | `[1, 3.5]` | Flake size range (px) |
 | `speed` | `[30, 90]` | Fall speed range (px/s) |
