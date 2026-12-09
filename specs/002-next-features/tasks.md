@@ -80,19 +80,19 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 ### Tests for User Story 1 ⚠️ write first, watch them fail
 
-- [ ] T020 [P] [US1] Unit-test the `data-*` parsing (kebab→camel, booleans, numbers, ranges like `"5,10"`, unknown attributes ignored; per data-model.md Script-tag settings) in tests/script-options.test.ts
-- [ ] T021 [P] [US1] Test `start`/`stop`/`controls`/`version`, single instance when loaded twice, and coexistence with a React `<LetItSnow />` (the global flag set by either wins) in tests/script-tag.test.tsx
-- [ ] T022 [P] [US1] Playwright smoke test: a plain page loads `dist/snow.global.js`, the canvas exists, the ❄ button opens the menu, `stop()` removes the nodes, in e2e/script-tag.spec.ts
+- [X] T020 [P] [US1] Unit-test the `data-*` parsing (kebab→camel, booleans, numbers, ranges like `"5,10"`, unknown attributes ignored; per data-model.md Script-tag settings) in tests/script-options.test.ts
+- [X] T021 [P] [US1] Test `start`/`stop`/`controls`/`version`, single instance when loaded twice, and coexistence with a React `<LetItSnow />` (the global flag set by either wins) in tests/script-tag.test.tsx
+- [X] T022 [P] [US1] Playwright smoke test: a plain page loads `dist/snow.global.js`, the canvas exists, the ❄ button opens the menu, `stop()` removes the nodes, in e2e/script-tag.spec.ts
 
 ### Implementation for User Story 1
 
-- [ ] T023 [US1] Implement attribute parsing `readScriptOptions(script: HTMLScriptElement): LetItSnowProps` in src/script/options.ts
-- [ ] T024 [US1] Implement the CDN entry: on DOMContentLoaded mount `<LetItSnow {...options} />` into an appended `<div data-rlis-root>`, expose `window.LetItSnow = { start, stop, controls, version }`, and guard with `window.__rlisMounted`, in src/script/index.ts
-- [ ] T025 [US1] Make `<LetItSnow />` respect `window.__rlisMounted` (set on mount, clear on unmount; skip if another instance owns it) in src/react/LetItSnow.tsx
-- [ ] T026 [US1] Add a third tsup build: IIFE `snow.global.js`, minified, `globalName: "LetItSnowBundle"`, alias `react`/`react-dom`/`react/jsx-runtime` to `preact/compat` and `preact/jsx-runtime`, in tsup.config.ts
-- [ ] T027 [US1] Add `"unpkg": "dist/snow.global.js"` and `"jsdelivr": "dist/snow.global.js"` in package.json
-- [ ] T028 [P] [US1] Add a plain HTML example using the local build in examples/plain-html/index.html
-- [ ] T029 [US1] Document "Any website (no React)" with the script line, a `data-*` table and the global API in README.md
+- [X] T023 [US1] Implement attribute parsing `readScriptOptions(script: HTMLScriptElement): LetItSnowProps` in src/script/options.ts
+- [X] T024 [US1] Implement the CDN entry: on DOMContentLoaded mount `<LetItSnow {...options} />` into an appended `<div data-rlis-root>`, expose `window.LetItSnow = { start, stop, controls, version }`, and guard with `window.__rlisMounted`, in src/script/index.ts
+- [X] T025 [US1] Make `<LetItSnow />` respect `window.__rlisMounted` (set on mount, clear on unmount; skip if another instance owns it) in src/react/LetItSnow.tsx
+- [X] T026 [US1] Add a third tsup build: IIFE `snow.global.js`, minified, `globalName: "LetItSnowBundle"`, alias `react`/`react-dom`/`react/jsx-runtime` to `preact/compat` and `preact/jsx-runtime`, in tsup.config.ts
+- [X] T027 [US1] Add `"unpkg": "dist/snow.global.js"` and `"jsdelivr": "dist/snow.global.js"` in package.json
+- [X] T028 [P] [US1] Add a plain HTML example using the local build in examples/plain-html/index.html
+- [X] T029 [US1] Document "Any website (no React)" with the script line, a `data-*` table and the global API in README.md
 
 **Checkpoint**: Release **0.6.0**. Check unpkg serves the bare URL.
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChristmasLights } from "./ChristmasLights";
 import type { ChristmasLightsProps } from "./ChristmasLights";
 import { SnowProvider } from "./context";
@@ -10,6 +10,8 @@ import type { SnowMenuProps } from "./SnowMenu";
 import type { SnowControlsProps } from "./SnowControls";
 import { Snowfall } from "./Snowfall";
 import type { SnowfallProps } from "./Snowfall";
+import { useSnow } from "./useSnow";
+import type { SnowControls as SnowControlsApi } from "./useSnow";
 
 export type Season = "always" | "december" | "winter" | "new-year";
 
@@ -42,6 +44,40 @@ export interface LetItSnowProps extends SnowfallProps {
   santa?: boolean | SantaSleighProps;
   /** When to show it. Default "always". */
   season?: Season;
+  /** Receives the controls (pause, gust, melt…) once the snow has started; null when it stops. */
+  controlsRef?: { current: SnowControlsApi | null };
+}
+
+/** Only one snow layer per page, even if the script tag and the React component are both present. */
+const OWNER_KEY = "__rlisOwner";
+type OwnerWindow = Window & { [OWNER_KEY]?: object };
+
+function useSinglePageOwner(enabled: boolean): boolean {
+  const token = useRef({});
+  const [owns, setOwns] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    const w = window as OwnerWindow;
+    if (w[OWNER_KEY] && w[OWNER_KEY] !== token.current) return;
+    w[OWNER_KEY] = token.current;
+    setOwns(true);
+    return () => {
+      if (w[OWNER_KEY] === token.current) delete w[OWNER_KEY];
+      setOwns(false);
+    };
+  }, [enabled]);
+  return owns;
+}
+
+function ControlsBridge({ target }: { target: { current: SnowControlsApi | null } }) {
+  const snow = useSnow();
+  useEffect(() => {
+    target.current = snow.ready ? snow : null;
+  }, [snow, target]);
+  useEffect(() => () => {
+    target.current = null;
+  }, [target]);
+  return null;
 }
 
 /**
@@ -55,12 +91,14 @@ export function LetItSnow({
   menu,
   santa = true,
   pileSelector = AUTO_PILE_SELECTOR,
+  controlsRef,
   ...snowProps
 }: LetItSnowProps) {
   // Decided after mount so the server and browser render the same markup.
-  const [active, setActive] = useState(false);
-  useEffect(() => setActive(inSeason(season)), [season]);
-  if (!active) return null;
+  const [inSeasonNow, setInSeasonNow] = useState(false);
+  useEffect(() => setInSeasonNow(inSeason(season)), [season]);
+  const owns = useSinglePageOwner(inSeasonNow);
+  if (!inSeasonNow || !owns) return null;
 
   return (
     <SnowProvider>
@@ -70,6 +108,7 @@ export function LetItSnow({
       {(controls === true || controls === "menu") && <SnowMenu {...menu} />}
       {controls === "bar" && <SnowControls />}
       {typeof controls === "object" && <SnowControls {...controls} />}
+      {controlsRef && <ControlsBridge target={controlsRef} />}
     </SnowProvider>
   );
 }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>react-let-it-snow on a plain HTML page</title>
+    <style>
+      body { margin: 0; min-height: 100vh; background: #0b1020; color: #e5e7eb; font: 16px/1.6 system-ui, sans-serif; }
+      main { max-width: 680px; margin: 0 auto; padding: 72px 24px; }
+      .card { background: #151a2e; border: 1px solid #262c45; border-radius: 14px; padding: 20px; margin-top: 24px; }
+      button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #334; background: #e5e7eb; color: #111; cursor: pointer; }
+      code { background: #1e2440; padding: 2px 6px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>No React here</h1>
+      <p>This page is plain HTML. The snow comes from one script line:</p>
+      <p><code>&lt;script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer&gt;&lt;/script&gt;</code></p>
+      <div class="card" data-snow-pile>
+        <p>Snow piles up on this card because it has <code>data-snow-pile</code>.</p>
+        <button type="button" onclick="this.nextElementSibling.hidden = false">Click me</button>
+        <span hidden>Clicked!</span>
+      </div>
+    </main>
+    <!-- Local build for testing. On a real site use the unpkg URL above. -->
+    <script src="../../dist/snow.global.js" defer data-santa-first-delay="1"></script>
+  </body>
+</html>

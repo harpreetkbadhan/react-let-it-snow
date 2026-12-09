@@ -71,6 +71,41 @@ light sites.
 | `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`) |
 | …and every [`<Snowfall>` option](#snowfall-options) | | e.g. `<LetItSnow count={250} controls={false} />` |
 
+## Any website (no React): one script line
+
+WordPress, Shopify, Webflow, plain HTML. Paste this before `</body>`:
+
+```html
+<script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer></script>
+```
+
+Settings go on the same tag as `data-*` attributes (the `<LetItSnow>` props in kebab-case):
+
+```html
+<script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer
+        data-count="60" data-season="december" data-santa-interval="20,40"></script>
+```
+
+| Attribute | Example | |
+|-----------|---------|---|
+| `data-count`, `data-max-count`, `data-wind`, `data-stickiness` | `"60"` | numbers |
+| `data-radius`, `data-speed` | `"1,3"` | ranges |
+| `data-color`, `data-flake-style`, `data-season` | `"december"` | text |
+| `data-ground`, `data-interactive`, `data-lights` | `"false"` | on/off |
+| `data-controls` | `"menu"`, `"bar"`, `"false"` | |
+| `data-santa` / `data-santa-interval` / `data-santa-duration` | `"false"` / `"20,40"` / `"6"` | |
+
+From your own JavaScript:
+
+```js
+LetItSnow.stop();                  // remove it
+LetItSnow.start({ count: 120 });   // start again with options
+LetItSnow.controls()?.gust();      // pause, resume, gust, moreSnow, melt…
+```
+
+Pin a version with `https://unpkg.com/react-let-it-snow@0.6/dist/snow.global.js`. If the page also renders
+`<LetItSnow />`, only one of them runs. The file is about 19 kB gzipped and needs nothing else.
+
 ## Building blocks
 
 The pieces below are what `<LetItSnow />` is made of. Use them directly for more control.
