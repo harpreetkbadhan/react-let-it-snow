@@ -1,7 +1,16 @@
 # react-let-it-snow ❄️
 
+[![npm](https://img.shields.io/npm/v/react-let-it-snow?color=2563eb)](https://www.npmjs.com/package/react-let-it-snow)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/react-let-it-snow?label=gzipped)](https://bundlephobia.com/package/react-let-it-snow)
+[![CI](https://github.com/harpreetkbadhan/react-let-it-snow/actions/workflows/ci.yml/badge.svg)](https://github.com/harpreetkbadhan/react-let-it-snow/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/react-let-it-snow)](./LICENSE)
+
+![Snow piling up on a page, a cursor clearing it, and Santa's sleigh flying past](https://raw.githubusercontent.com/harpreetkbadhan/react-let-it-snow/main/docs/preview.gif)
+
+**[Live demo](https://github.com/harpreetkbadhan/react-let-it-snow#demo)** · [All ways to install](#easiest-setup-nextjs-one-command)
+
 Snow for your React or Next.js site that **piles up on your UI**, dodges the cursor, blows in the
-wind and melts. One canvas, zero dependencies, about 9 kB gzipped.
+wind and melts, with Santa's sleigh flying past. One canvas, zero dependencies, about 15 kB gzipped.
 
 - Snow falls over the whole page, or inside one section
 - It builds up on any element you mark, and along the bottom edge

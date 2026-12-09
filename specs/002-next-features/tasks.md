@@ -62,11 +62,11 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 **Independent Test**: The GitHub README and the npm page both show the GIF and a working "Live demo" link.
 
-- [ ] T015 [P] [US2] Add a "plain HTML" demo page (copy-paste setup command and script line, links back to the main demo) in examples/next-demo/app/install/page.tsx
-- [ ] T016 [US2] Write the recording script: Playwright opens the demo, raises `count`, sweeps the cursor along a card, waits for a sleigh pass, records 8 s of webm, converts to an 800 px GIF under 3 MB with ffmpeg, in scripts/record-preview.mjs
-- [ ] T017 [US2] Generate and commit the preview GIF at docs/preview.gif (run `node scripts/record-preview.mjs` against the local demo)
-- [ ] T018 [US2] Add the GIF (absolute raw.githubusercontent URL so npm renders it), a "Live demo" link (placeholder until the owner deploys), and npm version/size/CI badges to the top of README.md
-- [ ] T019 [US2] Add `homepage` (demo URL once deployed) and `funding`-free metadata check; confirm `npm pack --dry-run` doesn't ship docs/preview.gif, in package.json
+- [X] T015 [P] [US2] Add a "plain HTML" demo page (copy-paste setup command and script line, links back to the main demo) in examples/next-demo/app/install/page.tsx
+- [X] T016 [US2] Write the recording script: Playwright opens the demo, raises `count`, sweeps the cursor along a card, waits for a sleigh pass, records 8 s of webm, converts to an 800 px GIF under 3 MB with ffmpeg, in scripts/record-preview.mjs
+- [X] T017 [US2] Generate and commit the preview GIF at docs/preview.gif (run `node scripts/record-preview.mjs` against the local demo)
+- [X] T018 [US2] Add the GIF (absolute raw.githubusercontent URL so npm renders it), a "Live demo" link (placeholder until the owner deploys), and npm version/size/CI badges to the top of README.md
+- [X] T019 [US2] Add `homepage` (demo URL once deployed) and `funding`-free metadata check; confirm `npm pack --dry-run` doesn't ship docs/preview.gif, in package.json
 
 **Checkpoint**: Release **0.5.0** (`npm version minor && git push --follow-tags`).
 
@@ -241,6 +241,8 @@ US5 ‖ US7:     T050 ‖ T053, T051 ‖ T054
 5. Each release: the tests written first fail, then pass; CI green; quickstart rows for that release checked; tag pushed.
 
 ## Owner Actions (cannot be automated)
+
+- Status 2026-12-09: README "Live demo" link and package.json `homepage` still point to GitHub; swap in the Vercel URL after deploying.
 
 - Add the `NPM_TOKEN` repository secret (npm → Access Tokens → Granular, publish rights for react-let-it-snow) before T013 is used.
 - Deploy examples/next-demo on Vercel and paste the URL into README.md and package.json `homepage` (T018/T019).
