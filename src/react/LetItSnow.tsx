@@ -3,6 +3,8 @@ import { ChristmasLights } from "./ChristmasLights";
 import type { ChristmasLightsProps } from "./ChristmasLights";
 import { SnowProvider } from "./context";
 import { SnowControls } from "./SnowControls";
+import { SantaSleigh } from "./SantaSleigh";
+import type { SantaSleighProps } from "./SantaSleigh";
 import { SnowMenu } from "./SnowMenu";
 import type { SnowMenuProps } from "./SnowMenu";
 import type { SnowControlsProps } from "./SnowControls";
@@ -32,6 +34,8 @@ export interface LetItSnowProps extends SnowfallProps {
   controls?: boolean | "menu" | "bar" | SnowControlsProps;
   /** Corner and options for the menu button. */
   menu?: SnowMenuProps;
+  /** Santa's sleigh flying past every few seconds. true (default), false, or SantaSleigh props. */
+  santa?: boolean | SantaSleighProps;
   /** When to show it. Default "always". */
   season?: Season;
 }
@@ -45,6 +49,7 @@ export function LetItSnow({
   controls = true,
   season = "always",
   menu,
+  santa = true,
   pileSelector = AUTO_PILE_SELECTOR,
   ...snowProps
 }: LetItSnowProps) {
@@ -55,6 +60,7 @@ export function LetItSnow({
 
   return (
     <SnowProvider>
+      {santa && <SantaSleigh {...(santa === true ? {} : santa)} />}
       {lights && <ChristmasLights {...(lights === true ? {} : lights)} />}
       <Snowfall pileSelector={pileSelector} {...snowProps} />
       {(controls === true || controls === "menu") && <SnowMenu {...menu} />}

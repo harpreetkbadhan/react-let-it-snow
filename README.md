@@ -58,6 +58,7 @@ light sites.
 | `season` | `"always"` | `"december"` or `"winter"` (Dec–Feb) to switch it on only then |
 | `lights` | `true` | `false` to hide, or [ChristmasLights props](#christmaslights) |
 | `controls` | `"menu"` | `"menu"` = one small ❄ button in a corner; `"bar"` = the full row of buttons; `false` = none |
+| `santa` | `true` | Santa's sleigh flies across every 5–10 s. `false` to hide, or [SantaSleigh props](#santasleigh) |
 | `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`) |
 | …and every [`<Snowfall>` option](#snowfall-options) | | e.g. `<LetItSnow count={250} controls={false} />` |
 
@@ -205,6 +206,24 @@ You can change any of these props while the snow is running.
 | `fixed` | `true` | Pin to the top of the window, or set `false` to keep it in page flow |
 | `twinkle` | `true` | Twinkle animation (off under reduced motion) |
 | `zIndex`, `className`, `style` | – | |
+
+## `<SantaSleigh>`
+
+Santa's sleigh and two reindeer fly across the top of the window, alternating direction. It flies behind
+the snow, never blocks clicks, and doesn't appear for people who ask for reduced motion.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `firstDelay` | `3` | Seconds before the first flight |
+| `interval` | `[5, 10]` | Random pause between flights, in seconds |
+| `duration` | `8` | Seconds per crossing |
+| `width` | 130–220 px (scales with window) | Sleigh width |
+| `altitude` | `[0.06, 0.16]` | Flight height range as a fraction of window height |
+| `zIndex`, `className`, `style` | `9997` | |
+
+```tsx
+<LetItSnow santa={{ interval: [20, 40] }} />   // rarer visits
+```
 
 ## Without React
 

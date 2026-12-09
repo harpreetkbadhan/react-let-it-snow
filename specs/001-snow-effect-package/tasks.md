@@ -103,7 +103,14 @@
 - [x] T054 [P] [US7] Compact SnowMenu (one corner button) as LetItSnow default instead of the full bar, in src/react/SnowMenu.tsx with tests/snow-menu.test.tsx
 - [x] T055 [US7] Lighter defaults: 90 flakes, radius 0.8–2.6 in src/engine/defaults.ts
 - [x] T056 [US7] Snow colour sampled from what's on screen (elementFromPoint), re-checked periodically, in src/engine/color.ts
-- [ ] T057 Owner publishes 0.3.0 (manual)
+- [x] T057 Owner publishes 0.3.0 (manual)
+
+### Santa's sleigh (2026-12-09: "make Santa come in 5 sec or 10")
+
+- [x] T058 [P] Tests: timing, alternating direction, cleanup, reduced motion, LetItSnow toggle in tests/santa.test.tsx
+- [x] T059 Original SVG sleigh + reindeer with galloping legs in src/react/SantaArt.tsx
+- [x] T060 SantaSleigh flight scheduler (default every 5–10 s) in src/react/SantaSleigh.tsx; on by default in LetItSnow
+- [ ] T061 Owner publishes 0.4.0 (manual)
 
 ## Phase 7: User Story 5 - Publish and share (P5)
 

@@ -7,6 +7,8 @@ export { useSnow } from "./react/useSnow";
 export type { SnowControls as SnowControlsApi } from "./react/useSnow";
 export { SnowControls } from "./react/SnowControls";
 export { SnowMenu } from "./react/SnowMenu";
+export { SantaSleigh } from "./react/SantaSleigh";
+export type { SantaSleighProps } from "./react/SantaSleigh";
 export type { MenuCorner, SnowMenuProps } from "./react/SnowMenu";
 export type { SnowAction, SnowControlsProps } from "./react/SnowControls";
 export { ChristmasLights } from "./react/ChristmasLights";
