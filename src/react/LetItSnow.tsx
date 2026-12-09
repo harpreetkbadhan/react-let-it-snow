@@ -5,6 +5,7 @@ import { SnowProvider } from "./context";
 import { SnowControls } from "./SnowControls";
 import { Countdown } from "./Countdown";
 import type { CountdownProps } from "./Countdown";
+import { Fireworks } from "./Fireworks";
 import { SantaSleigh } from "./SantaSleigh";
 import type { SantaSleighProps } from "./SantaSleigh";
 import { SnowMenu } from "./SnowMenu";
@@ -44,7 +45,10 @@ export interface LetItSnowProps extends SnowfallProps {
   menu?: SnowMenuProps;
   /** Santa's sleigh flying past every few seconds. true (default), false, or SantaSleigh props. */
   santa?: boolean | SantaSleighProps;
-  /** When to show it. Default "always". */
+  /**
+   * When to show it. Default "always". "new-year": snow as usual, but fireworks instead on
+   * 31 December and 1 January.
+   */
   season?: Season;
   /** A small "🎄 16 days to Christmas" badge. false (default), true, or Countdown props. */
   countdown?: boolean | CountdownProps;
@@ -101,9 +105,24 @@ export function LetItSnow({
 }: LetItSnowProps) {
   // Decided after mount so the server and browser render the same markup.
   const [inSeasonNow, setInSeasonNow] = useState(false);
-  useEffect(() => setInSeasonNow(inSeason(season)), [season]);
+  const [newYearNow, setNewYearNow] = useState(false);
+  useEffect(() => {
+    const now = new Date();
+    setNewYearNow(season === "new-year" && inSeason("new-year", now));
+    setInSeasonNow(season === "new-year" || inSeason(season, now));
+  }, [season]);
   const owns = useSinglePageOwner(inSeasonNow);
   if (!inSeasonNow || !owns) return null;
+
+  if (newYearNow) {
+    const newYearText = (d: Date) => (d.getMonth() === 0 ? "🎆 Happy New Year!" : "🎆 New Year's Eve");
+    return (
+      <>
+        <Fireworks />
+        {countdown && <Countdown textFor={newYearText} {...(countdown === true ? {} : countdown)} />}
+      </>
+    );
+  }
 
   return (
     <SnowProvider>

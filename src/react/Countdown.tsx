@@ -8,6 +8,8 @@ export type CountdownPosition = "top-left" | "top-right" | "bottom-left" | "bott
 export interface CountdownProps {
   /** Your own words: `{ days: "Noch {n} Tage", greeting: "Frohe Weihnachten!" }`. */
   texts?: Partial<CountdownTexts>;
+  /** Replace the text completely, e.g. for another holiday. Called on mount and at each local midnight. */
+  textFor?: (date: Date) => string;
   /** Default "top-right". */
   position?: CountdownPosition;
   /** Also show on screens narrower than 480 px. Default false. */
@@ -36,6 +38,7 @@ function cornerStyle(position: CountdownPosition): CSSProperties {
 /** A small "🎄 16 days to Christmas" badge. Shows "Merry Christmas!" on 24–26 December. */
 export function Countdown({
   texts,
+  textFor,
   position = "top-right",
   showOnMobile = false,
   onDismiss,
@@ -59,7 +62,7 @@ export function Countdown({
   }, []);
 
   if (!now || dismissed) return null;
-  const { text } = countdownText(now, texts);
+  const text = textFor ? textFor(now) : countdownText(now, texts).text;
 
   return (
     <div

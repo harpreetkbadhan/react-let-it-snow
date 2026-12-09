@@ -150,15 +150,15 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T044 [P] [US6] Test the pure fireworks physics: rocket rises to the burst height range, the burst makes 40–70 particles, gravity, drag, life, and the 400-particle cap where excess bursts are skipped (data-model.md Firework.rocket.x, Firework.rocket.y, Firework.rocket.vy, Firework.particles[], Firework.palette) in tests/fireworks.test.ts
-- [ ] T045 [P] [US6] Test `<Fireworks />` (auto-launch interval, a passive pointerdown that never calls `preventDefault`, reduced motion → nothing, cleanup) and `<LetItSnow season="new-year" />` choosing fireworks over snow on 31 Dec but snow on 30 Dec, in tests/fireworks-component.test.tsx
+- [X] T044 [P] [US6] Test the pure fireworks physics: rocket rises to the burst height range, the burst makes 40–70 particles, gravity, drag, life, and the 400-particle cap where excess bursts are skipped (data-model.md Firework.rocket.x, Firework.rocket.y, Firework.rocket.vy, Firework.particles[], Firework.palette) in tests/fireworks.test.ts
+- [X] T045 [P] [US6] Test `<Fireworks />` (auto-launch interval, a passive pointerdown that never calls `preventDefault`, reduced motion → nothing, cleanup) and `<LetItSnow season="new-year" />` choosing fireworks over snow on 31 Dec but snow on 30 Dec, in tests/fireworks-component.test.tsx
 
 ### Implementation for User Story 6
 
-- [ ] T046 [US6] Implement `FireworksEngine` (pool, launch(x?, y?), step, draw with additive glow, start/destroy) per data-model.md Firework.* in src/engine/fireworks.ts
-- [ ] T047 [US6] Implement the `<Fireworks interval? clickToLaunch? colors? />` canvas component in src/react/Fireworks.tsx
-- [ ] T048 [US6] Make `<LetItSnow season="new-year">` render Fireworks instead of Snowfall in the new-year window and show a "Happy New Year!" countdown greeting at local midnight, in src/react/LetItSnow.tsx
-- [ ] T049 [US6] Export `Fireworks` and `FireworksEngine` from src/index.ts, and document fireworks in README.md
+- [X] T046 [US6] Implement `FireworksEngine` (pool, launch(x?, y?), step, draw with additive glow, start/destroy) per data-model.md Firework.* in src/engine/fireworks.ts
+- [X] T047 [US6] Implement the `<Fireworks interval? clickToLaunch? colors? />` canvas component in src/react/Fireworks.tsx
+- [X] T048 [US6] Make `<LetItSnow season="new-year">` render Fireworks instead of Snowfall in the new-year window and show a "Happy New Year!" countdown greeting at local midnight, in src/react/LetItSnow.tsx
+- [X] T049 [US6] Export `Fireworks` and `FireworksEngine` from src/index.ts, and document fireworks in README.md
 
 **Checkpoint**: Release **0.8.0** by 28 Dec.
 

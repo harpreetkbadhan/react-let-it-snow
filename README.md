@@ -64,7 +64,7 @@ light sites.
 
 | Prop | Default | Description |
 |------|---------|-------------|
-| `season` | `"always"` | `"december"` or `"winter"` (Dec–Feb) to switch it on only then |
+| `season` | `"always"` | `"december"` or `"winter"` (Dec–Feb) to switch it on only then; `"new-year"` = snow as usual, **fireworks on 31 Dec – 1 Jan** |
 | `lights` | `false` | `true` to add twinkling lights along the top, or [ChristmasLights props](#christmaslights) |
 | `controls` | `"menu"` | `"menu"` = one small ❄ button in a corner; `"bar"` = the full row of buttons; `false` = none |
 | `countdown` | `false` | `true` shows a small "🎄 16 days to Christmas" badge (Merry Christmas! on 24–26 Dec); or [Countdown props](#countdown) |
@@ -293,6 +293,20 @@ A small badge counting the days to 25 December in the visitor's own time zone. I
 ```
 
 Script tag: `data-countdown="true"`. Helpers `daysUntilChristmas(date)` and `countdownText(date, texts)` are exported too.
+
+## New Year fireworks
+
+```tsx
+<LetItSnow season="new-year" countdown />
+```
+
+Snow falls as usual. On 31 December and 1 January (visitor's local time) the snow is replaced by
+fireworks: rockets burst every couple of seconds, and clicking anywhere launches one there. The
+click still reaches your page. With `countdown`, the badge says "🎆 New Year's Eve", then
+"🎆 Happy New Year!" from midnight. Nothing runs for people who ask for reduced motion.
+
+Use `<Fireworks />` on its own any time (props: `interval`, `clickToLaunch`, `colors`, `zIndex`).
+Script tag: `data-season="new-year"`. Preview it today: `examples/plain-html/new-year.html`.
 
 ## Without React
 
