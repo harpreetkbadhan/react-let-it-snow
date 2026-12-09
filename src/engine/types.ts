@@ -37,13 +37,13 @@ export interface Pile {
 }
 
 export interface SnowOptions {
-  /** Number of flakes. Default 160. */
+  /** Number of flakes. Default 90. */
   count: number;
   /** Flake colour, or "auto" (default): white on dark pages, icy blue on light pages. */
   color: string;
   /** Flake look. Default "dot". */
   flakeStyle: FlakeStyle;
-  /** [min, max] flake radius in px. Default [1, 3.5]. */
+  /** [min, max] flake radius in px. Default [0.8, 2.6]. */
   radius: readonly [number, number];
   /** [min, max] fall speed in px/s. Default [30, 90]. */
   speed: readonly [number, number];

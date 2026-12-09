@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
+import { ALL_ACTIONS, actionHandlers } from "./actions";
+import type { ActionLabels, SnowAction } from "./actions";
 import { useSnow } from "./useSnow";
 
-export type SnowAction = "pause" | "restart" | "gust" | "more" | "style" | "melt";
+export type { SnowAction } from "./actions";
 
 export interface SnowControlsProps {
   /** Which buttons to show, in order. Default: all. */
@@ -9,24 +11,12 @@ export interface SnowControlsProps {
   /** Where the bar floats. "inline" puts it in normal page flow. Default "bottom". */
   position?: "bottom" | "top" | "inline";
   /** Override button text. */
-  labels?: Partial<Record<SnowAction | "resume", string>>;
+  labels?: Partial<ActionLabels>;
   className?: string;
   style?: CSSProperties;
   buttonClassName?: string;
   buttonStyle?: CSSProperties;
 }
-
-const ALL_ACTIONS: readonly SnowAction[] = ["pause", "restart", "gust", "more", "style", "melt"];
-
-const DEFAULT_LABELS: Record<SnowAction | "resume", string> = {
-  pause: "Pause",
-  resume: "Resume",
-  restart: "Restart",
-  gust: "Gust of wind",
-  more: "More snow",
-  style: "Flake style",
-  melt: "Melt the snow",
-};
 
 const BAR_POSITION: Record<NonNullable<SnowControlsProps["position"]>, CSSProperties> = {
   bottom: { position: "fixed", bottom: 16, left: "50%", transform: "translateX(-50%)", zIndex: 10000 },
@@ -57,16 +47,7 @@ export function SnowControls({
   buttonStyle,
 }: SnowControlsProps) {
   const snow = useSnow();
-  const text = { ...DEFAULT_LABELS, ...labels };
-  const handlers: Record<SnowAction, () => void> = {
-    pause: snow.toggle,
-    restart: snow.restart,
-    gust: () => snow.gust(),
-    more: () => snow.moreSnow(),
-    style: snow.cycleFlakeStyle,
-    melt: snow.melt,
-  };
-  const labelFor = (a: SnowAction) => (a === "pause" && snow.paused ? text.resume : text[a]);
+  const { run: handlers, label: labelFor } = actionHandlers(snow, labels);
 
   return (
     <div

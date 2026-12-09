@@ -95,7 +95,15 @@
 - [x] T049 [P] [US7] All-in-one LetItSnow component with season and auto header/footer piles in src/react/LetItSnow.tsx, tests in tests/let-it-snow.test.tsx
 - [x] T050 [US7] Automatic snow colour from page background in src/engine/color.ts, tests in tests/color.test.ts
 - [x] T051 [US7] End-to-end: fresh create-next-app → init → build → browser → remove restores file
-- [ ] T052 [US7] Owner publishes 0.2.0 (manual)
+- [x] T052 [US7] Owner publishes 0.2.0 (manual)
+
+### Feedback from a real site (2026-12-09): "too crowded"
+
+- [x] T053 [US7] Piles only on [data-snow-pile] (cards' inner header/footer were getting snow lines) in src/react/LetItSnow.tsx
+- [x] T054 [P] [US7] Compact SnowMenu (one corner button) as LetItSnow default instead of the full bar, in src/react/SnowMenu.tsx with tests/snow-menu.test.tsx
+- [x] T055 [US7] Lighter defaults: 90 flakes, radius 0.8–2.6 in src/engine/defaults.ts
+- [x] T056 [US7] Snow colour sampled from what's on screen (elementFromPoint), re-checked periodically, in src/engine/color.ts
+- [ ] T057 Owner publishes 0.3.0 (manual)
 
 ## Phase 7: User Story 5 - Publish and share (P5)
 

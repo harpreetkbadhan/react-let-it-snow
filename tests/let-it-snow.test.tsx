@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { LetItSnow, inSeason } from "../src";
+import { AUTO_PILE_SELECTOR, LetItSnow, inSeason } from "../src";
 
 describe("inSeason", () => {
   it("always is always on", () => {
@@ -29,11 +29,21 @@ describe("<LetItSnow />", () => {
     vi.useRealTimers();
   });
 
-  it("renders snow, lights and controls with no setup", async () => {
+  it("renders snow, lights and a small menu button with no setup", async () => {
     const { container } = render(<LetItSnow />);
-    expect(await screen.findByRole("toolbar", { name: "Snow controls" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Snow controls" })).toBeInTheDocument();
+    expect(screen.queryByRole("toolbar")).toBeNull();
     expect(container.querySelector("canvas")).not.toBeNull();
     expect(container.querySelectorAll(".rlis-bulb").length).toBeGreaterThan(0);
+  });
+
+  it("only piles on elements marked data-snow-pile, not every header/footer", () => {
+    expect(AUTO_PILE_SELECTOR).toBe("[data-snow-pile]");
+  });
+
+  it("controls='bar' shows the full button bar", async () => {
+    render(<LetItSnow controls="bar" />);
+    expect(await screen.findByRole("toolbar", { name: "Snow controls" })).toBeInTheDocument();
   });
 
   it("lights and controls can be turned off or configured", async () => {
@@ -47,6 +57,7 @@ describe("<LetItSnow />", () => {
     const { container } = render(<LetItSnow controls={false} />);
     await vi.waitFor(() => expect(container.querySelector("canvas")).not.toBeNull());
     expect(screen.queryByRole("toolbar")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Snow controls" })).toBeNull();
   });
 
   it("shows nothing out of season", async () => {

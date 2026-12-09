@@ -48,15 +48,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-`<LetItSnow />` includes the snow, the lights and the control bar, and it piles snow on your
-`<header>`, your `<footer>` and anything marked `data-snow-pile`. The snow colour adapts to the page:
-white on dark sites, icy blue on light sites.
+`<LetItSnow />` includes the snow, the lights, and a small ❄ button in the bottom-right corner
+that opens the controls. Snow piles along the bottom of the window, and on any element you mark
+with `data-snow-pile`. The snow colour adapts to what's on screen: white on dark sites, icy blue on
+light sites.
 
 | Prop | Default | Description |
 |------|---------|-------------|
 | `season` | `"always"` | `"december"` or `"winter"` (Dec–Feb) to switch it on only then |
 | `lights` | `true` | `false` to hide, or [ChristmasLights props](#christmaslights) |
-| `controls` | `true` | `false` to hide, or [SnowControls props](#buttons-pause-wind-melt) |
+| `controls` | `"menu"` | `"menu"` = one small ❄ button in a corner; `"bar"` = the full row of buttons; `false` = none |
+| `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`) |
 | …and every [`<Snowfall>` option](#snowfall-options) | | e.g. `<LetItSnow count={250} controls={false} />` |
 
 ## Building blocks
@@ -149,6 +151,9 @@ function WindButton() {
 | `setFlakeStyle(style)`, `cycleFlakeStyle()` | `"dot"`, `"crystal"` or `"sparkle"` |
 | `melt()` | Fade the flakes and melt the piles. `restart()` brings the snow back |
 
+For a compact version, use `<SnowMenu />`: one small ❄ button that opens the same actions.
+Props: `corner`, `actions`, `labels`, `zIndex`, `className`, `style`.
+
 `<SnowControls>` props: `actions` (which buttons, in order: `"pause" | "restart" | "gust" | "more" | "style" | "melt"`),
 `position` (`"bottom"` (default), `"top"` or `"inline"`), `labels`, `className`, `style`, `buttonClassName`, `buttonStyle`.
 
@@ -168,10 +173,10 @@ section's bottom edge. The parent shouldn't scroll on its own (`overflow: auto`)
 
 | Prop | Default | Description |
 |------|---------|-------------|
-| `count` | `160` | Number of flakes |
+| `count` | `90` | Number of flakes |
 | `color` | `"auto"` | `"auto"` picks white on dark pages and icy blue on light pages; or any CSS colour |
 | `flakeStyle` | `"dot"` | `"dot"`, `"crystal"` or `"sparkle"` |
-| `radius` | `[1, 3.5]` | Flake size range (px) |
+| `radius` | `[0.8, 2.6]` | Flake size range (px) |
 | `speed` | `[30, 90]` | Fall speed range (px/s) |
 | `wind` | `0` | Steady sideways wind (px/s); negative blows left |
 | `interactive` | `true` | Flakes dodge the cursor; moving it over piled snow clears it |

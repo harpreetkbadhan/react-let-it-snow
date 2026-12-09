@@ -1,10 +1,10 @@
 import type { SnowOptions } from "./types";
 
 export const DEFAULT_OPTIONS: Readonly<SnowOptions> = Object.freeze({
-  count: 160,
+  count: 90,
   color: "auto",
   flakeStyle: "dot",
-  radius: [1, 3.5] as const,
+  radius: [0.8, 2.6] as const,
   speed: [30, 90] as const,
   wind: 0,
   pileSelector: "[data-snow-pile]",

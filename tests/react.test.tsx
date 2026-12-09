@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ChristmasLights, SnowControls, SnowProvider, Snowfall, useSnow } from "../src";
+import { ChristmasLights, DEFAULT_OPTIONS, SnowControls, SnowProvider, Snowfall, useSnow } from "../src";
 
 function setReducedMotion(matches: boolean) {
   Object.defineProperty(window, "matchMedia", {
@@ -110,7 +110,7 @@ describe("Snowfall prop updates", () => {
         <Probe />
       </SnowProvider>,
     );
-    expect(await screen.findByText("count:160")).toBeInTheDocument();
+    expect(await screen.findByText(`count:${DEFAULT_OPTIONS.count}`)).toBeInTheDocument();
   });
 
   it("starts paused when paused is set", async () => {

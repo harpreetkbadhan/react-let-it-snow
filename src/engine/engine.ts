@@ -9,7 +9,7 @@ import {
   clamp,
   resolveOptions,
 } from "./defaults";
-import { backgroundsFrom, fixedPalette, paletteFor } from "./color";
+import { fixedPalette, paletteAtPoints } from "./color";
 import type { SnowPalette } from "./color";
 import { drawFlakes, drawPiles } from "./draw";
 import { createFlake, isBelow, stepFlake } from "./flakes";
@@ -429,12 +429,16 @@ export class SnowEngine {
       this.palette = fixedPalette(color);
       return;
     }
-    const from = this.container ?? document.body;
-    this.palette = paletteFor(backgroundsFrom(from));
+    const r = this.container?.getBoundingClientRect() ?? { left: 0, top: 0, width: this.width, height: this.height };
+    const y = r.top + r.height / 2;
+    const points = [0.2, 0.5, 0.8].map((f) => [r.left + r.width * f, y] as const);
+    this.palette = paletteAtPoints(points, this.container ?? document.body);
   }
 
   private refreshPiles(): void {
     this.rectsDirty = false;
+    // Re-check the background now and then, so the snow follows a dark-mode switch.
+    if (this.frame % (RECT_REFRESH_FRAMES * 4) === 0) this.updatePalette();
     const { x: ox, y: oy } = this.origin();
     this.originX = ox;
     this.originY = oy;

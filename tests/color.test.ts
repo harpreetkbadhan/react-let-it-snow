@@ -5,6 +5,7 @@ import {
   backgroundsFrom,
   fixedPalette,
   luminance,
+  paletteAtPoints,
   paletteFor,
   parseRgb,
 } from "../src/engine/color";
@@ -42,6 +43,19 @@ describe("snow colour", () => {
     expect(list[1]).toBe("rgb(1, 2, 3)");
     expect(paletteFor(list)).toBe(DARK_BG_PALETTE);
     outer.remove();
+  });
+
+  it("samples what's on screen and goes with the majority", () => {
+    const dark = document.createElement("main");
+    dark.style.backgroundColor = "rgb(0, 0, 0)";
+    document.body.appendChild(dark);
+    const original = document.elementFromPoint;
+    document.elementFromPoint = (x: number) => (x < 100 ? document.body : dark);
+    expect(paletteAtPoints([[50, 10], [200, 10], [300, 10]], document.body)).toBe(DARK_BG_PALETTE);
+    document.elementFromPoint = () => null;
+    expect(paletteAtPoints([[1, 1]], dark)).toBe(DARK_BG_PALETTE);
+    document.elementFromPoint = original;
+    dark.remove();
   });
 
   it("a fixed colour is used for flakes and piles", () => {

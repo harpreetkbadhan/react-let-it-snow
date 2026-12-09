@@ -58,6 +58,24 @@ export function backgroundsFrom(start: Element | null): string[] {
   return out;
 }
 
+/**
+ * Palette for what's actually on screen: looks at the topmost element at a few points
+ * (left, centre, right) and goes with the majority. Falls back to `fallback`'s ancestors.
+ */
+export function paletteAtPoints(points: readonly (readonly [number, number])[], fallback: Element | null): SnowPalette {
+  if (typeof document.elementFromPoint !== "function") return paletteFor(backgroundsFrom(fallback));
+  let light = 0;
+  let dark = 0;
+  for (const [x, y] of points) {
+    const el = document.elementFromPoint(x, y);
+    if (!el) continue;
+    if (paletteFor(backgroundsFrom(el)) === LIGHT_BG_PALETTE) light++;
+    else dark++;
+  }
+  if (light + dark === 0) return paletteFor(backgroundsFrom(fallback));
+  return light > dark ? LIGHT_BG_PALETTE : DARK_BG_PALETTE;
+}
+
 export function fixedPalette(color: string): SnowPalette {
   return { flake: color, pile: color, pileShadow: DARK_BG_PALETTE.pileShadow };
 }
