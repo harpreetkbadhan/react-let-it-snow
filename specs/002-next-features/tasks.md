@@ -21,19 +21,19 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 ## Phase 1: Setup
 
-- [ ] T001 Add dev dependencies `preact` and `@playwright/test` and scripts `size` (`node scripts/check-size.mjs`) and `e2e` (`playwright test`) in package.json
-- [ ] T002 [P] Create `e2e/` folder with Playwright config (chromium only, webServer serving repo root on port 4321) in playwright.config.ts
-- [ ] T003 [P] Add `docs/` folder with placeholder `docs/.gitkeep` and ignore `test-results/`, `playwright-report/` in .gitignore
+- [X] T001 Add dev dependencies `preact` and `@playwright/test` and scripts `size` (`node scripts/check-size.mjs`) and `e2e` (`playwright test`) in package.json
+- [X] T002 [P] Create `e2e/` folder with Playwright config (chromium only, webServer serving repo root on port 4321) in playwright.config.ts
+- [X] T003 [P] Add `docs/` folder with placeholder `docs/.gitkeep` and ignore `test-results/`, `playwright-report/` in .gitignore
 
 ---
 
 ## Phase 2: Foundational (blocks the stories noted)
 
-- [ ] T004 [P] Write tests for the `"new-year"` season (31 Dec 00:00 – 1 Jan 23:59 local, per data-model.md Season.new-year) in tests/let-it-snow.test.tsx
-- [ ] T005 Extend `Season` and `inSeason()` with `"new-year"` in src/react/LetItSnow.tsx (needed by US6)
-- [ ] T006 [P] Write tests for `SnowEngine.groundSurfaceAt(x)` (returns window bottom when ground is off; pile surface when on) in tests/engine.test.ts
-- [ ] T007 Implement and document `groundSurfaceAt(x)` in src/engine/engine.ts (needed by US3, US7)
-- [ ] T008 [P] Export `paletteAtPoints` and the `SnowPalette` type from src/index.ts (needed by US5)
+- [X] T004 [P] Write tests for the `"new-year"` season (31 Dec 00:00 – 1 Jan 23:59 local, per data-model.md Season.new-year) in tests/let-it-snow.test.tsx
+- [X] T005 Extend `Season` and `inSeason()` with `"new-year"` in src/react/LetItSnow.tsx (needed by US6)
+- [X] T006 [P] Write tests for `SnowEngine.groundSurfaceAt(x)` (returns window bottom when ground is off; pile surface when on) in tests/engine.test.ts
+- [X] T007 Implement and document `groundSurfaceAt(x)` in src/engine/engine.ts (needed by US3, US7)
+- [X] T008 [P] Export `paletteAtPoints` and the `SnowPalette` type from src/index.ts (needed by US5)
 
 **Checkpoint**: Foundation ready. All existing 99 tests are still green.
 
@@ -45,12 +45,12 @@ description: "Task list for Next Features (0.5 → 1.0)"
 
 **Independent Test**: A pull request with a failing test turns red. Pushing tag `v0.5.0` on a green commit publishes 0.5.0 and creates a GitHub release. Pushing the same tag again fails with a clear message.
 
-- [ ] T009 [P] [US8] Write tests for the size checker (fails when a fixture is over budget, passes under it) in tests/check-size.test.ts
-- [ ] T010 [US8] Implement the gzip budget check (`dist/index.js` ≤ 20 kB, `dist/snow.global.js` ≤ 25 kB if present, prints sizes, exit 1 over budget) in scripts/check-size.mjs
-- [ ] T011 [US8] Add the CI workflow (Node 22: `npm ci`, typecheck, `vitest run --coverage` with an 80% lines threshold, build, size) on push and pull_request in .github/workflows/ci.yml
-- [ ] T012 [US8] Add an 80% coverage threshold to vitest.config.ts so CI fails below it
-- [ ] T013 [US8] Add the release workflow on tags `v*`: check the tag equals the package.json version, refuse if `npm view react-let-it-snow@<version>` exists, `npm publish --provenance --access public` with `NODE_AUTH_TOKEN=${{ secrets.NPM_TOKEN }}`, then `gh release create --generate-notes` (permissions: `contents: write`, `id-token: write`) in .github/workflows/release.yml
-- [ ] T014 [US8] Document the release steps (add the `NPM_TOKEN` secret once; then `npm version minor && git push --follow-tags`) in README.md under "Publishing (maintainers)"
+- [X] T009 [P] [US8] Write tests for the size checker (fails when a fixture is over budget, passes under it) in tests/check-size.test.ts
+- [X] T010 [US8] Implement the gzip budget check (`dist/index.js` ≤ 20 kB, `dist/snow.global.js` ≤ 25 kB if present, prints sizes, exit 1 over budget) in scripts/check-size.mjs
+- [X] T011 [US8] Add the CI workflow (Node 22: `npm ci`, typecheck, `vitest run --coverage` with an 80% lines threshold, build, size) on push and pull_request in .github/workflows/ci.yml
+- [X] T012 [US8] Add an 80% coverage threshold to vitest.config.ts so CI fails below it
+- [X] T013 [US8] Add the release workflow on tags `v*`: check the tag equals the package.json version, refuse if `npm view react-let-it-snow@<version>` exists, `npm publish --provenance --access public` with `NODE_AUTH_TOKEN=${{ secrets.NPM_TOKEN }}`, then `gh release create --generate-notes` (permissions: `contents: write`, `id-token: write`) in .github/workflows/release.yml
+- [X] T014 [US8] Document the release steps (add the `NPM_TOKEN` secret once; then `npm version minor && git push --follow-tags`) in README.md under "Publishing (maintainers)"
 
 **Checkpoint**: CI badge green; the next release ships from a tag.
 

@@ -177,3 +177,29 @@ describe("SnowEngine review fixes", () => {
     e.destroy();
   });
 });
+
+describe("groundSurfaceAt", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    Object.defineProperty(window, "innerWidth", { value: 800, configurable: true });
+    Object.defineProperty(window, "innerHeight", { value: 600, configurable: true });
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it("is the bottom edge without ground snow", () => {
+    const e = makeEngine({ ground: false });
+    e.start();
+    e.step(0.016);
+    expect(e.groundSurfaceAt(400)).toBe(600);
+    e.destroy();
+  });
+
+  it("rises as ground snow piles up", () => {
+    const e = makeEngine({ count: 300 });
+    e.start();
+    for (let i = 0; i < 300; i++) e.step(0.05);
+    expect(e.groundSurfaceAt(400)).toBeLessThan(600);
+    expect(e.groundSurfaceAt(400)).toBeGreaterThanOrEqual(600 - 22);
+    e.destroy();
+  });
+});

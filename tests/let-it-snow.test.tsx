@@ -10,6 +10,13 @@ describe("inSeason", () => {
     expect(inSeason("december", new Date(2026, 11, 24))).toBe(true);
     expect(inSeason("december", new Date(2026, 0, 2))).toBe(false);
   });
+  it("new-year is 31 Dec 00:00 to 1 Jan 23:59 local time", () => {
+    expect(inSeason("new-year", new Date(2026, 11, 30, 23, 59))).toBe(false);
+    expect(inSeason("new-year", new Date(2026, 11, 31, 0, 0))).toBe(true);
+    expect(inSeason("new-year", new Date(2027, 0, 1, 23, 59))).toBe(true);
+    expect(inSeason("new-year", new Date(2027, 0, 2, 0, 0))).toBe(false);
+  });
+
   it("winter is December to February", () => {
     expect(inSeason("winter", new Date(2027, 1, 10))).toBe(true);
     expect(inSeason("winter", new Date(2027, 2, 1))).toBe(false);

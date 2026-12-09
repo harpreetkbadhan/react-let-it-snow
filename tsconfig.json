@@ -13,5 +13,6 @@
     "declaration": true,
     "types": ["vitest/globals", "node"]
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests"],
+  "exclude": ["e2e", "playwright.config.ts"]
 }

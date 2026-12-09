@@ -200,6 +200,11 @@ export class SnowEngine {
     this.renderIfStill();
   }
 
+  /** Y (px, in the snow area) of the ground snow surface above x; the bottom edge if there's no ground snow. */
+  groundSurfaceAt(x: number): number {
+    return this.ground ? surfaceAt(this.ground, x) : this.height;
+  }
+
   /** Advance the simulation by dt seconds (exposed for tests). */
   step(dt: number): void {
     const t = clamp(dt, 0, MAX_FRAME_DT);

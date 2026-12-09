@@ -260,10 +260,22 @@ Planning docs (GitHub Spec Kit) are in `specs/001-snow-effect-package/`.
 
 ## Publishing (maintainers)
 
+Releases are published by GitHub Actions when a version tag is pushed.
+
+**One-time setup:** create an npm access token (npmjs.com → Access Tokens → Granular, with publish
+rights for `react-let-it-snow`) and add it to the repo as the secret `NPM_TOKEN`
+(GitHub → Settings → Secrets and variables → Actions).
+
+**Each release:**
+
 ```bash
-npm login
-npm publish --access public   # runs typecheck, tests and build first
+npm version minor          # or patch; updates package.json and creates the tag
+git push --follow-tags     # CI checks, publishes to npm with provenance, creates a GitHub release
 ```
+
+The release stops with a clear message if the tag doesn't match `package.json` or that version is
+already on npm. Every push and pull request also runs type check, tests (≥ 80% coverage), build and
+the size budget (`npm run size`).
 
 To deploy the demo on Vercel, import the repo and set **Root Directory** to `examples/next-demo`.
 Its build script builds the package first.

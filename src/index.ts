@@ -18,4 +18,6 @@ export { SnowEngine } from "./engine/engine";
 export type { EngineConfig } from "./engine/engine";
 export { DEFAULT_OPTIONS } from "./engine/defaults";
 export { FLAKE_STYLES } from "./engine/types";
+export { paletteAtPoints } from "./engine/color";
+export type { SnowPalette } from "./engine/color";
 export type { FlakeStyle, SnowOptions, SnowState } from "./engine/types";

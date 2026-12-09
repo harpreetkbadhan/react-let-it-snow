@@ -47,7 +47,9 @@
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "demo": "npm run build && npm run dev -w next-demo",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "size": "node scripts/check-size.mjs",
+    "e2e": "playwright test"
   },
   "keywords": [
     "react",
@@ -66,6 +68,7 @@
     "react-dom": ">=17"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24.19.4",
@@ -73,6 +76,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.0.1",
+    "preact": "^11.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsup": "^9.0.0",

@@ -11,11 +11,15 @@ import type { SnowControlsProps } from "./SnowControls";
 import { Snowfall } from "./Snowfall";
 import type { SnowfallProps } from "./Snowfall";
 
-export type Season = "always" | "december" | "winter";
+export type Season = "always" | "december" | "winter" | "new-year";
 
-/** Is the snow in season on this date? "winter" = December to February. */
+/**
+ * Is it in season on this date (local time)? "winter" = December to February;
+ * "new-year" = 31 December and 1 January.
+ */
 export function inSeason(season: Season, date: Date = new Date()): boolean {
   const month = date.getMonth();
+  if (season === "new-year") return (month === 11 && date.getDate() === 31) || (month === 0 && date.getDate() === 1);
   if (season === "december") return month === 11;
   if (season === "winter") return month === 11 || month <= 1;
   return true;
