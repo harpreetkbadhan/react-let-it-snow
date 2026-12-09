@@ -1,0 +1,78 @@
+{
+  "name": "react-let-it-snow",
+  "version": "0.1.0",
+  "description": "Falling snow that piles up on your UI. A Christmas snow effect for React and Next.js, with wind gusts, flake styles, and melting.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harpreetkbadhan/react-let-it-snow.git"
+  },
+  "homepage": "https://github.com/harpreetkbadhan/react-let-it-snow#readme",
+  "bugs": {
+    "url": "https://github.com/harpreetkbadhan/react-let-it-snow/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "workspaces": [
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "demo": "npm run build && npm run dev -w next-demo",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "snow",
+    "snowfall",
+    "christmas",
+    "holiday",
+    "winter",
+    "canvas",
+    "animation",
+    "effect"
+  ],
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

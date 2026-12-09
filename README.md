@@ -1,0 +1,203 @@
+# react-let-it-snow ❄️
+
+Snow for your React or Next.js site that **piles up on your UI**, dodges the cursor, blows in the
+wind and melts. One canvas, zero dependencies, about 9 kB gzipped.
+
+- Snow falls over the whole page, or inside one section
+- It builds up on any element you mark, and along the bottom edge
+- Moving the cursor pushes flakes aside; brushing over piled snow clears it and kicks up a puff
+- Pause, Restart, Gust of wind, More snow, Flake style (soft / crystal / sparkle), Melt the snow
+- Twinkling Christmas lights
+- Never blocks clicks, is hidden from screen readers, and turns off for people who ask for reduced motion
+- Works with the Next.js App Router out of the box (the bundle is marked `"use client"`)
+
+## Install
+
+```bash
+npm install react-let-it-snow
+```
+
+## Quick start
+
+```tsx
+import { Snowfall } from "react-let-it-snow";
+
+export default function App() {
+  return (
+    <>
+      <Snowfall />
+      {/* your site */}
+    </>
+  );
+}
+```
+
+### Next.js (App Router)
+
+Put it in `app/layout.tsx`. It's safe to import from a Server Component.
+
+```tsx
+import { Snowfall, ChristmasLights } from "react-let-it-snow";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <ChristmasLights />
+        <Snowfall />
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+### Next.js (Pages Router)
+
+Add `<Snowfall />` to `pages/_app.tsx`.
+
+## Make snow pile up
+
+Add `data-snow-pile` to any element. Snow builds up along its top edge and stays attached when
+the page scrolls.
+
+```tsx
+<div className="card" data-snow-pile>…</div>
+```
+
+## Buttons (pause, wind, melt…)
+
+Wrap the page in `<SnowProvider>`. Then use the ready-made bar, or build your own buttons with
+`useSnow()`.
+
+```tsx
+import { SnowProvider, Snowfall, SnowControls } from "react-let-it-snow";
+
+<SnowProvider>
+  <Snowfall />
+  <SnowControls />   {/* Pause · Restart · Gust of wind · More snow · Flake style · Melt the snow */}
+  {children}
+</SnowProvider>
+```
+
+```tsx
+"use client";
+import { useSnow } from "react-let-it-snow";
+
+function WindButton() {
+  const snow = useSnow();
+  return <button onClick={() => snow.gust()}>Gust of wind</button>;
+}
+```
+
+`useSnow()` returns:
+
+| Field | Description |
+|-------|-------------|
+| `paused`, `melting`, `flakeStyle`, `count` | Current state |
+| `ready` | `false` until the snow has started |
+| `pause()`, `resume()`, `toggle()` | Freeze or continue |
+| `restart()` | Clear all snow and start again |
+| `gust(strength?)` | A burst of wind. Positive values blow right; with no value it picks a random strong gust |
+| `moreSnow(amount?)` | Add flakes (default: half as many again), up to `maxCount` |
+| `setFlakeStyle(style)`, `cycleFlakeStyle()` | `"dot"`, `"crystal"` or `"sparkle"` |
+| `melt()` | Fade the flakes and melt the piles. `restart()` brings the snow back |
+
+`<SnowControls>` props: `actions` (which buttons, in order: `"pause" | "restart" | "gust" | "more" | "style" | "melt"`),
+`position` (`"bottom"` (default), `"top"` or `"inline"`), `labels`, `className`, `style`, `buttonClassName`, `buttonStyle`.
+
+## Snow inside one section
+
+```tsx
+<div style={{ position: "relative" }}>
+  <Snowfall fullScreen={false} />
+  …
+</div>
+```
+
+The snow fills the nearest parent, which needs `position: relative`. Ground snow piles on that
+section's bottom edge. The parent shouldn't scroll on its own (`overflow: auto`); page scrolling is fine.
+
+## `<Snowfall>` options
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `count` | `160` | Number of flakes |
+| `color` | `"#ffffff"` | Flake and pile colour |
+| `flakeStyle` | `"dot"` | `"dot"`, `"crystal"` or `"sparkle"` |
+| `radius` | `[1, 3.5]` | Flake size range (px) |
+| `speed` | `[30, 90]` | Fall speed range (px/s) |
+| `wind` | `0` | Steady sideways wind (px/s); negative blows left |
+| `interactive` | `true` | Flakes dodge the cursor; moving it over piled snow clears it |
+| `pointerRadius` | `110` | How far from the cursor flakes are pushed (px) |
+| `sweepRadius` | `28` | Width of the path the cursor clears through piled snow (px) |
+| `pileSelector` | `"[data-snow-pile]"` | Elements snow piles up on; `""` turns this off |
+| `ground` | `true` | Pile snow along the bottom edge |
+| `maxPileHeight` | `10` | Deepest snow on an element (px) |
+| `maxGroundHeight` | `22` | Deepest snow on the ground (px) |
+| `stickiness` | `0.35` | Chance (0–1) a flake that hits an element stays there |
+| `maxCount` | `1200` | Most flakes "More snow" can reach |
+| `fullScreen` | `true` | `false` = fill the nearest parent instead of the window |
+| `zIndex` | `9999` | Canvas stacking order |
+| `paused` | – | Pause or resume from props |
+| `respectReducedMotion` | `true` | Show no snow to people who ask for reduced motion |
+| `className`, `style` | – | Applied to the canvas |
+
+You can change any of these props while the snow is running.
+
+## `<ChristmasLights>`
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `count` | `24` | Number of bulbs (max 200) |
+| `colors` | red, yellow, green, blue, pink | Bulb colours, repeated in order |
+| `fixed` | `true` | Pin to the top of the window, or set `false` to keep it in page flow |
+| `twinkle` | `true` | Twinkle animation (off under reduced motion) |
+| `zIndex`, `className`, `style` | – | |
+
+## Without React
+
+`SnowEngine` is framework-free:
+
+```ts
+import { SnowEngine } from "react-let-it-snow";
+
+const engine = new SnowEngine(canvasElement, { count: 200 });
+engine.start();
+engine.gust();
+engine.destroy();
+```
+
+## Demo
+
+`examples/next-demo` is a Next.js app with every feature. To run it:
+
+```bash
+npm install
+npm run demo        # http://localhost:3000
+```
+
+## Development
+
+```bash
+npm test            # unit + component tests
+npm run coverage    # coverage report
+npm run typecheck
+npm run build       # dist/ (ESM + CJS + types)
+```
+
+Planning docs (GitHub Spec Kit) are in `specs/001-snow-effect-package/`.
+
+## Publishing (maintainers)
+
+```bash
+npm login
+npm publish --access public   # runs typecheck, tests and build first
+```
+
+To deploy the demo on Vercel, import the repo and set **Root Directory** to `examples/next-demo`.
+Its build script builds the package first.
+
+## License
+
+MIT
