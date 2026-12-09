@@ -48,15 +48,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-`<LetItSnow />` includes the snow, the lights, and a small ❄ button in the bottom-right corner
-that opens the controls. Snow piles along the bottom of the window, and on any element you mark
+`<LetItSnow />` includes the snow, Santa's sleigh flying past now and then, and a small ❄ button in
+the bottom-right corner that opens the controls. Snow piles along the bottom of the window, and on any element you mark
 with `data-snow-pile`. The snow colour adapts to what's on screen: white on dark sites, icy blue on
 light sites.
 
 | Prop | Default | Description |
 |------|---------|-------------|
 | `season` | `"always"` | `"december"` or `"winter"` (Dec–Feb) to switch it on only then |
-| `lights` | `true` | `false` to hide, or [ChristmasLights props](#christmaslights) |
+| `lights` | `false` | `true` to add twinkling lights along the top, or [ChristmasLights props](#christmaslights) |
 | `controls` | `"menu"` | `"menu"` = one small ❄ button in a corner; `"bar"` = the full row of buttons; `false` = none |
 | `santa` | `true` | Santa's sleigh flies across every 5–10 s. `false` to hide, or [SantaSleigh props](#santasleigh) |
 | `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`) |

@@ -25,7 +25,7 @@ export function inSeason(season: Season, date: Date = new Date()): boolean {
 export const AUTO_PILE_SELECTOR = "[data-snow-pile]";
 
 export interface LetItSnowProps extends SnowfallProps {
-  /** Twinkling lights along the top. true (default), false, or ChristmasLights props. */
+  /** Twinkling lights along the top. false (default), true, or ChristmasLights props. */
   lights?: boolean | ChristmasLightsProps;
   /**
    * true / "menu" (default): one small snowflake button in the corner that opens the controls.
@@ -45,7 +45,7 @@ export interface LetItSnowProps extends SnowfallProps {
  * it doesn't wrap your content.
  */
 export function LetItSnow({
-  lights = true,
+  lights = false,
   controls = true,
   season = "always",
   menu,

@@ -29,11 +29,17 @@ describe("<LetItSnow />", () => {
     vi.useRealTimers();
   });
 
-  it("renders snow, lights and a small menu button with no setup", async () => {
+  it("renders snow and a small menu button with no setup, and no lights", async () => {
     const { container } = render(<LetItSnow />);
     expect(await screen.findByRole("button", { name: "Snow controls" })).toBeInTheDocument();
     expect(screen.queryByRole("toolbar")).toBeNull();
     expect(container.querySelector("canvas")).not.toBeNull();
+    expect(container.querySelector(".rlis-bulb")).toBeNull();
+  });
+
+  it("lights={true} adds the lights", async () => {
+    const { container } = render(<LetItSnow lights />);
+    await screen.findByRole("button", { name: "Snow controls" });
     expect(container.querySelectorAll(".rlis-bulb").length).toBeGreaterThan(0);
   });
 
