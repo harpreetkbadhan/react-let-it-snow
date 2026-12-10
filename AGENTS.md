@@ -25,7 +25,7 @@ Links:
 
 | Item | State |
 |------|-------|
-| npm `latest` | **0.4.0** (snow, piles, cursor, ❄ menu, Santa, CLI). Published manually |
+| npm `latest` | **0.5.1**: 0.5.0 (themes, snow on hover, ❄ menu that avoids the page's buttons) plus the `init` fix. Published manually (`npm publish`, owner's 2FA) |
 | `main` branch | Features through **0.9** scope done (spec 002: script tag, presents, countdown, fireworks, icicles, snowman, CI/release). `package.json` still says `0.4.0` |
 | Tests | 154 passing (Vitest), 96% line coverage; 1 Playwright e2e passing |
 | CI | `.github/workflows/ci.yml` green on `main` |
