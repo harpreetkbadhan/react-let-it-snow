@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { createInterface } from "node:readline/promises";
 import { PACKAGE, runInit, runRemove } from "./project";
 import type { CliIO } from "./project";
 
@@ -9,6 +10,7 @@ Usage (run in your project's root folder):
   npx ${PACKAGE} remove     Take it out again
 
 Options:
+  --yes, -y                 Don't ask questions; use the defaults
   --no-install              Only edit the layout; don't install the package
 `;
 
@@ -20,13 +22,30 @@ const io: CliIO = {
   log: (message) => process.stdout.write(`${message}\n`),
 };
 
-function main(argv: string[]): number {
+async function init(rest: string[]): Promise<number> {
+  const skipQuestions = rest.includes("--yes") || rest.includes("-y") || !process.stdin.isTTY;
+  const rl = skipQuestions ? null : createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    return await runInit(process.cwd(), { ...io, ask: rl ? (q) => rl.question(q) : undefined }, { install: !rest.includes("--no-install") });
+  } finally {
+    rl?.close();
+  }
+}
+
+async function main(argv: string[]): Promise<number> {
   const [command = "init", ...rest] = argv;
-  const root = process.cwd();
-  if (command === "init") return runInit(root, io, { install: !rest.includes("--no-install") });
-  if (command === "remove") return runRemove(root, io);
+  if (command === "init") return init(rest);
+  if (command === "remove") return runRemove(process.cwd(), io);
   process.stdout.write(HELP);
   return command === "help" || command === "--help" || command === "-h" ? 0 : 1;
 }
 
-process.exitCode = main(process.argv.slice(2));
+main(process.argv.slice(2)).then(
+  (code) => {
+    process.exitCode = code;
+  },
+  (error: unknown) => {
+    process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+    process.exitCode = 1;
+  },
+);

@@ -20,6 +20,14 @@ export const SNOW_THEMES: Readonly<Record<Exclude<SnowThemeName, "auto">, SnowLo
 
 export const SNOW_THEME_NAMES: readonly SnowThemeName[] = ["auto", ...Object.keys(SNOW_THEMES)] as SnowThemeName[];
 
+/** Names for people: menus and the init questions. */
+export const THEME_LABELS: Readonly<Record<SnowThemeName, string>> = {
+  auto: "Auto",
+  icy: "Icy",
+  "candy-cane": "Candy cane",
+  gold: "Gold",
+};
+
 function fromPalette(p: SnowPalette): SnowLook {
   return { flakes: [p.flake], pile: p.pile, pileShadow: p.pileShadow };
 }

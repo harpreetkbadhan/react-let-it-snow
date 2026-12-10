@@ -1,7 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { addSnow, removeSnow } from "./transform";
+import { addSnow, findTag, removeSnow, replaceTag } from "./transform";
 import type { EntryKind } from "./transform";
+import { DEFAULT_ANSWERS, describeAnswers, toTag } from "./options";
+import type { Answers } from "./options";
+import { askAll, parseYesNo } from "./prompt";
+import type { Ask } from "./prompt";
 
 export const PACKAGE = "react-let-it-snow";
 
@@ -20,6 +24,8 @@ export interface Installer {
 export interface CliIO {
   install: (installer: Installer) => boolean;
   log: (message: string) => void;
+  /** Asks a question in the terminal. Without it (CI, --yes) every option keeps its default. */
+  ask?: Ask;
 }
 
 const EXTS = ["tsx", "jsx", "js", "ts"] as const;
@@ -79,18 +85,53 @@ export interface InitOptions {
   install?: boolean;
 }
 
-export function runInit(root: string, io: CliIO, opts: InitOptions = {}): number {
+/** The summary printed last: the choices in words and the exact code that went in. */
+function summary(file: string, answers: Answers): string {
+  const lines = describeAnswers(answers).map((l) => `   ${l}`).join("\n");
+  return `\nYour snow (${file}):\n${lines}\n\n   ${toTag(answers)}\n\n   Change it later: run npx ${PACKAGE} init again, or edit the tag. Undo: npx ${PACKAGE} remove`;
+}
+
+async function chooseOptions(io: CliIO): Promise<Answers> {
+  if (!io.ask) return { ...DEFAULT_ANSWERS };
+  io.log("A few questions (press Enter to keep the default):\n");
+  return askAll(io.ask, io.log);
+}
+
+/** Already set up: offer to change the options of the existing tag. */
+async function reconfigure(file: string, source: string, io: CliIO): Promise<number> {
+  const current = findTag(source);
+  // Set up by hand (e.g. <Snowfall>, or <LetItSnow> with children): leave it alone.
+  const question = `❄️  Snow is already set up in ${file}:\n   ${current}\nChange its options? Your answers replace this tag. [y/N] › `;
+  const change = io.ask && current ? parseYesNo(await io.ask(question), false) : false;
+  if (!change) {
+    io.log(`❄️  Snow is already set up in ${file}.`);
+    return 0;
+  }
+  const answers = await chooseOptions(io);
+  const result = replaceTag(source, toTag(answers));
+  if (!result.ok) {
+    io.log(`Couldn't find the <LetItSnow … /> tag in ${file}. Edit it by hand.`);
+    return 1;
+  }
+  writeFileSync(file, result.code);
+  io.log(`❄️  Updated the snow options.${summary(file, answers)}`);
+  return 0;
+}
+
+export async function runInit(root: string, io: CliIO, opts: InitOptions = {}): Promise<number> {
   const entry = findEntry(root);
   if (!entry) {
     io.log(`Couldn't find a Next.js app here (no app/layout or pages/ folder).\nRun this in your project's root folder.\n\n${MANUAL_HELP}`);
     return 1;
   }
   const source = entry.create ? appTemplate(entry.file) : readFileSync(entry.file, "utf8");
-  const result = addSnow(source, entry.kind);
-  if (!result.ok && result.reason === "no-anchor") {
+  const probe = addSnow(source, entry.kind);
+  if (!probe.ok && probe.reason === "no-anchor") {
     io.log(`Couldn't find where to put the snow in ${entry.file}.\n\n${MANUAL_HELP}`);
     return 1;
   }
+  if (!probe.ok) return reconfigure(entry.file, source, io);
+  const answers = await chooseOptions(io);
   if (opts.install !== false && !isInstalled(root)) {
     const installer = pickInstaller(root);
     io.log(`Installing ${PACKAGE} with ${installer.cmd}…`);
@@ -99,12 +140,10 @@ export function runInit(root: string, io: CliIO, opts: InitOptions = {}): number
       return 1;
     }
   }
-  if (!result.ok) {
-    io.log(`❄️  Snow is already set up in ${entry.file}.`);
-    return 0;
-  }
+  const result = addSnow(source, entry.kind, toTag(answers));
+  if (!result.ok) return 1;
   writeFileSync(entry.file, result.code);
-  io.log(`❄️  Added <LetItSnow /> to ${entry.file}${entry.create ? " (new file)" : ""}.\n   Start your dev server and enjoy the snow. Undo with: npx ${PACKAGE} remove`);
+  io.log(`❄️  Added the snow to ${entry.file}${entry.create ? " (new file)" : ""}. Start your dev server to see it.${summary(entry.file, answers)}`);
   return 0;
 }
 

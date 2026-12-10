@@ -1,12 +1,14 @@
+import { useContext } from "react";
 import type { CSSProperties } from "react";
-import { ALL_ACTIONS, actionHandlers } from "./actions";
+import { SNOW_ACTIONS, actionHandlers } from "./actions";
 import type { ActionLabels, SnowAction } from "./actions";
+import { ExtrasContext } from "./extras";
 import { useSnow } from "./useSnow";
 
 export type { SnowAction } from "./actions";
 
 export interface SnowControlsProps {
-  /** Which buttons to show, in order. Default: all. */
+  /** Which buttons to show, in order. Default: the six snow actions (pause … melt). */
   actions?: readonly SnowAction[];
   /** Where the bar floats. "inline" puts it in normal page flow. Default "bottom". */
   position?: "bottom" | "top" | "inline";
@@ -38,7 +40,7 @@ const BUTTON_STYLE: CSSProperties = {
 
 /** A ready-made button bar. Needs <SnowProvider> around it. */
 export function SnowControls({
-  actions = ALL_ACTIONS,
+  actions = SNOW_ACTIONS,
   position = "bottom",
   labels,
   className,
@@ -47,7 +49,8 @@ export function SnowControls({
   buttonStyle,
 }: SnowControlsProps) {
   const snow = useSnow();
-  const { run: handlers, label: labelFor } = actionHandlers(snow, labels);
+  const extras = useContext(ExtrasContext);
+  const { run: handlers, label: labelFor, checked, available } = actionHandlers(snow, labels, extras);
 
   return (
     <div
@@ -56,13 +59,13 @@ export function SnowControls({
       className={className}
       style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", ...BAR_POSITION[position], ...style }}
     >
-      {actions.map((a) => (
+      {actions.filter(available).map((a) => (
         <button
           key={a}
           type="button"
           onClick={handlers[a]}
           disabled={!snow.ready}
-          aria-pressed={a === "pause" ? snow.paused : undefined}
+          aria-pressed={a === "pause" ? snow.paused : checked(a)}
           className={buttonClassName}
           style={{ ...(buttonClassName ? {} : BUTTON_STYLE), ...buttonStyle }}
         >

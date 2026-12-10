@@ -29,6 +29,7 @@ Links:
 | `main` branch | Features through **0.9** scope done (spec 002: script tag, presents, countdown, fireworks, icicles, snowman, CI/release). `package.json` still says `0.4.0` |
 | Tests | 154 passing (Vitest), 96% line coverage; 1 Playwright e2e passing |
 | CI | `.github/workflows/ci.yml` green on `main` |
+| Spec 006 menu extras + init options | On branch `007-menu-extras-and-init-options`, not released: ❄ menu gets Colour and on/off switches for every extra (visitors can switch any); `init` asks about every option and prints a summary last; `init --yes` skips questions |
 | Spec 005 menu placement | Done on branch `005-menu-placement`: the ❄ menu avoids corners where the page has a clickable or fixed/sticky element; falls back to a slim edge tab (`src/react/menuPlacement.ts`). Ships with 0.5.0 |
 | Spec 004 snow on hover | Merged to `main`, not released: `data-snow-hover` / `hoverSelector` bursts snow off an element's top edge when the cursor enters. Kicked-up flakes are no longer pushed by the cursor. Ships with 0.5.0 |
 | Spec 003 theme presets | Merged to `main`, not released: `theme` option + `data-theme` (`icy`, `candy-cane`, `gold`). Ships with 0.5.0 |
@@ -85,7 +86,8 @@ src/
   react/              LetItSnow (all-in-one), Snowfall, SnowProvider/useSnow, SnowMenu, SnowControls,
                       SantaSleigh + SantaArt, Countdown + christmasDate, Fireworks, Icicles, ChristmasLights
   script/             CDN entry: options.ts (data-* parsing), index.ts (window.LetItSnow)
-  cli/                npx init/remove: transform.ts (pure text edits), project.ts, index.ts
+  cli/                npx init/remove: options.ts (questions → tag, summary), prompt.ts (parse/ask),
+                      transform.ts (pure text edits), project.ts, index.ts (readline)
 tests/                one file per area; see names
 e2e/                  Playwright
 examples/next-demo/   Next.js demo (workspace); examples/plain-html/ (script tag + New Year preview);

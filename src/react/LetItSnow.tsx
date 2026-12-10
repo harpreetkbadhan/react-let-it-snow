@@ -18,6 +18,10 @@ import { Snowfall } from "./Snowfall";
 import type { SnowfallProps } from "./Snowfall";
 import { msUntilMidnight } from "./christmasDate";
 import { useSnow } from "./useSnow";
+import { nextTheme } from "./actions";
+import type { ExtraName, SnowExtras } from "./actions";
+import { ExtrasContext } from "./extras";
+import type { SnowThemeName } from "../engine/themes";
 import type { SnowControls as SnowControlsApi } from "./useSnow";
 
 export type Season = "always" | "december" | "winter" | "new-year";
@@ -122,6 +126,9 @@ function ControlsBridge({ target }: { target: { current: SnowControlsApi | null 
   return null;
 }
 
+/** What a visitor changed from the ❄ menu, on top of the site's own settings. */
+type Overrides = Partial<Record<ExtraName, boolean>> & { theme?: SnowThemeName };
+
 /**
  * Everything in one line: snow, lights and controls. Drop it anywhere in your layout;
  * it doesn't wrap your content.
@@ -144,6 +151,26 @@ export function LetItSnow({
   const inSeasonNow = today !== null && (season === "new-year" || inSeason(season, today));
   const newYearNow = today !== null && season === "new-year" && inSeason("new-year", today);
   const owns = useSinglePageOwner(inSeasonNow);
+  const [overrides, setOverrides] = useState<Overrides>({});
+  const siteOn: Record<ExtraName, boolean> = {
+    santa: Boolean(santa),
+    countdown: Boolean(countdown),
+    icicles: Boolean(icicles),
+    snowman: Boolean(snowman),
+    lights: Boolean(lights),
+    hover: snowProps.hoverSelector !== "",
+  };
+  const on = { ...siteOn, ...overrides } as Record<ExtraName, boolean>;
+  const theme = overrides.theme ?? snowProps.theme ?? "auto";
+  const canTheme = !snowProps.color || snowProps.color === "auto";
+  const extras: SnowExtras = {
+    theme,
+    canTheme,
+    on,
+    // From the latest overrides, so two quick clicks both count.
+    cycleTheme: () => setOverrides((o) => ({ ...o, theme: nextTheme(o.theme ?? snowProps.theme ?? "auto") })),
+    toggle: (name) => setOverrides((o) => ({ ...o, [name]: !(o[name] ?? siteOn[name]) })),
+  };
   // Fireworks mode has no snow controls: make sure nobody holds stale ones.
   useEffect(() => {
     if (newYearNow && controlsRef) controlsRef.current = null;
@@ -155,22 +182,30 @@ export function LetItSnow({
     return (
       <>
         <Fireworks />
-        {countdown && <Countdown textFor={newYearText} {...(countdown === true ? {} : countdown)} />}
+        {on.countdown && <Countdown textFor={newYearText} {...(typeof countdown === "object" ? countdown : {})} />}
       </>
     );
   }
 
   return (
     <SnowProvider>
-      {icicles && <Icicles {...(icicles === true ? {} : icicles)} />}
-      {santa && <SantaSleigh {...(santa === true ? {} : santa)} />}
-      {lights && <ChristmasLights {...(lights === true ? {} : lights)} />}
-      <Snowfall pileSelector={pileSelector} snowman={snowman === true ? {} : snowman} {...snowProps} />
+      <ExtrasContext.Provider value={extras}>
+      {on.icicles && <Icicles {...(typeof icicles === "object" ? icicles : {})} />}
+      {on.santa && <SantaSleigh {...(typeof santa === "object" ? santa : {})} />}
+      {on.lights && <ChristmasLights {...(typeof lights === "object" ? lights : {})} />}
+      <Snowfall
+        pileSelector={pileSelector}
+        {...snowProps}
+        snowman={on.snowman ? (typeof snowman === "object" ? snowman : {}) : false}
+        theme={theme}
+        hoverSelector={on.hover ? snowProps.hoverSelector || "[data-snow-hover]" : ""}
+      />
       {(controls === true || controls === "menu") && <SnowMenu {...menu} />}
       {controls === "bar" && <SnowControls />}
       {typeof controls === "object" && <SnowControls {...controls} />}
-      {countdown && <Countdown {...(countdown === true ? {} : countdown)} />}
+      {on.countdown && <Countdown {...(typeof countdown === "object" ? countdown : {})} />}
       {controlsRef && <ControlsBridge target={controlsRef} />}
+      </ExtrasContext.Provider>
     </SnowProvider>
   );
 }

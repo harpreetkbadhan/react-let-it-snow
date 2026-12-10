@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { ALL_ACTIONS, actionHandlers } from "./actions";
+import { ALL_ACTIONS, actionHandlers, isExtra } from "./actions";
 import type { ActionLabels, SnowAction } from "./actions";
+import { ExtrasContext } from "./extras";
 import { useSnow } from "./useSnow";
 import { BUTTON_SIZE, EDGE_TAB, OFFSET, pickPlacement } from "./menuPlacement";
 import type { MenuPlacement } from "./menuPlacement";
@@ -41,6 +42,11 @@ const MENU_CSS = `
 .rlis-menu-item:hover, .rlis-menu-item:focus-visible { background: rgba(255,255,255,0.12); }
 .rlis-menu-item:focus-visible, .rlis-menu-toggle:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 .rlis-menu-item:disabled { opacity: .5; cursor: default; }
+.rlis-menu-item[role=menuitemcheckbox] { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.rlis-menu-item[role=menuitemcheckbox]::after { content: ""; flex: none; width: 26px; height: 15px; border-radius: 999px;
+  background: rgba(255,255,255,.22) radial-gradient(circle at 7.5px 50%, #f1f5f9 5px, transparent 5.5px); }
+.rlis-menu-item[aria-checked=true]::after { background: #60a5fa radial-gradient(circle at 18.5px 50%, #fff 5px, transparent 5.5px); }
+.rlis-menu-sep { height: 1px; margin: 5px 6px; background: rgba(255,255,255,.16); }
 `;
 
 function placementStyle(p: MenuPlacement): CSSProperties {
@@ -98,7 +104,9 @@ export function SnowMenu({
   const [placement, setPlacement] = useState<MenuPlacement>(corner);
   const rootRef = useRef<HTMLDivElement>(null);
   const openRef = useRef(open);
-  const { run, label } = actionHandlers(snow, labels);
+  const extras = useContext(ExtrasContext);
+  const { run, label, checked, available } = actionHandlers(snow, labels, extras);
+  const shown = actions.filter(available);
 
   useEffect(() => {
     openRef.current = open;
@@ -158,19 +166,27 @@ export function SnowMenu({
         <SnowflakeIcon size={placement.endsWith("edge") ? 14 : 18} />
       </button>
       {open && (
-        <div role="menu" aria-label="Snow controls" style={{ ...GLASS, borderRadius: 12, padding: 6, minWidth: 150 }}>
-          {actions.map((a) => (
-            <button
-              key={a}
-              type="button"
-              role="menuitem"
-              className="rlis-menu-item"
-              disabled={!snow.ready}
-              onClick={run[a]}
-            >
-              {label(a)}
-            </button>
-          ))}
+        <div role="menu" aria-label="Snow controls" style={{ ...GLASS, borderRadius: 12, padding: 6, minWidth: 170, maxHeight: "calc(100vh - 88px)", overflowY: "auto" }}>
+          {shown.map((a, i) => {
+            const on = checked(a);
+            // A line between the snow actions and the decorations.
+            const firstExtra = isExtra(a) && i > 0 && !isExtra(shown[i - 1] ?? a);
+            return [
+              firstExtra && <div key={`${a}-sep`} role="separator" className="rlis-menu-sep" />,
+              <button
+                key={a}
+                type="button"
+                role={on === undefined ? "menuitem" : "menuitemcheckbox"}
+                aria-checked={on}
+                className="rlis-menu-item"
+                // Colour and decorations don't need the snow to be running.
+                disabled={!snow.ready && on === undefined && a !== "theme"}
+                onClick={run[a]}
+              >
+                {label(a)}
+              </button>,
+            ];
+          })}
         </div>
       )}
     </div>

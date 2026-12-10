@@ -28,8 +28,12 @@ Run this in your Next.js project folder:
 npx react-let-it-snow init
 ```
 
-It installs the package and adds `<LetItSnow />` to `app/layout` (or `pages/_app`). Start your
-dev server and the snow, lights and buttons are there. To take it out again:
+It asks a few questions (colour, flake style, amount, wind, Santa, countdown, icicles, snowman, lights,
+snow on hover, piles, cursor effects, controls and their menu items, and when to show it; press Enter to keep
+each default). Then it installs the package, adds `<LetItSnow … />` with your choices to `app/layout` (or
+`pages/_app`), and ends with a summary of what you picked and the exact code it added.
+
+Run it again later to change the options. Skip the questions with `npx react-let-it-snow init --yes`. To take it out again:
 
 ```bash
 npx react-let-it-snow remove
@@ -211,12 +215,16 @@ function WindButton() {
 | `melt()` | Fade the flakes and melt the piles. `restart()` brings the snow back |
 | `dropPresent(x, y)` | Drop a present at a point on the screen (viewport coordinates) |
 
-For a compact version, use `<SnowMenu />`: one small ❄ button that opens the same actions.
+For a compact version, use `<SnowMenu />`: one small ❄ button that opens the same actions. Inside `<LetItSnow />`
+the menu also has **Colour** (cycles Auto, Icy, Candy cane, Gold) and on/off switches for **Santa's sleigh,
+Countdown, Icicles, Snowman, Lights and Snow on buttons**. Visitors can switch any of them, including ones you left off.
+To choose the items: `<LetItSnow menu={{ actions: ["pause", "theme", "countdown"] }} />`.
 Props: `corner`, `actions`, `labels`, `zIndex`, `className`, `style`. `corner` is where it would like to sit;
 if a clickable or floating element is already there (checked on load, again after 1.5 s and 5 s for widgets that load
 late, and on resize) it moves to a free corner, else to a tab on the right or left edge.
 
-`<SnowControls>` props: `actions` (which buttons, in order: `"pause" | "restart" | "gust" | "more" | "style" | "melt"`),
+`<SnowControls>` props: `actions` (which buttons, in order: `"pause" | "restart" | "gust" | "more" | "style" | "melt"`;
+inside `<LetItSnow />` also `"theme" | "santa" | "countdown" | "icicles" | "snowman" | "lights" | "hover"`),
 `position` (`"bottom"` (default), `"top"` or `"inline"`), `labels`, `className`, `style`, `buttonClassName`, `buttonStyle`.
 
 ## Snow inside one section

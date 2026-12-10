@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { addSnow, removeSnow } from "../src/cli/transform";
+import { addSnow, removeSnow, replaceTag } from "../src/cli/transform";
 import { findEntry, pickInstaller, runInit, runRemove } from "../src/cli/project";
 
 const APP_LAYOUT = `import type { Metadata } from "next";
@@ -74,6 +74,13 @@ describe("addSnow (App Router layout)", () => {
     const res = addSnow(mentioned, "app");
     expect(res.ok && res.code.includes("<LetItSnow />")).toBe(true);
     expect(removeSnow(mentioned)).toEqual({ ok: false, reason: "absent" });
+  });
+
+  it("never eats past a hand-written open/close <LetItSnow></LetItSnow>", () => {
+    const code = `import { LetItSnow } from "react-let-it-snow";\n<body><LetItSnow></LetItSnow><Footer /></body>`;
+    expect(replaceTag(code, '<LetItSnow theme="gold" />')).toEqual({ ok: false, reason: "absent" });
+    const removed = removeSnow(code);
+    expect(removed.ok && removed.code.includes("<Footer />")).toBe(true);
   });
 
   it("fails clearly when there is no <body>", () => {
@@ -148,39 +155,88 @@ describe("project helpers", () => {
     expect(pickInstaller(dir)).toEqual({ cmd: "pnpm", args: ["add", "react-let-it-snow"] });
   });
 
-  it("runInit edits the layout, installs once, and runRemove undoes it", () => {
+  it("runInit edits the layout, installs once, and runRemove undoes it", async () => {
     mkdirSync(join(dir, "app"));
     writeFileSync(join(dir, "app/layout.tsx"), APP_LAYOUT);
     const installs: string[] = [];
     const log: string[] = [];
     const io = { install: (c: { cmd: string }) => (installs.push(c.cmd), true), log: (m: string) => log.push(m) };
 
-    expect(runInit(dir, io)).toBe(0);
+    expect(await runInit(dir, io)).toBe(0);
     expect(readFileSync(join(dir, "app/layout.tsx"), "utf8")).toContain("<LetItSnow />");
     expect(installs).toEqual(["npm"]);
-    expect(runInit(dir, io)).toBe(0);
+    expect(await runInit(dir, io)).toBe(0);
     expect(log.join("\n")).toMatch(/already/i);
 
     expect(runRemove(dir, io)).toBe(0);
     expect(readFileSync(join(dir, "app/layout.tsx"), "utf8")).toBe(APP_LAYOUT);
   });
 
-  it("runInit creates pages/_app when missing", () => {
+  it("runInit asks for options, writes them, and shows a summary last", async () => {
+    mkdirSync(join(dir, "app"));
+    writeFileSync(join(dir, "app/layout.tsx"), APP_LAYOUT);
+    const log: string[] = [];
+    // theme=gold, then Enter for everything except countdown=y
+    const replies: Record<string, string> = { Colour: "gold", Countdown: "y" };
+    const ask = async (q: string) => Object.entries(replies).find(([k]) => q.includes(k))?.[1] ?? "";
+    expect(await runInit(dir, { install: () => true, log: (m) => log.push(m), ask })).toBe(0);
+    const tag = '<LetItSnow theme="gold" countdown />';
+    expect(readFileSync(join(dir, "app/layout.tsx"), "utf8")).toContain(tag);
+    const last = log[log.length - 1] ?? "";
+    expect(last).toMatch(/Your snow/);
+    expect(last).toContain("Colour: Gold");
+    expect(last).toContain(tag);
+  });
+
+  it("runInit on a set-up layout offers to change the options, and remove takes a tag with options out", async () => {
+    mkdirSync(join(dir, "app"));
+    writeFileSync(join(dir, "app/layout.tsx"), APP_LAYOUT);
+    const io = { install: () => true, log: () => {} };
+    await runInit(dir, io);
+    const change = async (q: string) => (/Change/.test(q) ? "y" : /Colour/.test(q) ? "icy" : "");
+    expect(await runInit(dir, { ...io, ask: change })).toBe(0);
+    const edited = readFileSync(join(dir, "app/layout.tsx"), "utf8");
+    expect(edited).toContain('<LetItSnow theme="icy" />');
+    expect(edited.match(/<LetItSnow/g)).toHaveLength(1);
+    const keep = async (q: string) => (/Change/.test(q) ? "n" : "gold");
+    await runInit(dir, { ...io, ask: keep });
+    expect(readFileSync(join(dir, "app/layout.tsx"), "utf8")).toBe(edited);
+    expect(await runRemove(dir, io)).toBe(0);
+    expect(readFileSync(join(dir, "app/layout.tsx"), "utf8")).toBe(APP_LAYOUT);
+  });
+
+  it("runInit on a layout with the package but no <LetItSnow /> tag doesn't ask, and shows the current tag before changing", async () => {
+    mkdirSync(join(dir, "app"));
+    const custom = APP_LAYOUT.replace('import "./globals.css";', 'import "./globals.css";\nimport { Snowfall } from "react-let-it-snow";');
+    writeFileSync(join(dir, "app/layout.tsx"), custom);
+    const asked: string[] = [];
+    const log: string[] = [];
+    const ask = async (q: string) => (asked.push(q), "y");
+    expect(await runInit(dir, { install: () => true, log: (m) => log.push(m), ask })).toBe(0);
+    expect(asked).toEqual([]);
+    expect(log.join("\n")).toMatch(/already/i);
+    writeFileSync(join(dir, "app/layout.tsx"), APP_LAYOUT.replace("{children}", '<LetItSnow zIndex={5} />{children}').replace('import "./globals.css";', 'import "./globals.css";\nimport { LetItSnow } from "react-let-it-snow";'));
+    await runInit(dir, { install: () => true, log: () => {}, ask });
+    expect(asked[0]).toContain("<LetItSnow zIndex={5} />");
+    expect(asked[0]).toMatch(/replace this tag/i);
+  });
+
+  it("runInit creates pages/_app when missing", async () => {
     mkdirSync(join(dir, "pages"));
     writeFileSync(join(dir, "pages/index.tsx"), "export default () => null;");
     const io = { install: () => true, log: () => {} };
-    expect(runInit(dir, io)).toBe(0);
+    expect(await runInit(dir, io)).toBe(0);
     expect(existsSync(join(dir, "pages/_app.jsx"))).toBe(true);
     expect(readFileSync(join(dir, "pages/_app.jsx"), "utf8")).toContain("<LetItSnow />");
   });
 
-  it("runInit fails with help text outside a Next.js app or when install fails", () => {
+  it("runInit fails with help text outside a Next.js app or when install fails", async () => {
     const log: string[] = [];
-    expect(runInit(dir, { install: () => true, log: (m) => log.push(m) })).toBe(1);
+    expect(await runInit(dir, { install: () => true, log: (m) => log.push(m) })).toBe(1);
     expect(log.join("\n")).toMatch(/app\/layout/);
     mkdirSync(join(dir, "app"));
     writeFileSync(join(dir, "app/layout.tsx"), APP_LAYOUT);
-    expect(runInit(dir, { install: () => false, log: () => {} })).toBe(1);
+    expect(await runInit(dir, { install: () => false, log: () => {} })).toBe(1);
     expect(readFileSync(join(dir, "app/layout.tsx"), "utf8")).toBe(APP_LAYOUT);
   });
 });
