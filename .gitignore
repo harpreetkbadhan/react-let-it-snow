@@ -9,7 +9,11 @@ next-env.d.ts
 *.tsbuildinfo
 test-results/
 playwright-report/
-.impeccable/
+.impeccable/hook.cache.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/decision-payload.json
 
 # JTL plugin build copies
 integrations/jtl-shop/let_it_snow/frontend/js/snow.global.js

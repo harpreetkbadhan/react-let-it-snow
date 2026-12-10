@@ -16,3 +16,11 @@
 - [X] T011 Showcase bento of real captures (settled card + snowman, candy-cane crystal flakes, New Year fireworks) with live snow settling on the tiles
 - [X] T012 "Dress this page" playground: colour, flake and extras switches restart this page's snow via window.LetItSnow.start(); generated React and script-tag code shown live
 - [X] T013 Hallmark lint clean (0/0/0) at 1280, 1440, 1920, 375; checked live in Chrome
+
+### Redesign 2 (2026-12-10): "make a wow design, use design skills" (impeccable)
+
+- [X] T014 PRODUCT.md written from a 3-question interview (audience: both; belief: magical; code-first)
+- [X] T015 Direction roll (seed:02726ae75c8c4df6); owner chose "The Christmas Cracker" on the decision page; contract in .impeccable/surfaces/site-index-html.md
+- [X] T016 Built: pullable foil cracker hero (drag or button, snaps, heavier snow, present drops), joke slip with install + Copy, lit tissue keys playground, gold-framed captures, install slips, seasons, "Pull another" close
+- [X] T017 Detector: 14 findings to 4 (remaining are intentional material or false positives)
+- [ ] T018 Finish review by a fresh reviewer and DESIGN.md (impeccable finish steps), not yet run

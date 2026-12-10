@@ -126,6 +126,7 @@ specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 
 
 ## Landing page (`site/`)
 
+- Design: "The Christmas Cracker" (impeccable skill; brief in `.impeccable/surfaces/site-index-html.md`, product truth in `PRODUCT.md`). Finish review and DESIGN.md still to do.
 - Plain HTML/CSS/JS, no framework: `site/index.html`, `site/styles.css` (first lines are a Hallmark design stamp: shape, theme, decisions), `site/tokens.css` (all colours and fonts), `site/base.css`, `site/app.js` (copy buttons + the "Dress this page" playground, which calls `window.LetItSnow.start()`), images: `street.jpg` (Wikimedia photo, CC BY-SA 4.0, credit in the footer, keep it), `settled.jpg`, `candy.jpg`, `fireworks.jpg` (real captures from `examples/plain-html`).
 - It snows with the package's own script tag: `npm run site` builds and copies `dist/snow.global.js` into `site/` (gitignored); the Pages workflow does the same, so the page always runs `main`'s code.
 - Preview locally: `npm run site && npx serve site`.

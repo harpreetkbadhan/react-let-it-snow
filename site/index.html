@@ -3,196 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>react-let-it-snow: let it snow on your website</title>
-  <meta name="description" content="Snow that falls on your site, settles on your layout and melts after Christmas. For React, Next.js and any web page, in one line.">
-  <meta property="og:title" content="Let it snow on your website">
+  <title>react-let-it-snow: pull to let it snow</title>
+  <meta name="description" content="A Christmas snow effect for any website. Snow falls, settles on your layout, Santa drops presents, and it melts after Christmas. One line for React, Next.js or plain HTML.">
+  <meta property="og:title" content="Pull to let it snow">
   <meta property="og:description" content="Snow that settles on your layout. React, Next.js or one script tag.">
   <meta property="og:image" content="https://harpreetkbadhan.github.io/react-let-it-snow/candy.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23131a2e'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23eef3fb'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c3a2c'/%3E%3Crect x='14' y='24' width='36' height='16' rx='5' fill='%23c8102e'/%3E%3Cpath d='M4 22l10 6v8L4 42zM60 22l-10 6v8l10 6z' fill='%23d9b24c'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="./street.jpg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the content</a>
 
   <header class="nav">
-    <div class="container nav__row">
-      <a class="wordmark" href="./" aria-label="react-let-it-snow, home">let it snow</a>
-      <nav class="nav__pill" aria-label="Project">
-        <a href="#playground">Try it</a>
-        <a href="#install">Install</a>
-        <a href="https://github.com/harpreetkbadhan/react-let-it-snow">GitHub</a>
-      </nav>
-    </div>
+    <a class="wordmark" href="./" aria-label="react-let-it-snow, home">let it snow</a>
+    <nav aria-label="Page">
+      <a href="#inside">What’s inside</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/harpreetkbadhan/react-let-it-snow">GitHub</a>
+    </nav>
   </header>
 
   <main id="main">
+    <!-- First viewport: the cracker -->
     <section class="hero" aria-labelledby="hero-title">
-      <figure class="hero__photo">
-        <img src="./street.jpg" width="1920" height="1300" alt="An old town street at blue hour, lamps lit, with this page's snow falling over it" fetchpriority="high">
-      </figure>
-      <div class="container hero__content">
-        <h1 id="hero-title" data-snow-pile>Let it snow on your website.</h1>
-        <p class="lead hero__lead">Snow that falls, settles on your layout, and melts after Christmas.</p>
-        <div class="hero__actions">
-          <div class="chip" data-snow-pile>
+      <div class="hero__top">
+        <div class="hero__words">
+          <h1 id="hero-title">Pull to let it snow.</h1>
+          <p class="hero__lede">A Christmas snow effect for any website. It falls, settles on your layout, and melts after Christmas.</p>
+        </div>
+        <svg class="crown" viewBox="0 0 300 130" aria-hidden="true">
+          <path d="M6 124 L6 40 L54 84 L102 14 L150 84 L198 14 L246 84 L294 40 L294 124 Z" />
+          <path class="crown__fold" d="M6 104 H294" />
+        </svg>
+      </div>
+
+      <div class="cracker" data-cracker>
+        <div class="cracker__half cracker__half--l" data-half="l">
+          <span class="cracker__end"></span><span class="cracker__neck"></span>
+          <span class="cracker__body">
+            <span class="band">about 15 kB</span>
+            <span class="band">zero dependencies</span>
+            <span class="band band--wide">never blocks a click</span>
+          </span>
+        </div>
+        <div class="cracker__half cracker__half--r" data-half="r">
+          <span class="cracker__body">
+            <span class="band band--wide">off for reduced motion</span>
+            <span class="band">melts in January</span>
+          </span>
+          <span class="cracker__neck"></span><span class="cracker__end"></span>
+        </div>
+        <p class="snap" aria-hidden="true">Snap!</p>
+      </div>
+
+      <div class="hero__below">
+        <button class="pull" type="button" data-pull>Pull the cracker</button>
+        <figure class="slip slip--hero" data-snow-pile>
+          <figcaption>What does a website wear in December?</figcaption>
+          <div class="slip__row">
             <code id="cmd-hero">npx react-let-it-snow init</code>
-            <button class="btn btn--primary" type="button" data-copy="cmd-hero">Copy</button>
+            <button class="btn btn--red" type="button" data-copy="cmd-hero">Copy</button>
           </div>
-          <a class="btn btn--ghost" href="#playground">Dress this page</a>
-        </div>
-        <p class="copy-status" role="status" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <section class="showcase" aria-labelledby="show-title">
-      <div class="container">
-        <div class="head head--split">
-          <h2 id="show-title">One line. The whole of December.</h2>
-          <p class="lead">Real captures from the package, nothing mocked up.</p>
-        </div>
-        <div class="bento">
-          <figure class="tile tile--lead" data-snow-pile>
-            <img src="./settled.jpg" width="1600" height="960" loading="lazy" alt="Snow drifted along the top of a card, a snowman half buried in ground snow, icicles along the top edge">
-            <figcaption>Snow settles on anything marked <code>data-snow-pile</code>, and the snowman slowly disappears.</figcaption>
-          </figure>
-          <figure class="tile" data-snow-pile>
-            <img src="./candy.jpg" width="1400" height="952" loading="lazy" alt="Red and pink crystal flakes falling, with pink-tinted drifts on a card">
-            <figcaption>Candy cane, icy or gold. Soft, crystal or sparkle flakes.</figcaption>
-          </figure>
-          <figure class="tile" data-snow-pile>
-            <img src="./fireworks.jpg" width="1400" height="574" loading="lazy" alt="Three firework bursts in green, blue and gold over a dark page">
-            <figcaption>On 31 December the snow turns into fireworks.</figcaption>
-          </figure>
-          <div class="tile tile--type" data-snow-pile>
-            <p class="tile__big">Santa flies past every 20 to 30 seconds.</p>
-            <p class="tile__small">Click the sleigh and a present drops into the snow. Watch the sky on this page.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="playground" id="playground" aria-labelledby="play-title">
-      <div class="container playground__grid">
-        <div class="playground__controls">
-          <h2 id="play-title">Dress this page.</h2>
-          <p class="lead">Every switch restyles the snow you’re looking at.</p>
-
-          <fieldset class="group">
-            <legend>Colour</legend>
-            <div class="seg" data-option="theme">
-              <button type="button" data-value="auto" aria-pressed="true">White</button>
-              <button type="button" data-value="icy" aria-pressed="false">Icy</button>
-              <button type="button" data-value="candy-cane" aria-pressed="false">Candy cane</button>
-              <button type="button" data-value="gold" aria-pressed="false">Gold</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="group">
-            <legend>Flakes</legend>
-            <div class="seg" data-option="flakeStyle">
-              <button type="button" data-value="dot" aria-pressed="true">Soft</button>
-              <button type="button" data-value="crystal" aria-pressed="false">Crystal</button>
-              <button type="button" data-value="sparkle" aria-pressed="false">Sparkle</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="group">
-            <legend>Extras</legend>
-            <div class="toggles">
-              <button type="button" class="toggle" data-toggle="snowman" aria-pressed="false">Snowman</button>
-              <button type="button" class="toggle" data-toggle="icicles" aria-pressed="false">Icicles</button>
-              <button type="button" class="toggle" data-toggle="countdown" aria-pressed="false">Countdown</button>
-            </div>
-          </fieldset>
-
-          <div class="actions" data-live-controls>
-            <button class="btn btn--ghost" type="button" data-snow-action="gust" disabled>Gust of wind</button>
-            <button class="btn btn--ghost" type="button" data-snow-action="melt" disabled>Melt it</button>
-          </div>
-          <p class="note" data-motion-note hidden>Your device asks for reduced motion, so the snow stays off here.</p>
-        </div>
-
-        <figure class="playground__code">
-          <figcaption>Your settings, as code</figcaption>
-          <pre class="code code--live"><code id="code-react">&lt;LetItSnow /&gt;</code></pre>
-          <pre class="code code--live"><code id="code-script">&lt;script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer&gt;&lt;/script&gt;</code></pre>
-          <button class="btn btn--ghost" type="button" data-copy="code-react">Copy the React line</button>
           <p class="copy-status" role="status" aria-live="polite"></p>
         </figure>
       </div>
     </section>
 
-    <section class="install" id="install" aria-labelledby="install-title">
-      <div class="container">
-        <div class="head">
-          <h2 id="install-title">Three ways in.</h2>
-        </div>
-        <dl class="rows rows--code">
-          <div class="row">
-            <dt>Next.js</dt>
-            <dd><pre class="code"><code><span class="code__muted">$</span> npx react-let-it-snow init
-<span class="code__muted">Added &lt;LetItSnow /&gt; to app/layout.tsx.</span></code></pre></dd>
-          </div>
-          <div class="row">
-            <dt>React</dt>
-            <dd><pre class="code"><code>import { LetItSnow } from "react-let-it-snow";
+    <!-- What fell out of the cracker -->
+    <section class="inside" id="inside" aria-labelledby="inside-title">
+      <div class="wrap">
+        <h2 id="inside-title">Everything that fell out.</h2>
+        <p class="section-lede">A crown, a toy and a joke, like any cracker. Try them on this page.</p>
 
-&lt;LetItSnow /&gt;  <span class="code__muted">// anywhere inside &lt;body&gt;</span></code></pre></dd>
+        <div class="keys" role="group" aria-label="Dress this page">
+          <div class="keys__set" data-option="theme" aria-label="Snow colour">
+            <button type="button" class="key" data-value="auto" aria-pressed="true">White</button>
+            <button type="button" class="key key--icy" data-value="icy" aria-pressed="false">Icy</button>
+            <button type="button" class="key key--candy" data-value="candy-cane" aria-pressed="false">Candy cane</button>
+            <button type="button" class="key key--gold" data-value="gold" aria-pressed="false">Gold</button>
           </div>
-          <div class="row">
-            <dt>Any website</dt>
-            <dd><pre class="code"><code>&lt;script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer&gt;&lt;/script&gt;</code></pre>
-              <p class="note">Before <code>&lt;/body&gt;</code> on WordPress, Shopify or plain HTML. This page uses exactly that line.</p></dd>
+          <div class="keys__set" data-option="flakeStyle" aria-label="Flake shape">
+            <button type="button" class="key" data-value="dot" aria-pressed="true">Soft</button>
+            <button type="button" class="key" data-value="crystal" aria-pressed="false">Crystal</button>
+            <button type="button" class="key" data-value="sparkle" aria-pressed="false">Sparkle</button>
           </div>
-        </dl>
+          <div class="keys__set" aria-label="Extras">
+            <button type="button" class="key" data-toggle="snowman" aria-pressed="false">Snowman</button>
+            <button type="button" class="key" data-toggle="icicles" aria-pressed="false">Icicles</button>
+            <button type="button" class="key" data-toggle="countdown" aria-pressed="false">Countdown</button>
+          </div>
+          <div class="keys__set" data-live-controls aria-label="Weather">
+            <button type="button" class="key key--act" data-snow-action="gust" disabled>Gust</button>
+            <button type="button" class="key key--act" data-snow-action="melt" disabled>Melt</button>
+          </div>
+        </div>
+        <p class="note" data-motion-note hidden>Your device asks for reduced motion, so the snow stays off. Everything below still applies to your own site.</p>
+
+        <div class="inside__grid">
+          <figure class="slip slip--code">
+            <figcaption>Your choices, as code</figcaption>
+            <pre><code id="code-react">&lt;LetItSnow /&gt;</code></pre>
+            <pre class="slip__script"><code id="code-script">&lt;script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer&gt;&lt;/script&gt;</code></pre>
+            <button class="btn btn--ink" type="button" data-copy="code-react">Copy the React line</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+          </figure>
+          <div class="toy" data-snow-pile>
+            <p class="toy__big">Santa flies past every 20 to 30 seconds.</p>
+            <p>Click the sleigh and a present drops into the snow. Brush your cursor through a drift and the path you clear stays clear.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="season" aria-labelledby="season-title">
-      <div class="container season__grid">
-        <div class="season__head">
-          <h2 id="season-title">Gone in January.</h2>
-          <p class="lead">Pick a season once. Nothing to remove later.</p>
+    <!-- Photos from real pages -->
+    <section class="photos" aria-labelledby="photos-title">
+      <div class="wrap">
+        <h2 id="photos-title">From real pages.</h2>
+        <div class="photos__grid">
+          <figure class="photo photo--lead" data-snow-pile>
+            <img src="./settled.jpg" width="1600" height="960" loading="lazy" alt="Snow drifted along the top of a card, a snowman half buried in ground snow, icicles along the top edge">
+            <figcaption>Snow settles on anything marked <code>data-snow-pile</code>.</figcaption>
+          </figure>
+          <figure class="photo" data-snow-pile>
+            <img src="./candy.jpg" width="1400" height="952" loading="lazy" alt="Red and pink crystal flakes with pink-tinted drifts on a card">
+            <figcaption>Candy cane crystals.</figcaption>
+          </figure>
+          <figure class="photo" data-snow-pile>
+            <img src="./fireworks.jpg" width="1400" height="574" loading="lazy" alt="Three firework bursts in green, blue and gold over a dark page">
+            <figcaption>Fireworks on 31 December.</figcaption>
+          </figure>
         </div>
-        <dl class="rows">
-          <div class="row"><dt><code>season="december"</code></dt><dd>Only in December</dd></div>
-          <div class="row"><dt><code>season="winter"</code></dt><dd>December to February</dd></div>
-          <div class="row"><dt><code>season="new-year"</code></dt><dd>Snow, then fireworks on 31 December</dd></div>
+      </div>
+    </section>
+
+    <!-- Install: three joke slips -->
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Three ways to pull it.</h2>
+        <div class="slips">
+          <figure class="slip slip--a">
+            <figcaption>Next.js</figcaption>
+            <pre><code>npx react-let-it-snow init</code></pre>
+            <p>Adds one line to your layout. Undo with <code>remove</code>.</p>
+          </figure>
+          <figure class="slip slip--b">
+            <figcaption>React</figcaption>
+            <pre><code>import { LetItSnow } from "react-let-it-snow";
+&lt;LetItSnow /&gt;</code></pre>
+            <p>Anywhere inside <code>&lt;body&gt;</code>.</p>
+          </figure>
+          <figure class="slip slip--c">
+            <figcaption>Any website</figcaption>
+            <pre><code>&lt;script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer&gt;&lt;/script&gt;</code></pre>
+            <p>WordPress, Shopify or plain HTML. This page uses exactly that line.</p>
+          </figure>
+        </div>
+        <dl class="seasons">
+          <div><dt><code>season="december"</code></dt><dd>Only in December</dd></div>
+          <div><dt><code>season="winter"</code></dt><dd>December to February</dd></div>
+          <div><dt><code>season="new-year"</code></dt><dd>Fireworks on 31 December</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="close" aria-labelledby="close-title">
-      <div class="container close__inner">
-        <h2 id="close-title" class="close__title">Let it snow.</h2>
-        <div class="chip chip--large" data-snow-pile>
+      <h2 id="close-title">Pull another.</h2>
+      <div class="close__row">
+        <button class="pull pull--big" type="button" data-pull>Pull again</button>
+        <div class="slip slip--close" data-snow-pile>
           <code id="cmd-close">npx react-let-it-snow init</code>
-          <button class="btn btn--primary" type="button" data-copy="cmd-close">Copy</button>
+          <button class="btn btn--red" type="button" data-copy="cmd-close">Copy</button>
         </div>
-        <p class="copy-status" role="status" aria-live="polite"></p>
       </div>
+      <p class="copy-status" role="status" aria-live="polite"></p>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer__row">
-      <p class="footer__colophon">Free and open source under the MIT licence. The snow on this page is the package itself, loaded by its own script tag.
-        Photograph: <a href="https://commons.wikimedia.org/wiki/File:Esztergom_by_night_01_-_Simor_J%C3%A1nos_utca.jpg">Esztergom by night, Pudelek</a>, CC BY-SA 4.0.</p>
-      <ul class="footer__links">
-        <li><a href="https://github.com/harpreetkbadhan/react-let-it-snow">Source on GitHub</a></li>
-        <li><a href="https://www.npmjs.com/package/react-let-it-snow">Package on npm</a></li>
-        <li><a href="https://github.com/harpreetkbadhan/react-let-it-snow/issues">Report a problem</a></li>
-      </ul>
-    </div>
+    <p>Free and open source, MIT licence. The snow on this page is the package itself, loaded by its own script tag.</p>
+    <ul>
+      <li><a href="https://github.com/harpreetkbadhan/react-let-it-snow">Source on GitHub</a></li>
+      <li><a href="https://www.npmjs.com/package/react-let-it-snow">Package on npm</a></li>
+      <li><a href="https://github.com/harpreetkbadhan/react-let-it-snow/issues">Report a problem</a></li>
+    </ul>
   </footer>
 
   <script src="./app.js" defer></script>
-  <script src="./snow.global.js" defer data-count="110" data-controls="false" data-santa-first-delay="2" data-max-pile-height="14"></script>
+  <script src="./snow.global.js" defer data-count="40" data-controls="false" data-santa-first-delay="4" data-max-pile-height="14"></script>
 </body>
 </html>
