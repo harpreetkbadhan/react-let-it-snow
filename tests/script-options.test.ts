@@ -25,6 +25,11 @@ describe("readScriptOptions", () => {
     expect(readScriptOptions(tag({ theme: "neon" }))).toEqual({});
   });
 
+  it("parses a hover selector, including empty to turn it off", () => {
+    expect(readScriptOptions(tag({ "hover-selector": ".cta" }))).toEqual({ hoverSelector: ".cta" });
+    expect(readScriptOptions(tag({ "hover-selector": "" }))).toEqual({ hoverSelector: "" });
+  });
+
   it("parses ranges like '5,10'", () => {
     expect(readScriptOptions(tag({ radius: "1, 3", speed: "20,60" }))).toEqual({ radius: [1, 3], speed: [20, 60] });
   });
