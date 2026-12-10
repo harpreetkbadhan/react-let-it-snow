@@ -25,11 +25,11 @@ Links:
 
 | Item | State |
 |------|-------|
-| npm `latest` | **0.5.1**: 0.5.0 (themes, snow on hover, ❄ menu that avoids the page's buttons) plus the `init` fix. Published manually (`npm publish`, owner's 2FA) |
+| npm `latest` | **0.6.0**: ❄ menu colour + decoration switches; `init` asks for every option and prints a summary. Published manually (`npm publish`, owner's browser login) |
 | `main` branch | Features through **0.9** scope done (spec 002: script tag, presents, countdown, fireworks, icicles, snowman, CI/release). `package.json` still says `0.4.0` |
 | Tests | 154 passing (Vitest), 96% line coverage; 1 Playwright e2e passing |
 | CI | `.github/workflows/ci.yml` green on `main` |
-| Spec 006 menu extras + init options | On branch `007-menu-extras-and-init-options`, not released: ❄ menu gets Colour and on/off switches for every extra (visitors can switch any); `init` asks about every option and prints a summary last; `init --yes` skips questions |
+| Spec 006 menu extras + init options | Released in 0.6.0: ❄ menu gets Colour and on/off switches for every extra (visitors can switch any); `init` asks about every option and prints a summary last; `init --yes` skips questions |
 | Spec 005 menu placement | Done on branch `005-menu-placement`: the ❄ menu avoids corners where the page has a clickable or fixed/sticky element; falls back to a slim edge tab (`src/react/menuPlacement.ts`). Ships with 0.5.0 |
 | Spec 004 snow on hover | Merged to `main`, not released: `data-snow-hover` / `hoverSelector` bursts snow off an element's top edge when the cursor enters. Kicked-up flakes are no longer pushed by the cursor. Ships with 0.5.0 |
 | Spec 003 theme presets | Merged to `main`, not released: `theme` option + `data-theme` (`icy`, `candy-cane`, `gold`). Ships with 0.5.0 |
