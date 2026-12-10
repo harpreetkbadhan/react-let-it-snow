@@ -40,23 +40,45 @@
         </svg>
       </div>
 
+      <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="foil-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".45" stop-color="#d9b24c"/><stop offset="1" stop-color="#8a6a1f"/></linearGradient>
+          <linearGradient id="foil-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8902f"/><stop offset=".5" stop-color="#7d5f18"/><stop offset="1" stop-color="#5a430f"/></linearGradient>
+          <linearGradient id="neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c1022"/><stop offset=".35" stop-color="#e0263f"/><stop offset="1" stop-color="#6d0a18"/></linearGradient>
+          <g id="foil-end">
+            <!-- pleated foil flaring from the neck (right) to a cut edge (left) -->
+            <polygon points="200,92 200,128 0,220 0,0" fill="url(#foil-b)"/>
+            <polygon points="200,94 0,0 22,30" fill="url(#foil-a)"/>
+            <polygon points="200,100 22,30 0,62" fill="url(#foil-b)"/>
+            <polygon points="200,104 0,62 20,92" fill="url(#foil-a)"/>
+            <polygon points="200,108 20,92 0,124" fill="url(#foil-b)"/>
+            <polygon points="200,112 0,124 22,156" fill="url(#foil-a)"/>
+            <polygon points="200,118 22,156 0,190" fill="url(#foil-b)"/>
+            <polygon points="200,124 0,190 18,220" fill="url(#foil-a)"/>
+            <path d="M200 96 L12 14 M200 106 L10 78 M200 114 L12 140 M200 122 L10 204" stroke="#fff6d6" stroke-opacity=".55" stroke-width="1.5"/>
+            <!-- the pinched neck, gathered crepe -->
+            <path d="M198 82 Q230 110 198 138 L262 150 L262 70 Z" fill="url(#neck)"/>
+            <path d="M206 88 Q236 110 206 132 M218 84 Q244 110 218 136" stroke="#5c0914" stroke-opacity=".5" stroke-width="2" fill="none"/>
+            <rect x="196" y="84" width="12" height="52" rx="3" fill="#d9b24c"/>
+          </g>
+        </defs>
+      </svg>
+
       <div class="cracker" data-cracker>
         <div class="cracker__half cracker__half--l" data-half="l">
-          <span class="cracker__end"></span><span class="cracker__neck"></span>
-          <span class="cracker__body">
-            <span class="band">about 15 kB</span>
-            <span class="band">zero dependencies</span>
-            <span class="band band--wide">never blocks a click</span>
-          </span>
+          <svg class="cracker__end" viewBox="0 0 260 220" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
+            <use href="#foil-end" />
+          </svg>
+          <span class="cracker__tube"><span class="cracker__band"><span>about 15 kB</span><span>zero dependencies</span><span>never blocks a click</span></span></span>
         </div>
         <div class="cracker__half cracker__half--r" data-half="r">
-          <span class="cracker__body">
-            <span class="band band--wide">off for reduced motion</span>
-            <span class="band">melts in January</span>
-          </span>
-          <span class="cracker__neck"></span><span class="cracker__end"></span>
+          <span class="cracker__tube"><span class="cracker__band"><span>off for reduced motion</span><span>melts in January</span></span></span>
+          <svg class="cracker__end" viewBox="0 0 260 220" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
+            <use href="#foil-end" />
+          </svg>
         </div>
         <p class="snap" aria-hidden="true">Snap!</p>
+        <div class="shreds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
 
       <div class="hero__below">

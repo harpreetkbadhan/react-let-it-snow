@@ -133,10 +133,10 @@ function snap() {
   window.LetItSnow?.start(snowOptions({ santa: { firstDelay: 1.2 } }));
   window.LetItSnow?.controls()?.gust?.();
   // A present tumbles out of the middle of the cracker.
-  setTimeout(() => {
-    const r = cracker.getBoundingClientRect();
-    window.LetItSnow?.controls()?.dropPresent?.(r.left + r.width / 2, r.top + r.height / 2);
-  }, 350);
+  const r = cracker.getBoundingClientRect();
+  [-0.12, 0, 0.12].forEach((dx, i) => {
+    setTimeout(() => window.LetItSnow?.controls()?.dropPresent?.(r.left + r.width * (0.5 + dx), r.top + r.height / 2), 300 + i * 160);
+  });
 }
 
 function reset() {

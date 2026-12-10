@@ -30,6 +30,7 @@ The snow is physical, not wallpaper: it piles up on elements marked `data-snow-p
 
 ## Capabilities and Constraints
 
+- Santa's sleigh flies past every 20–30 s by default (`SantaSleigh` `interval = [20, 30]`), first after 3 s.
 - About 15 kB gzipped (script build about 25 kB), zero runtime dependencies, never blocks clicks, hidden from screen readers, off under `prefers-reduced-motion`.
 - The landing page (`site/`) is static HTML/CSS/JS on GitHub Pages and must load the package's own `snow.global.js` so the effect on the page is the real product.
 
