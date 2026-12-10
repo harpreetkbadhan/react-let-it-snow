@@ -126,7 +126,7 @@ specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 
 
 ## Landing page (`site/`)
 
-- Plain HTML/CSS/JS, no framework: `site/index.html`, `site/styles.css` (first lines are a Hallmark design stamp: shape, theme, decisions), `site/tokens.css` (all colours and fonts), `site/base.css`, `site/app.js`, `site/settled.jpg` (a real capture).
+- Plain HTML/CSS/JS, no framework: `site/index.html`, `site/styles.css` (first lines are a Hallmark design stamp: shape, theme, decisions), `site/tokens.css` (all colours and fonts), `site/base.css`, `site/app.js` (copy buttons + the "Dress this page" playground, which calls `window.LetItSnow.start()`), images: `street.jpg` (Wikimedia photo, CC BY-SA 4.0, credit in the footer, keep it), `settled.jpg`, `candy.jpg`, `fireworks.jpg` (real captures from `examples/plain-html`).
 - It snows with the package's own script tag: `npm run site` builds and copies `dist/snow.global.js` into `site/` (gitignored); the Pages workflow does the same, so the page always runs `main`'s code.
 - Preview locally: `npm run site && npx serve site`.
 - Design rules it was built to (Hallmark skill): every colour/font via tokens, no eyebrows or tracked caps, ≤ about 80 words per screen, one red fill (the Copy button), never invent numbers or quotes. Keep the copy factual (e.g. Santa "every 20 to 30 seconds" must match `SantaSleigh` defaults; update the page if defaults change).
