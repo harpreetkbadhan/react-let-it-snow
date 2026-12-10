@@ -25,7 +25,7 @@ Links:
 
 | Item | State |
 |------|-------|
-| npm `latest` | **0.6.0**: ❄ menu colour + decoration switches; `init` asks for every option and prints a summary. Published manually (`npm publish`, owner's browser login) |
+| npm `latest` | **0.7.0**: Santa every 20–30 s by default (was 5–10). 0.6.0: ❄ menu colour + switches, `init` asks for options. Published manually (`npm publish`, owner's browser login) |
 | `main` branch | Features through **0.9** scope done (spec 002: script tag, presents, countdown, fireworks, icicles, snowman, CI/release). `package.json` still says `0.4.0` |
 | Tests | 154 passing (Vitest), 96% line coverage; 1 Playwright e2e passing |
 | CI | `.github/workflows/ci.yml` green on `main` |
