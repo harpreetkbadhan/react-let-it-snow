@@ -88,7 +88,8 @@ src/
   cli/                npx init/remove: transform.ts (pure text edits), project.ts, index.ts
 tests/                one file per area; see names
 e2e/                  Playwright
-examples/next-demo/   Next.js demo (workspace); examples/plain-html/ (script tag + New Year preview)
+examples/next-demo/   Next.js demo (workspace); examples/plain-html/ (script tag + New Year preview);
+                      examples/playground/ (try every option, copy the code; loads snow.global.js beside it, else ../../dist, else unpkg)
 specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 (theme presets), 004 (snow on hover), 005 (menu placement); all tasks [X]
 .specify/             Spec Kit config, constitution (.specify/memory/constitution.md), templates
 ```

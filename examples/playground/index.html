@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let it snow playground</title>
+<meta name="claude:search" content="A live playground for the react-let-it-snow package: snow falls over the whole page and piles up on cards. Pick a colour theme, flake style, amount, wind, light or dark page and festive extras, hover the buttons to shake snow off them, and copy the matching install code for React or a plain script tag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product demo, festive but tidy
+   IDEA a shop window on a winter night: a pretend website you can dress with snow
+   PICTURE the live snow itself, falling and piling on the pretend site's cards and buttons
+   COLOUR night #0b1426 or snow white stage, holly red #d62839 accent, pine #1f6f50 support
+   TYPE Sora 700 titles + Inter text
+   LAYOUT install strip on top; pretend site left, control panel right; phone stacks site then controls */
+:root{color-scheme:light dark;--red:#d62839;--pine:#1f6f50}
+html[data-stage=dark]{color-scheme:dark;--bg:#0b1426;--ink:#e8eef8;--muted:#9fb0c8;--panel:#121d33;--line:#24324d;--card:#16233d;--code:#0a1120}
+html[data-stage=light]{color-scheme:light;--bg:#ffffff;--ink:#0f1b2d;--muted:#56657c;--panel:#f3f6fa;--line:#dde4ee;--card:#ffffff;--code:#0f1b2d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font:700 22px/1.2 Sora,Inter,sans-serif;margin:0 0 12px}
+h3{font:600 17px/1.3 Sora,Inter,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--muted);max-width:62ch}
+.install{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:20px}
+.cmd{background:var(--code);color:#e8eef8;border-radius:12px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:10px}
+.cmd div{flex:1}
+.cmd small{display:block;color:#9fb0c8;font-size:13px}
+.cmd code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.copy{flex:none;font:600 13px Inter,sans-serif;color:#0b1426;background:#e8eef8;border:0;border-radius:8px;padding:0 12px;min-height:36px;cursor:pointer}
+.copy:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #6ea8fe;outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.site{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font:700 18px Sora,Inter,sans-serif}
+.logo b{color:var(--red)}
+.nav{display:flex;gap:16px;color:var(--muted);font-size:15px;flex-wrap:wrap}
+.hero{padding:32px 22px 26px}
+.hero h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:600 15px Inter,sans-serif;border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 22px 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.card .price{font:700 20px Sora,Inter,sans-serif;white-space:nowrap}
+.card .btn{width:100%;margin-top:10px;background:var(--pine);color:#fff}
+.tag{font-size:13px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.row{margin-bottom:16px}
+label.t{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.checks label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--red)}
+select{font:15px Inter,sans-serif;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.out{margin-top:24px}
+.code{position:relative;background:var(--code);color:#e8eef8;border-radius:12px;padding:16px;margin-top:10px}
+.code pre{margin:0;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:70px}
+.code .copy{position:absolute;top:10px;right:10px}
+.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.fab{position:fixed;width:52px;height:52px;border-radius:50%;border:0;background:#2563eb;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;z-index:9000}
+.fab svg{width:24px;height:24px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+@media(max-width:600px){.nav{display:none}.checks{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Let it snow on your site</h1>
+    <p class="lead">Snow that falls over the page, piles up on your cards, and gets out of the way of your buttons. Change anything on the right and the snow restarts with it.</p>
+    <div class="install">
+      <div class="cmd"><div><small>React or Next.js</small><code>npm i react-let-it-snow</code></div><button class="copy" type="button" data-copy="npm i react-let-it-snow">Copy</button></div>
+      <div class="cmd"><div><small>Next.js, one step</small><code>npx react-let-it-snow init</code></div><button class="copy" type="button" data-copy="npx react-let-it-snow init">Copy</button></div>
+      <div class="cmd"><div><small>Any website</small><code>&lt;script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer&gt;&lt;/script&gt;</code></div><button class="copy" type="button" data-copy='&lt;script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer&gt;&lt;/script&gt;'>Copy</button></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap main">
+    <div>
+      <div class="site" aria-label="A pretend website">
+        <div class="bar"><span class="logo">Pine<b>&amp;</b>Holly</span><nav class="nav"><span>Shop</span><span>Gifts</span><span>Journal</span><span>Help</span></nav></div>
+        <div class="hero" data-snow-pile>
+          <h2>Winter sale, three days only</h2>
+          <p class="tag">Hover a button: it shakes off a little snow. Cards collect snow on top; sweep it off with the cursor.</p>
+          <div class="btns">
+            <button class="btn red" type="button" data-snow-hover>Shop the sale</button>
+            <button class="btn ghost" type="button" data-snow-hover>Sign up</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card" data-snow-pile><h3>Wool scarf</h3><p class="tag">Forest green, hand knit</p><span class="price">€39</span><button class="btn" type="button" data-snow-hover>Add to bag</button></div>
+          <div class="card" data-snow-pile><h3>Cedar candle</h3><p class="tag">Burns for 40 hours</p><span class="price">€24</span><button class="btn" type="button" data-snow-hover>Add to bag</button></div>
+          <div class="card" data-snow-pile><h3>Gift card</h3><p class="tag">Any amount, sent by email</p><span class="price">€25+</span><button class="btn" type="button" data-snow-hover>Add to bag</button></div>
+        </div>
+      </div>
+      <div class="out">
+        <h2>Your settings as code</h2>
+        <p class="tag">React (inside <code>&lt;body&gt;</code> of your layout):</p>
+        <div class="code"><pre id="reactCode"></pre><button class="copy" type="button" data-copy-from="reactCode">Copy</button></div>
+        <p class="tag" style="margin-top:14px">Plain HTML (before <code>&lt;/body&gt;</code>):</p>
+        <div class="code"><pre id="htmlCode"></pre><button class="copy" type="button" data-copy-from="htmlCode">Copy</button></div>
+      </div>
+    </div>
+
+    <form class="panel" id="panel" aria-label="Snow settings">
+      <h2>Try it</h2>
+      <div class="row"><label class="t">Colour</label><div class="seg" id="theme"></div></div>
+      <div class="row"><label class="t">Flakes</label><div class="seg" id="flakeStyle"></div></div>
+      <div class="row"><label class="t">Page background</label><div class="seg" id="stage"></div><p class="hint">"Auto" snow turns white on dark pages and icy blue on light ones.</p></div>
+      <div class="row"><label class="t" for="count">Amount: <span id="countV"></span> flakes</label><input id="count" type="range" min="30" max="400" step="10" value="90"></div>
+      <div class="row"><label class="t" for="wind">Wind: <span id="windV"></span></label><input id="wind" type="range" min="-60" max="60" step="5" value="0"></div>
+      <div class="row"><label class="t">Extras</label>
+        <div class="checks">
+          <label><input type="checkbox" id="santa" checked> Santa's sleigh</label>
+          <label><input type="checkbox" id="countdown"> Countdown</label>
+          <label><input type="checkbox" id="icicles"> Icicles</label>
+          <label><input type="checkbox" id="snowman"> Snowman</label>
+          <label><input type="checkbox" id="lights"> Lights</label>
+          <label><input type="checkbox" id="hover" checked> Snow on hover</label>
+        </div>
+      </div>
+      <div class="row"><label class="t" for="fabs">Your site's own floating buttons</label>
+        <select id="fabs"><option value="none">None</option><option value="chat">A chat bubble, bottom right</option><option value="all">Something in every corner</option></select>
+        <p class="hint">Watch the ❄ menu: it moves to a free corner, or becomes a tab on the edge.</p>
+      </div>
+      <p class="hint" id="ver">Loading the snow…</p>
+    </form>
+  </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Pine &amp; Holly is a pretend shop for this demo. Themes, snow on hover and the menu that moves need version 0.5.0 or later. <a href="https://github.com/harpreetkbadhan/react-let-it-snow" style="color:inherit">Source on GitHub</a> · <a href="https://www.npmjs.com/package/react-let-it-snow" style="color:inherit">npm</a></div></footer>
+
+<div id="fabLayer"></div>
+
+<script>
+{
+  const THEMES = [["auto", "Auto", "linear-gradient(135deg,#fff 50%,#9fb4d0 50%)"], ["icy", "Icy", "#7cc4f2"], ["candy-cane", "Candy cane", "linear-gradient(135deg,#e11d48 50%,#fda4af 50%)"], ["gold", "Gold", "#fbbf24"]];
+  const STYLES = [["dot", "Soft dots"], ["crystal", "Crystals"], ["sparkle", "Sparkles"]];
+  const STAGES = [["dark", "Dark"], ["light", "Light"]];
+  const CORNERS = { chat: ["right:16px;bottom:16px"], all: ["right:16px;bottom:16px", "left:16px;bottom:16px", "right:16px;top:16px", "left:16px;top:16px"] };
+  const CHAT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
+
+  const prefersDark = document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  const state = { theme: "auto", flakeStyle: "dot", stage: prefersDark ? "dark" : "light", count: 90, wind: 0, santa: true, countdown: false, icicles: false, snowman: false, lights: false, hover: true, fabs: "none" };
+  const $ = (id) => document.getElementById(id);
+
+  function seg(id, items, key, swatch) {
+    $(id).innerHTML = items.map(([v, label, sw]) => `<button type="button" data-v="${v}" aria-pressed="${state[key] === v}">${swatch ? `<span class="sw" style="background:${sw}"></span>` : ""}${label}</button>`).join("");
+    $(id).addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      state[key] = b.dataset.v;
+      for (const x of $(id).children) x.setAttribute("aria-pressed", String(x === b));
+      apply();
+    });
+  }
+
+  function props() {
+    const p = { count: state.count, wind: state.wind, flakeStyle: state.flakeStyle, theme: state.theme, santa: state.santa, countdown: state.countdown, icicles: state.icicles, snowman: state.snowman, lights: state.lights };
+    if (!state.hover) p.hoverSelector = "";
+    return p;
+  }
+
+  const DEFAULTS = { count: 90, wind: 0, flakeStyle: "dot", theme: "auto", santa: true, countdown: false, icicles: false, snowman: false, lights: false };
+  function changed() {
+    const p = props();
+    return Object.keys(p).filter((k) => !(k in DEFAULTS) || p[k] !== DEFAULTS[k]).map((k) => [k, p[k]]);
+  }
+  const kebab = (k) => k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+
+  function renderCode() {
+    const c = changed();
+    const jsx = c.map(([k, v]) => v === true ? k : typeof v === "string" ? `${k}="${v}"` : `${k}={${v}}`);
+    $("reactCode").textContent = `import { LetItSnow } from "react-let-it-snow";\n\n<LetItSnow${jsx.length ? " " + jsx.join(" ") : ""} />`;
+    const attrs = c.map(([k, v]) => ` data-${kebab(k)}="${v}"`).join("");
+    $("htmlCode").textContent = `<script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer${attrs}><\/script>`;
+  }
+
+  function renderFabs() {
+    $("fabLayer").innerHTML = (CORNERS[state.fabs] || []).map((pos) => `<button class="fab" type="button" style="${pos}" aria-label="Pretend chat button">${CHAT_ICON}</button>`).join("");
+  }
+
+  function apply() {
+    document.documentElement.dataset.stage = state.stage;
+    $("countV").textContent = state.count;
+    $("windV").textContent = state.wind === 0 ? "calm" : `${Math.abs(state.wind)} px/s ${state.wind > 0 ? "to the right" : "to the left"}`;
+    renderFabs();
+    renderCode();
+    if (window.LetItSnow) window.LetItSnow.start(props());
+  }
+
+  seg("theme", THEMES, "theme", true);
+  seg("flakeStyle", STYLES, "flakeStyle");
+  seg("stage", STAGES, "stage");
+  for (const id of ["count", "wind"]) $(id).addEventListener("change", () => { state[id] = Number($(id).value); apply(); });
+  for (const id of ["count", "wind"]) $(id).addEventListener("input", () => { state[id] = Number($(id).value); $("countV").textContent = state.count; });
+  for (const id of ["santa", "countdown", "icicles", "snowman", "lights", "hover"]) $(id).addEventListener("change", () => { state[id] = $(id).checked; apply(); });
+  $("fabs").addEventListener("change", () => { state.fabs = $("fabs").value; apply(); });
+  $("panel").addEventListener("submit", (e) => e.preventDefault());
+
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest(".copy");
+    if (!b) return;
+    const text = b.dataset.copyFrom ? $(b.dataset.copyFrom).textContent : b.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);
+      b.textContent = "Copied";
+    } catch {
+      b.textContent = "Select and copy";
+    }
+    setTimeout(() => { b.textContent = "Copy"; }, 1600);
+  });
+
+  // The build next to this page, else the repo's local build, else the published one.
+  const SOURCES = ["snow.global.js", "../../dist/snow.global.js", "https://unpkg.com/react-let-it-snow/dist/snow.global.js"];
+  function load(i) {
+    if (i >= SOURCES.length) { $("ver").textContent = "The snow script could not be loaded."; return; }
+    const s = document.createElement("script");
+    s.src = SOURCES[i];
+    s.onload = () => { $("ver").textContent = `Running react-let-it-snow ${window.LetItSnow.version}.`; apply(); };
+    s.onerror = () => { s.remove(); load(i + 1); };
+    document.body.appendChild(s);
+  }
+  apply();
+  load(0);
+}
+</script>
+</body>
+</html>

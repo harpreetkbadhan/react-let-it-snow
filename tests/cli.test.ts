@@ -66,6 +66,16 @@ describe("addSnow (App Router layout)", () => {
     expect(twice).toEqual({ ok: false, reason: "already" });
   });
 
+  it("adds the snow even if the package is only mentioned in a comment or a string", () => {
+    const mentioned = APP_LAYOUT.replace(
+      'import "./globals.css";',
+      'import "./globals.css";\n// TODO: try react-let-it-snow\nconst note = "uses react-let-it-snow";',
+    );
+    const res = addSnow(mentioned, "app");
+    expect(res.ok && res.code.includes("<LetItSnow />")).toBe(true);
+    expect(removeSnow(mentioned)).toEqual({ ok: false, reason: "absent" });
+  });
+
   it("fails clearly when there is no <body>", () => {
     expect(addSnow(`export default function L({ children }) { return <Shell>{children}</Shell>; }`, "app")).toEqual({
       ok: false,

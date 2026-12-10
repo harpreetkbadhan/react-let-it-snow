@@ -16,8 +16,11 @@ const COMPONENT_RE = /<Component\s+\{\.\.\.pageProps\}\s*\/>/;
 const WRAPPED_RE = /<><LetItSnow \/>(<Component\s+\{\.\.\.pageProps\}\s*\/>)<\/>/;
 const TAG_LINE_RE = /\n[ \t]*<LetItSnow \/>/;
 
+/** An import from the package (not just its name in a comment or string). */
+const PACKAGE_IMPORT_RE = /\bfrom\s*["']react-let-it-snow["']/;
+
 function hasSnow(code: string): boolean {
-  return code.includes("react-let-it-snow") || code.includes("<LetItSnow");
+  return PACKAGE_IMPORT_RE.test(code) || code.includes("<LetItSnow");
 }
 
 function addImport(code: string): string {
