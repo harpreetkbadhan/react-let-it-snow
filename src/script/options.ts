@@ -66,6 +66,7 @@ export function readScriptOptions(script: HTMLScriptElement | null): LetItSnowPr
   if (data.color) out.color = data.color;
   if (data.theme && (SNOW_THEME_NAMES as readonly string[]).includes(data.theme)) out.theme = data.theme;
   if (data.pileSelector !== undefined) out.pileSelector = data.pileSelector;
+  if (data.hoverSelector !== undefined) out.hoverSelector = data.hoverSelector;
   if (data.flakeStyle && (FLAKE_STYLES as readonly string[]).includes(data.flakeStyle)) out.flakeStyle = data.flakeStyle as FlakeStyle;
   if (data.season && (SEASONS as readonly string[]).includes(data.season)) out.season = data.season;
   if (data.controls === "menu" || data.controls === "bar") out.controls = data.controls;

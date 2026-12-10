@@ -74,6 +74,8 @@ export interface SnowOptions {
   pointerRadius: number;
   /** Width (px) of the path the cursor clears through piled snow. Default 28. */
   sweepRadius: number;
+  /** Elements that shake off a little snow when the cursor enters them. Default "[data-snow-hover]". Set "" to disable. */
+  hoverSelector: string;
   /** A small snowman in a bottom corner who gets buried by the ground snow. Default false. */
   snowman: false | SnowmanOptions;
 }

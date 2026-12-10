@@ -11,6 +11,7 @@ import {
 } from "./defaults";
 import { paletteAtPoints } from "./color";
 import { lookFor } from "./themes";
+import { HOVER_BURST, hoverBurst } from "./hover";
 import type { SnowLook } from "./themes";
 import { drawFlakes, drawPiles } from "./draw";
 import { createFlake, isBelow, stepFlake } from "./flakes";
@@ -74,6 +75,8 @@ export class SnowEngine {
   private originX = 0;
   private look: SnowLook = { flakes: ["#ffffff"], pile: "#ffffff", pileShadow: "rgba(255,255,255,0.35)" };
   private originY = 0;
+  /** The [data-snow-hover] element the cursor is in, so moving inside it doesn't burst again. */
+  private hovered: Element | null = null;
 
   constructor(canvas: HTMLCanvasElement, options: Partial<SnowOptions> = {}, config: EngineConfig = {}) {
     this.canvas = canvas;
@@ -348,7 +351,8 @@ export class SnowEngine {
       fromY: client.fromY - this.originY,
     };
     const radius = this.options.pointerRadius;
-    if (radius > 0) this.flakes = this.flakes.map((f) => pushFlake(f, p, dt, radius));
+    // Kicked-up flakes already have their own motion; pushing them too flings them off screen.
+    if (radius > 0) this.flakes = this.flakes.map((f) => (f.puff ? f : pushFlake(f, p, dt, radius)));
     // Only a moving cursor clears snow; either way the next sweep starts from here.
     if (!this.state.melting && Math.hypot(p.vx, p.vy) >= SWEEP_MIN_SPEED) this.sweepAlong(p);
     this.pointer.markSwept();
@@ -377,10 +381,28 @@ export class SnowEngine {
     if (removed > 0) this.puff(p, removed);
   }
 
+  /** How many more kicked-up flakes may be in the air. */
+  private puffRoom(): number {
+    return Math.max(0, PUFF_LIVE_MAX - (this.flakes.length - this.regularCount()));
+  }
+
+  /** Shake a little snow off a [data-snow-hover] element when the cursor enters it. */
+  private onPointerOver = (e: Event): void => {
+    const { hoverSelector, interactive } = this.options;
+    const el = hoverSelector && e.target instanceof Element ? e.target.closest(hoverSelector) : null;
+    // Track the element even when bursts are off, so re-entering it later counts as entering.
+    if (el === this.hovered) return;
+    this.hovered = el;
+    if (!el || !interactive || this.state.paused || this.state.melting) return;
+    if (this.container && !this.container.contains(el)) return;
+    const r = el.getBoundingClientRect();
+    const rect = { left: r.left - this.originX, top: r.top - this.originY, width: r.width };
+    this.flakes = this.flakes.concat(hoverBurst(rect, Math.min(HOVER_BURST, this.puffRoom()), this.options, this.rng));
+  };
+
   /** Throw some cleared snow back into the air. */
   private puff(p: PointerSample, removed: number): void {
-    const room = PUFF_LIVE_MAX - (this.flakes.length - this.regularCount());
-    const n = Math.min(PUFF_MAX, Math.ceil(removed / PUFF_AREA), Math.max(0, room));
+    const n = Math.min(PUFF_MAX, Math.ceil(removed / PUFF_AREA), this.puffRoom());
     const r = this.options.sweepRadius;
     const small = { ...this.options, radius: [this.options.radius[0], (this.options.radius[0] + this.options.radius[1]) / 2] as const };
     const puffs = Array.from({ length: n }, () => {
@@ -507,6 +529,7 @@ export class SnowEngine {
   private onPointerGone = (e?: Event): void => {
     if (e && "relatedTarget" in e && (e as PointerEvent).relatedTarget) return;
     this.pointer.leave();
+    this.hovered = null;
   };
 
   private onPointerUp = (e: PointerEvent): void => {
@@ -516,6 +539,7 @@ export class SnowEngine {
   private attachListeners(): void {
     window.addEventListener("pointermove", this.onPointerMove, { passive: true });
     window.addEventListener("pointerout", this.onPointerGone);
+    window.addEventListener("pointerover", this.onPointerOver, { passive: true });
     window.addEventListener("pointerup", this.onPointerUp);
     window.addEventListener("blur", this.onPointerGone);
     window.addEventListener("resize", this.onResize);
@@ -529,6 +553,7 @@ export class SnowEngine {
   private detachListeners(): void {
     window.removeEventListener("pointermove", this.onPointerMove);
     window.removeEventListener("pointerout", this.onPointerGone);
+    window.removeEventListener("pointerover", this.onPointerOver);
     window.removeEventListener("pointerup", this.onPointerUp);
     window.removeEventListener("blur", this.onPointerGone);
     window.removeEventListener("resize", this.onResize);

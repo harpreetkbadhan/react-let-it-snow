@@ -96,6 +96,7 @@ Settings go on the same tag as `data-*` attributes (the `<LetItSnow>` props in k
 | `data-color`, `data-theme`, `data-flake-style`, `data-season` | `"candy-cane"` | text |
 | `data-ground`, `data-interactive`, `data-lights` | `"false"` | on/off |
 | `data-controls` | `"menu"`, `"bar"`, `"false"` | |
+| `data-pile-selector`, `data-hover-selector` | `".card"`, `""` | CSS selector; `""` turns it off |
 | `data-santa` / `data-santa-interval` / `data-santa-duration` | `"false"` / `"20,40"` / `"6"` | |
 
 From your own JavaScript:
@@ -159,6 +160,15 @@ the page scrolls.
 
 ```tsx
 <div className="card" data-snow-pile>…</div>
+```
+
+## Snow on hover
+
+Add `data-snow-hover` to a button or link. When the cursor enters it, a little snow puffs off its
+top edge and falls back down. The element works exactly as before.
+
+```tsx
+<button data-snow-hover>Sign up</button>
 ```
 
 ## Buttons (pause, wind, melt…)
@@ -233,6 +243,7 @@ section's bottom edge. The parent shouldn't scroll on its own (`overflow: auto`)
 | `pointerRadius` | `110` | How far from the cursor flakes are pushed (px) |
 | `sweepRadius` | `28` | Width of the path the cursor clears through piled snow (px) |
 | `pileSelector` | `"[data-snow-pile]"` | Elements snow piles up on; `""` turns this off |
+| `hoverSelector` | `"[data-snow-hover]"` | Elements that shake off a little snow when the cursor enters; `""` turns this off |
 | `ground` | `true` | Pile snow along the bottom edge |
 | `maxPileHeight` | `10` | Deepest snow on an element (px) |
 | `maxGroundHeight` | `22` | Deepest snow on the ground (px) |

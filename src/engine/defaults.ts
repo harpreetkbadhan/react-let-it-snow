@@ -17,6 +17,7 @@ export const DEFAULT_OPTIONS: Readonly<SnowOptions> = Object.freeze({
   interactive: true,
   pointerRadius: 110,
   sweepRadius: 28,
+  hoverSelector: "[data-snow-hover]",
   snowman: false,
 });
 
