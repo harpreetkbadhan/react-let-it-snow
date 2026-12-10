@@ -6,24 +6,24 @@
 <title>Let it snow playground</title>
 <meta name="claude:search" content="A live playground for the react-let-it-snow package: snow falls over the whole page and piles up on cards. Pick a colour theme, flake style, amount, wind, light or dark page and festive extras, hover the buttons to shake snow off them, and copy the matching install code for React or a plain script tag.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday product demo, festive but tidy
    IDEA a shop window on a winter night: a pretend website you can dress with snow
    PICTURE the live snow itself, falling and piling on the pretend site's cards and buttons
    COLOUR night #0b1426 or snow white stage, holly red #d62839 accent, pine #1f6f50 support
-   TYPE Sora 700 titles + Inter text
+   TYPE Sora 700 titles + Figtree text
    LAYOUT install strip on top; pretend site left, control panel right; phone stacks site then controls */
 :root{color-scheme:light dark;--red:#d62839;--pine:#1f6f50}
 html[data-stage=dark]{color-scheme:dark;--bg:#0b1426;--ink:#e8eef8;--muted:#9fb0c8;--panel:#121d33;--line:#24324d;--card:#16233d;--code:#0a1120}
 html[data-stage=light]{color-scheme:light;--bg:#ffffff;--ink:#0f1b2d;--muted:#56657c;--panel:#f3f6fa;--line:#dde4ee;--card:#ffffff;--code:#0f1b2d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font:700 clamp(32px,5vw,48px)/1.05 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
-h2{font:700 22px/1.2 Sora,Inter,sans-serif;margin:0 0 12px}
-h3{font:600 17px/1.3 Sora,Inter,sans-serif;margin:0 0 6px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Sora,Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font:700 22px/1.2 Sora,Figtree,sans-serif;margin:0 0 12px}
+h3{font:600 17px/1.3 Sora,Figtree,sans-serif;margin:0 0 6px}
 p{margin:0 0 12px}
 .lead{color:var(--muted);max-width:62ch}
 .install{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:20px}
@@ -31,37 +31,37 @@ p{margin:0 0 12px}
 .cmd div{flex:1}
 .cmd small{display:block;color:#9fb0c8;font-size:13px}
 .cmd code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
-.copy{flex:none;font:600 13px Inter,sans-serif;color:#0b1426;background:#e8eef8;border:0;border-radius:8px;padding:0 12px;min-height:36px;cursor:pointer}
+.copy{flex:none;font:600 13px Figtree,sans-serif;color:#0b1426;background:#e8eef8;border:0;border-radius:8px;padding:0 12px;min-height:36px;cursor:pointer}
 .copy:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #6ea8fe;outline-offset:2px}
 .main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
 .site{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{font:700 18px Sora,Inter,sans-serif}
+.logo{font:700 18px Sora,Figtree,sans-serif}
 .logo b{color:var(--red)}
 .nav{display:flex;gap:16px;color:var(--muted);font-size:15px;flex-wrap:wrap}
 .hero{padding:32px 22px 26px}
 .hero h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{font:600 15px Inter,sans-serif;border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
+.btn{font:600 15px Figtree,sans-serif;border-radius:10px;padding:0 18px;min-height:44px;cursor:pointer;border:1px solid transparent}
 .btn.red{background:var(--red);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 22px 26px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
-.card .price{font:700 20px Sora,Inter,sans-serif;white-space:nowrap}
+.card .price{font:700 20px Sora,Figtree,sans-serif;white-space:nowrap}
 .card .btn{width:100%;margin-top:10px;background:var(--pine);color:#fff}
 .tag{font-size:13px;color:var(--muted)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .row{margin-bottom:16px}
 label.t{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button{font:500 14px Figtree,sans-serif;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 input[type=range]{width:100%;accent-color:var(--red);height:28px}
 .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
 .checks label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;cursor:pointer}
 .checks input{width:18px;height:18px;accent-color:var(--red)}
-select{font:15px Inter,sans-serif;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+select{font:15px Figtree,sans-serif;width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
 .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
 .out{margin-top:24px}
 .code{position:relative;background:var(--code);color:#e8eef8;border-radius:12px;padding:16px;margin-top:10px}
