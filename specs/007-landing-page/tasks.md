@@ -23,4 +23,5 @@
 - [X] T015 Direction roll (seed:02726ae75c8c4df6); owner chose "The Christmas Cracker" on the decision page; contract in .impeccable/surfaces/site-index-html.md
 - [X] T016 Built: pullable foil cracker hero (drag or button, snaps, heavier snow, present drops), joke slip with install + Copy, lit tissue keys playground, gold-framed captures, install slips, seasons, "Pull another" close
 - [X] T017 Detector: 14 findings to 4 (remaining are intentional material or false positives)
-- [ ] T018 Finish review by a fresh reviewer and DESIGN.md (impeccable finish steps), not yet run
+- [X] T018 Finish review: rebuild, then fix (7), verdict pass (4 resolved, 3 partial), last batch applied and deployed; review budget used. Open: a shred can land on the Pull again button edge; presents land at the viewport bottom (engine behaviour)
+- [X] T019 DESIGN.md written by the impeccable documenter from the shipped build
