@@ -75,7 +75,7 @@ light sites.
 | `snowman` | `false` | `true` puts a small snowman in the bottom-left corner who gets buried as the ground snow piles up (Melt uncovers him); or `{ corner: "bottom-right", height: 80 }`. Raise `maxGroundHeight` to bury him deeper. Hidden below 480 px wide |
 | `icicles` | `false` | `true` hangs a row of icicles along the top edge, coloured to match the page; or `{ density, maxLength, color }` |
 | `countdown` | `false` | `true` shows a small "🎄 16 days to Christmas" badge (Merry Christmas! on 24–26 Dec); or [Countdown props](#countdown) |
-| `santa` | `true` | Santa's sleigh flies across every 5–10 s. `false` to hide, or [SantaSleigh props](#santasleigh) |
+| `santa` | `true` | Santa's sleigh flies across every 20–30 s. `false` to hide, or [SantaSleigh props](#santasleigh) |
 | `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`, or `"right-edge"` / `"left-edge"` for a slim side tab). The ❄ avoids your own buttons and floating widgets: it tries the other corners, then the edge tab |
 | …and every [`<Snowfall>` option](#snowfall-options) | | e.g. `<LetItSnow count={250} controls={false} />` |
 
@@ -290,7 +290,7 @@ rest of the page, stay clickable as normal. Turn this off with `santa={{ clickab
 | Prop | Default | Description |
 |------|---------|-------------|
 | `firstDelay` | `3` | Seconds before the first flight |
-| `interval` | `[5, 10]` | Random pause between flights, in seconds |
+| `interval` | `[20, 30]` | Random pause between flights, in seconds (before 0.7.0: `[5, 10]`) |
 | `duration` | `8` | Seconds per crossing |
 | `width` | 130–220 px (scales with window) | Sleigh width |
 | `altitude` | `[0.06, 0.16]` | Flight height range as a fraction of window height |

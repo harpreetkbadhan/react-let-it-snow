@@ -6,7 +6,7 @@ import { SantaArt } from "./SantaArt";
 export interface SantaSleighProps {
   /** Seconds before the first flight. Default 3. */
   firstDelay?: number;
-  /** [min, max] seconds of quiet between flights. Default [5, 10]. */
+  /** [min, max] seconds of quiet between flights. Default [20, 30]. */
   interval?: readonly [number, number];
   /** Seconds one crossing takes. Default 8. */
   duration?: number;
@@ -53,7 +53,7 @@ function prefersReducedMotion(): boolean {
 /** Santa's sleigh flies across the top of the window every few seconds. Decorative only. */
 export function SantaSleigh({
   firstDelay = 3,
-  interval = [5, 10],
+  interval = [20, 30],
   duration = 8,
   width,
   altitude = [0.06, 0.16],

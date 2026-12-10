@@ -9,7 +9,7 @@ with any agent (Claude Code, Codex, Cursor, Copilot, Gemini…). Last updated: 2
 
 - Snow falls on one canvas and **piles up** on elements marked `data-snow-pile` and along the bottom edge.
 - The cursor pushes flakes aside; brushing over piled snow clears it and kicks up a puff.
-- Santa's sleigh flies past every 5–10 s; clicking it drops a present that lands in the snow.
+- Santa's sleigh flies past every 20–30 s (0.7.0; was 5–10 s); clicking it drops a present that lands in the snow.
 - Optional extras, all **off by default**: countdown badge, icicles, snowman, New Year fireworks, lights.
 - Controls: a small ❄ menu (pause, restart, gust, more snow, flake style, melt).
 - Three ways to use it:

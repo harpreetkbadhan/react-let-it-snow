@@ -36,6 +36,19 @@ describe("<SantaSleigh />", () => {
     expect(sleigh(container)).not.toBeNull();
   });
 
+  it("by default comes back every 20–30 s, not more often", () => {
+    const { container } = render(<SantaSleigh firstDelay={0} />);
+    act(() => vi.advanceTimersByTime(0));
+    expect(sleigh(container)).not.toBeNull();
+    act(() => vi.advanceTimersByTime(8000)); // default 8 s flight
+    expect(sleigh(container)).toBeNull();
+    // random 0.5 → 25 s between flights
+    act(() => vi.advanceTimersByTime(24900));
+    expect(sleigh(container)).toBeNull();
+    act(() => vi.advanceTimersByTime(200));
+    expect(sleigh(container)).not.toBeNull();
+  });
+
   it("is decorative: hidden from screen readers and never blocks clicks", () => {
     const { container } = render(<SantaSleigh firstDelay={0} />);
     act(() => vi.advanceTimersByTime(0));
