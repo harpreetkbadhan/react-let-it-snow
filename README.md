@@ -93,7 +93,7 @@ Settings go on the same tag as `data-*` attributes (the `<LetItSnow>` props in k
 |-----------|---------|---|
 | `data-count`, `data-max-count`, `data-wind`, `data-stickiness` | `"60"` | numbers |
 | `data-radius`, `data-speed` | `"1,3"` | ranges |
-| `data-color`, `data-flake-style`, `data-season` | `"december"` | text |
+| `data-color`, `data-theme`, `data-flake-style`, `data-season` | `"candy-cane"` | text |
 | `data-ground`, `data-interactive`, `data-lights` | `"false"` | on/off |
 | `data-controls` | `"menu"`, `"bar"`, `"false"` | |
 | `data-santa` / `data-santa-interval` / `data-santa-duration` | `"false"` / `"20,40"` / `"6"` | |
@@ -224,6 +224,7 @@ section's bottom edge. The parent shouldn't scroll on its own (`overflow: auto`)
 |------|---------|-------------|
 | `count` | `90` | Number of flakes |
 | `color` | `"auto"` | `"auto"` picks white on dark pages and icy blue on light pages; or any CSS colour |
+| `theme` | `"auto"` | Colour preset for flakes and piled snow: `"icy"`, `"candy-cane"` (red and pink) or `"gold"`. An explicit `color` wins |
 | `flakeStyle` | `"dot"` | `"dot"`, `"crystal"` or `"sparkle"` |
 | `radius` | `[0.8, 2.6]` | Flake size range (px) |
 | `speed` | `[30, 90]` | Fall speed range (px/s) |

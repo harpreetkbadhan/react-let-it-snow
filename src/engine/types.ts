@@ -1,4 +1,5 @@
 import type { SnowmanOptions } from "./snowman";
+import type { SnowThemeName } from "./themes";
 
 export type FlakeStyle = "dot" | "crystal" | "sparkle";
 
@@ -24,6 +25,8 @@ export interface Flake {
   vyKick: number;
   /** Kicked up by the cursor: not replaced when it lands, doesn't count toward `count`. */
   puff: boolean;
+  /** 0–1, fixed for life: picks this flake's colour in multi-colour themes. */
+  tint: number;
 }
 
 export interface Pile {
@@ -43,6 +46,8 @@ export interface SnowOptions {
   count: number;
   /** Flake colour, or "auto" (default): white on dark pages, icy blue on light pages. */
   color: string;
+  /** Named colour preset: "auto" (default), "icy", "candy-cane" or "gold". An explicit `color` wins. */
+  theme: SnowThemeName;
   /** Flake look. Default "dot". */
   flakeStyle: FlakeStyle;
   /** [min, max] flake radius in px. Default [0.8, 2.6]. */

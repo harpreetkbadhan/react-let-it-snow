@@ -2,6 +2,7 @@ import type { LetItSnowProps, Season } from "../react/LetItSnow";
 import type { SantaSleighProps } from "../react/SantaSleigh";
 import { FLAKE_STYLES } from "../engine/types";
 import type { FlakeStyle } from "../engine/types";
+import { SNOW_THEME_NAMES } from "../engine/themes";
 
 /** Turns `data-*` attributes on the <script> tag into <LetItSnow> props. Unknown or invalid ones are ignored. */
 
@@ -63,6 +64,7 @@ export function readScriptOptions(script: HTMLScriptElement | null): LetItSnowPr
     if (r) out[key] = r;
   }
   if (data.color) out.color = data.color;
+  if (data.theme && (SNOW_THEME_NAMES as readonly string[]).includes(data.theme)) out.theme = data.theme;
   if (data.pileSelector !== undefined) out.pileSelector = data.pileSelector;
   if (data.flakeStyle && (FLAKE_STYLES as readonly string[]).includes(data.flakeStyle)) out.flakeStyle = data.flakeStyle as FlakeStyle;
   if (data.season && (SEASONS as readonly string[]).includes(data.season)) out.season = data.season;

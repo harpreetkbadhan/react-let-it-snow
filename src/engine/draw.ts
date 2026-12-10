@@ -1,5 +1,6 @@
 import { PILE_RESOLUTION } from "./defaults";
 import { isEmpty } from "./piles";
+import { flakeColor } from "./themes";
 import type { Flake, FlakeStyle, Pile } from "./types";
 
 const SPRITE_SIZE = 64;
@@ -88,15 +89,35 @@ export function drawFlakes(
   ctx: CanvasRenderingContext2D,
   flakes: readonly Flake[],
   style: FlakeStyle,
-  color: string,
+  colors: readonly string[],
   dpr: number,
   fade: number,
 ): void {
-  const sprite = getSprite(style, color);
-  if (!sprite) return;
+  for (const color of colors) {
+    const sprite = getSprite(style, color);
+    if (!sprite) continue;
+    drawSprites(ctx, flakes, colors, color, style, sprite, dpr, fade);
+  }
+  ctx.globalAlpha = 1;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function drawSprites(
+  ctx: CanvasRenderingContext2D,
+  flakes: readonly Flake[],
+  colors: readonly string[],
+  color: string,
+  style: FlakeStyle,
+  sprite: Sprite,
+  dpr: number,
+  fade: number,
+): void {
   const scale = STYLE_SCALE[style];
   const rotates = ROTATES[style];
+  const mixed = colors.length > 1;
   for (const f of flakes) {
+    // Skip in place rather than filtering: no new arrays every frame.
+    if (mixed && flakeColor(colors, f.tint) !== color) continue;
     const size = f.r * 2 * scale;
     const alpha = f.opacity * fade;
     if (alpha <= 0.01) continue;
@@ -110,8 +131,6 @@ export function drawFlakes(
     }
     ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
   }
-  ctx.globalAlpha = 1;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
 export function drawPiles(
