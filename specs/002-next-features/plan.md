@@ -4,6 +4,10 @@
 
 **Input**: Feature specification from `/specs/002-next-features/spec.md`
 
+> **Status (2026-12-10): implemented.** All 61 tasks in [tasks.md](./tasks.md) are done and on `main`.
+> Not yet released: npm `latest` is 0.4.0. Next: add the `NPM_TOKEN` secret, then
+> `npm version 0.5.0 && git push --follow-tags`. Handoff for another machine or agent: [AGENTS.md](../../AGENTS.md).
+
 ## Summary
 
 Grow `react-let-it-snow` from a React-only snow effect into a seasonal decoration kit that works on

@@ -1,0 +1,129 @@
+# AGENTS.md: handoff for any coding agent
+
+Read this first. It is the single source of truth for continuing work on this repo on any machine,
+with any agent (Claude Code, Codex, Cursor, Copilot, Gemini…). Last updated: 2026-12-10.
+
+## What this is
+
+`react-let-it-snow`: a public npm package (MIT) that adds a Christmas snow effect to websites.
+
+- Snow falls on one canvas and **piles up** on elements marked `data-snow-pile` and along the bottom edge.
+- The cursor pushes flakes aside; brushing over piled snow clears it and kicks up a puff.
+- Santa's sleigh flies past every 5–10 s; clicking it drops a present that lands in the snow.
+- Optional extras, all **off by default**: countdown badge, icicles, snowman, New Year fireworks, lights.
+- Controls: a small ❄ menu (pause, restart, gust, more snow, flake style, melt).
+- Three ways to use it:
+  - `npx react-let-it-snow init`: CLI that edits a Next.js layout;
+  - `<LetItSnow />`: one React component;
+  - `<script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js">`: any website.
+
+Links:
+- npm: https://www.npmjs.com/package/react-let-it-snow
+- GitHub: https://github.com/harpreetkbadhan/react-let-it-snow
+
+## Current status
+
+| Item | State |
+|------|-------|
+| npm `latest` | **0.4.0** (snow, piles, cursor, ❄ menu, Santa, CLI). Published manually |
+| `main` branch | Features through **0.9** scope done (spec 002: script tag, presents, countdown, fireworks, icicles, snowman, CI/release). `package.json` still says `0.4.0` |
+| Tests | 154 passing (Vitest), 96% line coverage; 1 Playwright e2e passing |
+| CI | `.github/workflows/ci.yml` green on `main` |
+| Release workflow | `.github/workflows/release.yml` written, **never run** (needs `NPM_TOKEN` secret) |
+| Live demo | **Not deployed**. README "Live demo" link and `package.json` `homepage` still point to GitHub |
+
+## Next steps, in order
+
+1. **Owner:** add repo secret `NPM_TOKEN`: npmjs.com → Access Tokens → Granular, with publish rights for `react-let-it-snow`; then GitHub → Settings → Secrets and variables → Actions.
+2. **Release 0.5.0:** `npm version 0.5.0 && git push --follow-tags`.
+   - Watch the "Release" workflow.
+   - Then check `npm view react-let-it-snow version` and the unpkg URL `https://unpkg.com/react-let-it-snow/dist/snow.global.js`.
+   - Fallback without CI: `npm version 0.5.0 && npm publish && git push --follow-tags`.
+3. **Owner:** deploy `examples/next-demo` on Vercel (Root Directory `examples/next-demo`). Then replace the GitHub link in README's "Live demo" and in `package.json` `homepage`. Release a patch.
+4. Re-record `docs/preview.gif` against the live demo if visuals changed: `node scripts/record-preview.mjs <url>`.
+5. After about a week without issues, release **1.0.0**.
+6. Backlog (not specced yet; start each with `/speckit-specify`):
+   - Vue and Svelte wrappers;
+   - theme presets (e.g. "candy cane", "icy");
+   - better Christmas lights (visible wire on dark pages, glass bulbs, chase patterns), if the owner wants lights again. They removed them, so they stay off by default;
+   - a snow-on-hover mode for buttons.
+
+## Set up on a new machine
+
+```bash
+git clone https://github.com/harpreetkbadhan/react-let-it-snow.git
+cd react-let-it-snow
+npm install                         # root package + examples/next-demo (npm workspaces)
+npx playwright install chromium     # for the e2e test
+npm run typecheck && npm test && npm run build && npm run size && npm run e2e
+npm run demo                        # builds the package, runs the Next.js demo on :3000
+```
+
+Requires Node 22+ (developed on 26) and npm 11. Optional: ffmpeg (preview GIF) and uv (Spec Kit CLI).
+
+## Commands
+
+| Command | What |
+|---------|------|
+| `npm test` / `npm run coverage` | Vitest (jsdom). Coverage threshold: 80% lines |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run build` | tsup → `dist/index.{js,cjs,d.ts}` ("use client"), `dist/cli.js`, `dist/snow.global.js` (IIFE, Preact) |
+| `npm run size` | Minified + gzipped budgets: index ≤ 20 kB, CDN ≤ 25 kB (`REQUIRE_ALL_BUILDS=1` in CI) |
+| `npm run e2e` | Playwright: `e2e/script-tag.spec.ts` against `examples/plain-html/index.html` |
+| `npm run demo` | Next.js demo (workspace `next-demo`) |
+| `node scripts/record-preview.mjs <url>` | Re-record `docs/preview.gif` (needs ffmpeg + a running demo) |
+
+## Code map
+
+```text
+src/
+  index.ts            public API (only exports here are public)
+  engine/             framework-free: engine.ts (loop, controls, piles, presents, cursor), flakes, piles,
+                      pointer (cursor push + sweep), draw (sprites), color (auto palette), presents,
+                      fireworks (own engine), snowman, defaults, types
+  react/              LetItSnow (all-in-one), Snowfall, SnowProvider/useSnow, SnowMenu, SnowControls,
+                      SantaSleigh + SantaArt, Countdown + christmasDate, Fireworks, Icicles, ChristmasLights
+  script/             CDN entry: options.ts (data-* parsing), index.ts (window.LetItSnow)
+  cli/                npx init/remove: transform.ts (pure text edits), project.ts, index.ts
+tests/                one file per area; see names
+e2e/                  Playwright
+examples/next-demo/   Next.js demo (workspace); examples/plain-html/ (script tag + New Year preview)
+specs/                Spec Kit: 001 (shipped package), 002 (next features, all tasks [X])
+.specify/             Spec Kit config, constitution (.specify/memory/constitution.md), templates
+```
+
+## Rules (from the constitution and the owner's feedback)
+
+- **Never get in the way:**
+  - decorations use `pointer-events: none` and `aria-hidden`;
+  - nothing renders on the server;
+  - nothing animates under `prefers-reduced-motion`;
+  - only Santa's drawn `<g>` may take clicks.
+- **Calm by default.** The owner found early versions "too crowded". Defaults are 90 flakes, the small ❄ menu (not the button bar), piles only on `[data-snow-pile]`, lights off, and every extra off.
+- **Test first.** Write a failing test, then the code. Keep coverage ≥ 80%. Every public control has a test.
+- **Zero runtime dependencies** in the npm package (React is a peer). Preact exists only inside `snow.global.js`.
+- **Semver.** Adding options is MINOR; changing a default or removing something is MAJOR.
+- **Immutable updates** in pure engine helpers (they return new objects). The engine class holds state in fields.
+- Conventional commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`). Update the README in the same change as any behaviour change.
+- Verify visual changes in a real browser on a **light and a dark** page before calling them done.
+
+## Gotchas already hit (don't repeat)
+
+- **macOS file names ignore case:** `countdown.ts` + `Countdown.tsx` clash. That's why the date helpers live in `christmasDate.ts`.
+- **jsdom lowercases CSS keywords**: `visiblePainted` reads back as `visiblepainted`.
+- **esbuild can't run under jsdom**: `tests/check-size.test.ts` uses `// @vitest-environment node`.
+- **The outer `<svg>` box catches clicks over its whole rectangle**, even with `pointer-events: visiblePainted`. Put pointer handling on an inner `<g>`, and keep the `<svg>` at `none`.
+- **tsup tree-shaking drops the `"use client"` banner.** Keep `treeshake` off in the library build.
+- **TypeScript is pinned to 5.9**, because the tsup d.ts build uses the TS compiler API (TypeScript 7's native port changes it).
+- **npm `publish` → "processing"**: a new version can take 1–2 minutes to appear. You can't republish an existing version.
+- **The demo links the local package** via `"react-let-it-snow": "file:../.."` in the workspace. Run `npm run build` at the root before building the demo (its build script does this).
+- The owner's own site uses `<LetItSnow />` in `src/app/layout.tsx` (Next.js 16, dark theme, cards with inner `<header>`/`<footer>`, a bottom nav bar). Don't reintroduce auto-piling on `header`/`footer`.
+
+## Spec Kit workflow
+
+The project is managed with GitHub Spec Kit ("speckit" commands).
+
+- Claude Code: the skills are committed in `.claude/skills/speckit-*`, so `/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement` work right away.
+- Other agents: install your agent's commands with `uvx --from git+https://github.com/github/spec-kit.git specify init --here --integration <agent> --non-interactive` (e.g. `codex`, `cursor`, `copilot`, `gemini`). This adds that agent's files without touching `specs/`.
+- `.specify/feature.json` points at the active feature (`specs/002-next-features`, finished). **Start new work with `/speckit-specify <description>`**; it creates `specs/003-…` and repoints the file. Don't run `/speckit-plan` before that, or it overwrites 002's plan.
+- The constitution is in `.specify/memory/constitution.md` (v1.0.0). Every plan needs a Constitution Check.

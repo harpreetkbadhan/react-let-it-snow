@@ -343,7 +343,8 @@ npm run typecheck
 npm run build       # dist/ (ESM + CJS + types)
 ```
 
-Planning docs (GitHub Spec Kit) are in `specs/001-snow-effect-package/`.
+Planning docs (GitHub Spec Kit) are in `specs/` (001 = the package, 002 = script tag, presents, countdown, fireworks, icicles, snowman, CI).
+Contributors and coding agents: start with [AGENTS.md](./AGENTS.md).
 
 ## Publishing (maintainers)
 
