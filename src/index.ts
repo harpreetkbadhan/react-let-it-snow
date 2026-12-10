@@ -29,6 +29,8 @@ export type { EngineConfig } from "./engine/engine";
 export { DEFAULT_OPTIONS } from "./engine/defaults";
 export { FLAKE_STYLES } from "./engine/types";
 export { paletteAtPoints } from "./engine/color";
+export { SNOW_THEMES } from "./engine/themes";
+export type { SnowLook, SnowThemeName } from "./engine/themes";
 export type { SnowPalette } from "./engine/color";
 export type { FlakeStyle, SnowOptions, SnowState } from "./engine/types";
 export type { SnowmanOptions } from "./engine/snowman";

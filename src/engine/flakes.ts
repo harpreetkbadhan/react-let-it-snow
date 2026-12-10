@@ -38,6 +38,7 @@ export function createFlake(
     vx: 0,
     vyKick: 0,
     puff: false,
+    tint: rng(),
   };
 }
 

@@ -49,9 +49,9 @@ describe("draw", () => {
     );
     const { ctx, calls } = fakeContext();
     const f = createFlake(100, 100, { radius: [2, 2], speed: [10, 10] }, () => 0.5, true);
-    drawFlakes(ctx, [f, { ...f, opacity: 0 }], "crystal", "#fff", 2, 1);
+    drawFlakes(ctx, [f, { ...f, opacity: 0 }], "crystal", ["#fff"], 2, 1);
     expect(calls.filter((c) => c === "drawImage")).toHaveLength(1);
-    drawFlakes(ctx, [f], "dot", "#fff", 1, 1);
+    drawFlakes(ctx, [f], "dot", ["#fff"], 1, 1);
     expect(calls.filter((c) => c === "drawImage")).toHaveLength(2);
   });
 

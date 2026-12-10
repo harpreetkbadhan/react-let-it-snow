@@ -9,8 +9,9 @@ import {
   clamp,
   resolveOptions,
 } from "./defaults";
-import { fixedPalette, paletteAtPoints } from "./color";
-import type { SnowPalette } from "./color";
+import { paletteAtPoints } from "./color";
+import { lookFor } from "./themes";
+import type { SnowLook } from "./themes";
 import { drawFlakes, drawPiles } from "./draw";
 import { createFlake, isBelow, stepFlake } from "./flakes";
 import { addPresent, createPresent, drawPresents, isGone, stepPresent } from "./presents";
@@ -71,7 +72,7 @@ export class SnowEngine {
   private resizeObserver: ResizeObserver | null = null;
   private readonly pointer = new PointerTracker();
   private originX = 0;
-  private palette: SnowPalette = fixedPalette("#ffffff");
+  private look: SnowLook = { flakes: ["#ffffff"], pile: "#ffffff", pileShadow: "rgba(255,255,255,0.35)" };
   private originY = 0;
 
   constructor(canvas: HTMLCanvasElement, options: Partial<SnowOptions> = {}, config: EngineConfig = {}) {
@@ -195,7 +196,7 @@ export class SnowEngine {
       patch.flakeStyle = this.options.flakeStyle;
     }
     if (partial.pileSelector !== undefined || partial.ground !== undefined) this.rectsDirty = true;
-    if (this.options.color !== prev.color) this.updatePalette();
+    if (this.options.color !== prev.color || this.options.theme !== prev.theme) this.updatePalette();
     if (Object.keys(patch).length > 0) this.setState(patch);
     if (this.regularCount() > this.state.count) {
       const regular = this.flakes.filter((f) => !f.puff).slice(0, this.state.count);
@@ -450,17 +451,14 @@ export class SnowEngine {
     this.updatePalette();
   }
 
-  /** With color "auto", match the snow to the background behind it. */
+  /** Explicit colour, else the theme, else match the snow to the background behind it. */
   private updatePalette(): void {
-    const { color } = this.options;
-    if (color !== "auto") {
-      this.palette = fixedPalette(color);
-      return;
-    }
-    const r = this.container?.getBoundingClientRect() ?? { left: 0, top: 0, width: this.width, height: this.height };
-    const y = r.top + r.height / 2;
-    const points = [0.2, 0.5, 0.8].map((f) => [r.left + r.width * f, y] as const);
-    this.palette = paletteAtPoints(points, this.container ?? document.body);
+    this.look = lookFor(this.options.color, this.options.theme, () => {
+      const r = this.container?.getBoundingClientRect() ?? { left: 0, top: 0, width: this.width, height: this.height };
+      const y = r.top + r.height / 2;
+      const points = [0.2, 0.5, 0.8].map((f) => [r.left + r.width * f, y] as const);
+      return paletteAtPoints(points, this.container ?? document.body);
+    });
   }
 
   private refreshPiles(): void {
@@ -556,8 +554,8 @@ export class SnowEngine {
       const spot = snowmanRect(this.width, this.height, this.options.snowman);
       if (spot) drawSnowman(ctx, spot);
     }
-    drawPiles(ctx, this.allPiles(), this.palette.pile, this.palette.pileShadow);
+    drawPiles(ctx, this.allPiles(), this.look.pile, this.look.pileShadow);
     drawPresents(ctx, this.presents);
-    drawFlakes(ctx, this.flakes, this.state.flakeStyle, this.palette.flake, this.dpr, this.fade);
+    drawFlakes(ctx, this.flakes, this.state.flakeStyle, this.look.flakes, this.dpr, this.fade);
   }
 }

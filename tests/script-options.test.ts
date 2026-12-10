@@ -19,6 +19,12 @@ describe("readScriptOptions", () => {
     ).toEqual({ count: 30, maxCount: 500, ground: false, interactive: true, color: "#fff", season: "december", flakeStyle: "crystal" });
   });
 
+  it("parses a known theme and ignores an unknown one", () => {
+    expect(readScriptOptions(tag({ theme: "candy-cane" }))).toEqual({ theme: "candy-cane" });
+    expect(readScriptOptions(tag({ theme: "auto" }))).toEqual({ theme: "auto" });
+    expect(readScriptOptions(tag({ theme: "neon" }))).toEqual({});
+  });
+
   it("parses ranges like '5,10'", () => {
     expect(readScriptOptions(tag({ radius: "1, 3", speed: "20,60" }))).toEqual({ radius: [1, 3], speed: [20, 60] });
   });
