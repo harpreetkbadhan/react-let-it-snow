@@ -58,7 +58,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ```
 
 `<LetItSnow />` includes the snow, Santa's sleigh flying past now and then, and a small ❄ button in
-the bottom-right corner that opens the controls. Snow piles along the bottom of the window, and on any element you mark
+the bottom-right corner that opens the controls. If your site already has a button or a chat widget there,
+the ❄ moves to a free corner, or becomes a slim tab on the right edge when every corner is taken. Snow piles along the bottom of the window, and on any element you mark
 with `data-snow-pile`. The snow colour adapts to what's on screen: white on dark sites, icy blue on
 light sites.
 
@@ -71,7 +72,7 @@ light sites.
 | `icicles` | `false` | `true` hangs a row of icicles along the top edge, coloured to match the page; or `{ density, maxLength, color }` |
 | `countdown` | `false` | `true` shows a small "🎄 16 days to Christmas" badge (Merry Christmas! on 24–26 Dec); or [Countdown props](#countdown) |
 | `santa` | `true` | Santa's sleigh flies across every 5–10 s. `false` to hide, or [SantaSleigh props](#santasleigh) |
-| `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`) |
+| `menu` | – | Menu options, e.g. `{ corner: "bottom-left" }` (`"bottom-right"`, `"bottom-left"`, `"top-right"`, `"top-left"`, or `"right-edge"` / `"left-edge"` for a slim side tab). The ❄ avoids your own buttons and floating widgets: it tries the other corners, then the edge tab |
 | …and every [`<Snowfall>` option](#snowfall-options) | | e.g. `<LetItSnow count={250} controls={false} />` |
 
 ## Any website (no React): one script line
@@ -211,7 +212,9 @@ function WindButton() {
 | `dropPresent(x, y)` | Drop a present at a point on the screen (viewport coordinates) |
 
 For a compact version, use `<SnowMenu />`: one small ❄ button that opens the same actions.
-Props: `corner`, `actions`, `labels`, `zIndex`, `className`, `style`.
+Props: `corner`, `actions`, `labels`, `zIndex`, `className`, `style`. `corner` is where it would like to sit;
+if a clickable or floating element is already there (checked on load, again after 1.5 s and 5 s for widgets that load
+late, and on resize) it moves to a free corner, else to a tab on the right or left edge.
 
 `<SnowControls>` props: `actions` (which buttons, in order: `"pause" | "restart" | "gust" | "more" | "style" | "melt"`),
 `position` (`"bottom"` (default), `"top"` or `"inline"`), `labels`, `className`, `style`, `buttonClassName`, `buttonStyle`.

@@ -19,7 +19,7 @@ export type { CountdownPosition, CountdownProps } from "./react/Countdown";
 export { countdownText, daysUntilChristmas, DEFAULT_COUNTDOWN_TEXTS } from "./react/christmasDate";
 export type { CountdownTexts } from "./react/christmasDate";
 export type { SantaSleighProps } from "./react/SantaSleigh";
-export type { MenuCorner, SnowMenuProps } from "./react/SnowMenu";
+export type { MenuCorner, MenuPlacement, SnowMenuProps } from "./react/SnowMenu";
 export type { SnowAction, SnowControlsProps } from "./react/SnowControls";
 export { ChristmasLights } from "./react/ChristmasLights";
 export type { ChristmasLightsProps } from "./react/ChristmasLights";
