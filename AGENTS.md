@@ -29,6 +29,7 @@ Links:
 | `main` branch | Features through **0.9** scope done (spec 002: script tag, presents, countdown, fireworks, icicles, snowman, CI/release). `package.json` still says `0.4.0` |
 | Tests | 154 passing (Vitest), 96% line coverage; 1 Playwright e2e passing |
 | CI | `.github/workflows/ci.yml` green on `main` |
+| JTL-Shop 5 plugin | `integrations/jtl-shop/`: plugin `let_it_snow` (German settings page, script bundled, no CDN). `bash integrations/jtl-shop/build.sh` makes the zip. Tested by upload + install in a local JTL-Shop 5.8.3 (Docker; public GitLab source + `install/initial_schema.sql` from tag v5.2.7, then `php cli migration:migrate`). Not in the Extension Store |
 | Spec 006 menu extras + init options | Released in 0.6.0: ❄ menu gets Colour and on/off switches for every extra (visitors can switch any); `init` asks about every option and prints a summary last; `init --yes` skips questions |
 | Spec 005 menu placement | Done on branch `005-menu-placement`: the ❄ menu avoids corners where the page has a clickable or fixed/sticky element; falls back to a slim edge tab (`src/react/menuPlacement.ts`). Ships with 0.5.0 |
 | Spec 004 snow on hover | Merged to `main`, not released: `data-snow-hover` / `hoverSelector` bursts snow off an element's top edge when the cursor enters. Kicked-up flakes are no longer pushed by the cursor. Ships with 0.5.0 |

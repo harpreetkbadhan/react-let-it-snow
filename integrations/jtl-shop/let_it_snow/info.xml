@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jtlshopplugin>
+    <Name>Let it snow</Name>
+    <Description>Leichter Schneefall im Shop, optional mit Santa, Countdown, Eiszapfen, Schneemann und Lichterkette. Alles lokal, keine externen Dienste.</Description>
+    <Author>react-let-it-snow</Author>
+    <URL>https://github.com/harpreetkbadhan/react-let-it-snow</URL>
+    <XMLVersion>100</XMLVersion>
+    <MinShopVersion>5.0.0</MinShopVersion>
+    <PluginID>let_it_snow</PluginID>
+    <CreateDate>2026-12-10</CreateDate>
+    <Version>1.0.0</Version>
+    <Install>
+        <Adminmenu>
+            <Settingslink sort="1">
+                <Name>Einstellungen</Name>
+                <Setting type="selectbox" initialValue="Y" sort="1" conf="Y">
+                    <Name>Schnee aktiv</Name>
+                    <Description>Schnee im Shop anzeigen</Description>
+                    <ValueName>snow_enabled</ValueName>
+                    <SelectboxOptions>
+                        <Option value="Y" sort="1">Ja</Option>
+                        <Option value="N" sort="2">Nein</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="auto" sort="2" conf="Y">
+                    <Name>Farbe</Name>
+                    <Description>Auto passt die Farbe an den Hintergrund an</Description>
+                    <ValueName>snow_theme</ValueName>
+                    <SelectboxOptions>
+                        <Option value="auto" sort="1">Auto</Option>
+                        <Option value="icy" sort="2">Eisblau</Option>
+                        <Option value="candy-cane" sort="3">Zuckerstange</Option>
+                        <Option value="gold" sort="4">Gold</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="text" initialValue="90" sort="3" conf="Y">
+                    <Name>Anzahl Flocken</Name>
+                    <Description>Zahl von 1 bis 300</Description>
+                    <ValueName>snow_count</ValueName>
+                </Setting>
+                <Setting type="selectbox" initialValue="menu" sort="4" conf="Y">
+                    <Name>Bedienelement für Besucher</Name>
+                    <Description>Menü-Knopf, Leiste oder nichts</Description>
+                    <ValueName>snow_controls</ValueName>
+                    <SelectboxOptions>
+                        <Option value="menu" sort="1">Menü</Option>
+                        <Option value="bar" sort="2">Leiste</Option>
+                        <Option value="false" sort="3">Keins</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="always" sort="5" conf="Y">
+                    <Name>Zeitraum</Name>
+                    <Description>Wann es schneit</Description>
+                    <ValueName>snow_season</ValueName>
+                    <SelectboxOptions>
+                        <Option value="always" sort="1">Immer</Option>
+                        <Option value="december" sort="2">Nur im Dezember</Option>
+                        <Option value="winter" sort="3">Dezember bis Februar</Option>
+                        <Option value="new-year" sort="4">Silvester und Neujahr</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="Y" sort="6" conf="Y">
+                    <Name>Santa</Name>
+                    <Description>Santas Schlitten fliegt alle 20–30 Sekunden vorbei</Description>
+                    <ValueName>snow_santa</ValueName>
+                    <SelectboxOptions>
+                        <Option value="Y" sort="1">Ja</Option>
+                        <Option value="N" sort="2">Nein</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="N" sort="7" conf="Y">
+                    <Name>Countdown bis Weihnachten</Name>
+                    <Description>Kleine Anzeige der Tage bis Weihnachten</Description>
+                    <ValueName>snow_countdown</ValueName>
+                    <SelectboxOptions>
+                        <Option value="Y" sort="1">Ja</Option>
+                        <Option value="N" sort="2">Nein</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="N" sort="8" conf="Y">
+                    <Name>Eiszapfen</Name>
+                    <Description>Eiszapfen am oberen Rand</Description>
+                    <ValueName>snow_icicles</ValueName>
+                    <SelectboxOptions>
+                        <Option value="Y" sort="1">Ja</Option>
+                        <Option value="N" sort="2">Nein</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="N" sort="9" conf="Y">
+                    <Name>Schneemann</Name>
+                    <Description>Ein Schneemann wächst aus dem Schnee am Boden</Description>
+                    <ValueName>snow_snowman</ValueName>
+                    <SelectboxOptions>
+                        <Option value="Y" sort="1">Ja</Option>
+                        <Option value="N" sort="2">Nein</Option>
+                    </SelectboxOptions>
+                </Setting>
+                <Setting type="selectbox" initialValue="N" sort="10" conf="Y">
+                    <Name>Lichterkette</Name>
+                    <Description>Lichterkette am oberen Rand</Description>
+                    <ValueName>snow_lights</ValueName>
+                    <SelectboxOptions>
+                        <Option value="Y" sort="1">Ja</Option>
+                        <Option value="N" sort="2">Nein</Option>
+                    </SelectboxOptions>
+                </Setting>
+            </Settingslink>
+        </Adminmenu>
+    </Install>
+</jtlshopplugin>

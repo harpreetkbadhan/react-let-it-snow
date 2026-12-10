@@ -115,6 +115,8 @@ LetItSnow.controls()?.gust();      // pause, resume, gust, moreSnow, melt…
 Pin a version with `https://unpkg.com/react-let-it-snow@0.6/dist/snow.global.js`. If the page also renders
 `<LetItSnow />`, only one of them runs. The file is about 19 kB gzipped and needs nothing else.
 
+**JTL-Shop 5:** a ready plugin with a settings page is in [`integrations/jtl-shop`](integrations/jtl-shop/README.md).
+
 ## Building blocks
 
 The pieces below are what `<LetItSnow />` is made of. Use them directly for more control.
