@@ -3,12 +3,21 @@ import type { CSSProperties } from "react";
 import { ALL_ACTIONS, actionHandlers } from "./actions";
 import type { ActionLabels, SnowAction } from "./actions";
 import { useSnow } from "./useSnow";
+import { BUTTON_SIZE, EDGE_TAB, OFFSET, pickPlacement } from "./menuPlacement";
+import type { MenuPlacement } from "./menuPlacement";
 
-export type MenuCorner = "bottom-right" | "bottom-left" | "top-right" | "top-left";
+export type { MenuCorner, MenuPlacement } from "./menuPlacement";
+
+/** Look again after this long (ms), for chat widgets and help buttons that load late. */
+const RECHECK_MS = [0, 1500, 5000] as const;
 
 export interface SnowMenuProps {
-  /** Which corner the button sits in. Default "bottom-right". */
-  corner?: MenuCorner;
+  /**
+   * Where the button sits. Default "bottom-right". If the page already has a button or a floating
+   * widget there, it moves to a free corner, or to a slim tab on the side edge if every corner is taken.
+   * "right-edge" / "left-edge" put it on the edge tab directly.
+   */
+  corner?: MenuPlacement;
   /** Which actions to list, in order. Default: all. */
   actions?: readonly SnowAction[];
   labels?: Partial<ActionLabels>;
@@ -16,8 +25,6 @@ export interface SnowMenuProps {
   className?: string;
   style?: CSSProperties;
 }
-
-const OFFSET = 16;
 
 const GLASS: CSSProperties = {
   background: "rgba(17, 20, 30, 0.82)",
@@ -36,8 +43,21 @@ const MENU_CSS = `
 .rlis-menu-item:disabled { opacity: .5; cursor: default; }
 `;
 
-function cornerStyle(corner: MenuCorner): CSSProperties {
-  const [v, h] = corner.split("-") as ["top" | "bottom", "left" | "right"];
+function placementStyle(p: MenuPlacement): CSSProperties {
+  if (p === "right-edge" || p === "left-edge") {
+    const side = p === "right-edge" ? "right" : "left";
+    return {
+      position: "fixed",
+      top: "50%",
+      transform: "translateY(-50%)",
+      [side]: 0,
+      display: "flex",
+      flexDirection: side === "right" ? "row-reverse" : "row",
+      alignItems: "center",
+      gap: 8,
+    };
+  }
+  const [v, h] = p.split("-") as ["top" | "bottom", "left" | "right"];
   return {
     position: "fixed",
     [v]: OFFSET,
@@ -49,9 +69,16 @@ function cornerStyle(corner: MenuCorner): CSSProperties {
   };
 }
 
-function SnowflakeIcon() {
+function buttonStyle(p: MenuPlacement): CSSProperties {
+  const base: CSSProperties = { ...GLASS, display: "grid", placeItems: "center", cursor: "pointer", padding: 0 };
+  if (p === "right-edge") return { ...base, width: EDGE_TAB.width, height: EDGE_TAB.height, borderRadius: "10px 0 0 10px", borderRight: "none" };
+  if (p === "left-edge") return { ...base, width: EDGE_TAB.width, height: EDGE_TAB.height, borderRadius: "0 10px 10px 0", borderLeft: "none" };
+  return { ...base, width: BUTTON_SIZE, height: BUTTON_SIZE, borderRadius: 999 };
+}
+
+function SnowflakeIcon({ size }: { size: number }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
       <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.4-.4-1.4-3.1M20 13.5l-3.4.4 1.4 3.1M4 13.5l3.4.4-1.4 3.1M20 10.5l-3.4-.4 1.4-3.1" />
     </svg>
   );
@@ -68,8 +95,39 @@ export function SnowMenu({
 }: SnowMenuProps) {
   const snow = useSnow();
   const [open, setOpen] = useState(false);
+  const [placement, setPlacement] = useState<MenuPlacement>(corner);
   const rootRef = useRef<HTMLDivElement>(null);
+  const openRef = useRef(open);
   const { run, label } = actionHandlers(snow, labels);
+
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
+
+  // Stay clear of the page's own buttons and widgets; never jump while the menu is open,
+  // and look again once it closes. clientWidth/Height leave out the scrollbar, like fixed layout does.
+  useEffect(() => {
+    if (open) return;
+    const place = () => {
+      if (openRef.current) return;
+      const { clientWidth, clientHeight } = document.documentElement;
+      setPlacement(pickPlacement(corner, rootRef.current, clientWidth, clientHeight));
+    };
+    const timers = RECHECK_MS.map((ms) => setTimeout(place, ms));
+    let frame = 0;
+    const onResize = () => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        place();
+      });
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      timers.forEach(clearTimeout);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [corner, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -86,7 +144,7 @@ export function SnowMenu({
   }, [open]);
 
   return (
-    <div ref={rootRef} className={className} style={{ ...cornerStyle(corner), zIndex, ...style }}>
+    <div ref={rootRef} data-placement={placement} className={className} style={{ ...placementStyle(placement), zIndex, ...style }}>
       <style>{MENU_CSS}</style>
       <button
         type="button"
@@ -95,9 +153,9 @@ export function SnowMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        style={{ ...GLASS, width: 40, height: 40, borderRadius: 999, display: "grid", placeItems: "center", cursor: "pointer", padding: 0 }}
+        style={buttonStyle(placement)}
       >
-        <SnowflakeIcon />
+        <SnowflakeIcon size={placement.endsWith("edge") ? 14 : 18} />
       </button>
       {open && (
         <div role="menu" aria-label="Snow controls" style={{ ...GLASS, borderRadius: 12, padding: 6, minWidth: 150 }}>

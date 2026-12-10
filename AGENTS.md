@@ -29,7 +29,8 @@ Links:
 | `main` branch | Features through **0.9** scope done (spec 002: script tag, presents, countdown, fireworks, icicles, snowman, CI/release). `package.json` still says `0.4.0` |
 | Tests | 154 passing (Vitest), 96% line coverage; 1 Playwright e2e passing |
 | CI | `.github/workflows/ci.yml` green on `main` |
-| Spec 004 snow on hover | Done on branch `004-snow-on-hover`: `data-snow-hover` / `hoverSelector` bursts snow off an element's top edge when the cursor enters. Kicked-up flakes are no longer pushed by the cursor. Ships with 0.5.0 |
+| Spec 005 menu placement | Done on branch `005-menu-placement`: the ❄ menu avoids corners where the page has a clickable or fixed/sticky element; falls back to a slim edge tab (`src/react/menuPlacement.ts`). Ships with 0.5.0 |
+| Spec 004 snow on hover | Merged to `main`, not released: `data-snow-hover` / `hoverSelector` bursts snow off an element's top edge when the cursor enters. Kicked-up flakes are no longer pushed by the cursor. Ships with 0.5.0 |
 | Spec 003 theme presets | Merged to `main`, not released: `theme` option + `data-theme` (`icy`, `candy-cane`, `gold`). Ships with 0.5.0 |
 | Release workflow | `.github/workflows/release.yml` written, **never run** (needs `NPM_TOKEN` secret) |
 | Live demo | **Not deployed**. README "Live demo" link and `package.json` `homepage` still point to GitHub |
@@ -88,7 +89,7 @@ src/
 tests/                one file per area; see names
 e2e/                  Playwright
 examples/next-demo/   Next.js demo (workspace); examples/plain-html/ (script tag + New Year preview)
-specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 (theme presets), 004 (snow on hover); all tasks [X]
+specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 (theme presets), 004 (snow on hover), 005 (menu placement); all tasks [X]
 .specify/             Spec Kit config, constitution (.specify/memory/constitution.md), templates
 ```
 
