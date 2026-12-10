@@ -7,7 +7,7 @@
 
 ![Snow piling up on a page, a cursor clearing it, and Santa's sleigh flying past](https://raw.githubusercontent.com/harpreetkbadhan/react-let-it-snow/main/docs/preview.gif)
 
-**[Live demo](https://github.com/harpreetkbadhan/react-let-it-snow#demo)** · [All ways to install](#easiest-setup-nextjs-one-command)
+**[Live demo](https://harpreetkbadhan.github.io/react-let-it-snow/)** (the landing page snows with the package itself) · [All ways to install](#easiest-setup-nextjs-one-command)
 
 Snow for your React or Next.js site that **piles up on your UI**, dodges the cursor, blows in the
 wind and melts, with Santa's sleigh flying past. One canvas, zero dependencies, about 15 kB gzipped.

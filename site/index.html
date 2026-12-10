@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>react-let-it-snow: snow that piles up on your site</title>
+  <meta name="description" content="A Christmas snow effect for React, Next.js and any web page. Snow falls, settles on your layout, and melts away after the season.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23131a2e'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23eef3fb'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="wordmark" href="./" aria-label="react-let-it-snow, home">let it snow</a>
+      <nav aria-label="Project">
+        <ul class="nav__links">
+          <li><a href="https://github.com/harpreetkbadhan/react-let-it-snow">GitHub</a></li>
+          <li><a href="https://www.npmjs.com/package/react-let-it-snow">npm</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Snow that piles up on your site.</h1>
+          <p class="lead">A Christmas snow effect for React, Next.js and any web page.</p>
+          <a class="btn btn--ghost" href="https://github.com/harpreetkbadhan/react-let-it-snow#readme">Read the docs</a>
+        </div>
+
+        <figure class="command" data-snow-pile>
+          <figcaption>In your Next.js project folder</figcaption>
+          <code class="command__line" id="cmd-hero">npx react-let-it-snow init</code>
+          <div class="command__actions">
+            <button class="btn btn--primary" type="button" data-copy="cmd-hero">Copy command</button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <p class="command__alt">Not on Next.js? <a href="#s1-title">One line for React or any website</a></p>
+        </figure>
+      </div>
+    </section>
+
+      <section class="stage stage--install" aria-labelledby="s1-title">
+        <div class="container">
+          <div class="head">
+            <h2 id="s1-title"><span class="stage__no">1</span> Run one command</h2>
+            <p class="lead">It installs the package and adds one line to your layout.</p>
+          </div>
+
+          <dl class="rows rows--code">
+            <div class="row">
+              <dt>Next.js</dt>
+              <dd><pre class="code" id="code-next"><code><span class="code__muted">$</span> npx react-let-it-snow init
+<span class="code__muted">Added &lt;LetItSnow /&gt; to app/layout.tsx.</span></code></pre></dd>
+            </div>
+            <div class="row">
+              <dt>React</dt>
+              <dd><pre class="code" id="code-react"><code>import { LetItSnow } from "react-let-it-snow";
+
+&lt;LetItSnow /&gt;  <span class="code__muted">// anywhere inside &lt;body&gt;</span></code></pre></dd>
+            </div>
+            <div class="row">
+              <dt>Any website</dt>
+              <dd><pre class="code" id="code-html"><code>&lt;script src="https://unpkg.com/react-let-it-snow/dist/snow.global.js" defer&gt;&lt;/script&gt;</code></pre>
+                <p class="note">Paste it before <code>&lt;/body&gt;</code> on WordPress, Shopify or plain HTML. This page uses exactly that line.</p></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="stage stage--settle" aria-labelledby="s2-title">
+        <div class="container">
+          <div class="head head--split">
+            <h2 id="s2-title"><span class="stage__no">2</span> It falls, then it settles</h2>
+            <p class="lead">Add <code>data-snow-pile</code> to a card and snow builds up along its top edge.</p>
+          </div>
+          <figure class="capture">
+            <img src="./settled.jpg" width="1600" height="960" loading="lazy" alt="A dark page after a minute of snow: a white drift along the top of a card, a snowman half buried in the ground snow, icicles along the top and a small countdown badge">
+            <figcaption>A plain HTML page after a minute, with the card marked, the snowman, icicles and the countdown turned on.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="stage stage--play" aria-labelledby="s3-title">
+        <div class="container play">
+          <div class="play__text">
+            <h2 id="s3-title"><span class="stage__no">3</span> Your visitors play with it</h2>
+            <p class="lead">Brush the cursor across a ledge to clear its snow. These buttons drive the snow on this page.</p>
+            <div class="play__controls" data-live-controls>
+              <button class="btn btn--ghost" type="button" data-snow-action="gust" disabled>Gust of wind</button>
+              <button class="btn btn--ghost" type="button" data-snow-action="moreSnow" disabled>More snow</button>
+              <button class="btn btn--ghost" type="button" data-snow-action="melt" disabled>Melt the snow</button>
+              <button class="btn btn--ghost" type="button" data-snow-action="restart" disabled>Bring it back</button>
+            </div>
+            <p class="note" data-motion-note hidden>Your device asks for reduced motion, so the snow stays off here.</p>
+          </div>
+          <div class="ledges" aria-label="Ledges that collect snow">
+            <div class="ledge" data-snow-pile><span>Ledge one</span></div>
+            <div class="ledge" data-snow-pile><span>Ledge two</span></div>
+            <div class="ledge" data-snow-pile><span>Ledge three</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage stage--santa" aria-labelledby="s4-title">
+        <div class="container">
+          <h2 id="s4-title" class="statement"><span class="stage__no">4</span> Every 20 to 30 seconds, a sleigh. Click it for a present.</h2>
+          <p class="statement__aside">The present drops into the snow and fades a few seconds later. <code>santa={false}</code> keeps the sky empty.</p>
+        </div>
+      </section>
+
+      <section class="stage stage--season" aria-labelledby="s5-title">
+        <div class="container season">
+          <div class="season__head">
+            <h2 id="s5-title"><span class="stage__no">5</span> It leaves after Christmas</h2>
+            <p class="lead">Pick a season once. Nothing to remove in January.</p>
+          </div>
+          <dl class="rows">
+            <div class="row"><dt><code>season="december"</code></dt><dd>Only in December</dd></div>
+            <div class="row"><dt><code>season="winter"</code></dt><dd>December to February</dd></div>
+            <div class="row"><dt><code>season="new-year"</code></dt><dd>Fireworks on 31 December and 1 January, snow otherwise</dd></div>
+            <div class="row"><dt><code>season="always"</code></dt><dd>The default: until you take it out</dd></div>
+          </dl>
+        </div>
+      </section>
+
+    <section class="close" aria-labelledby="close-title">
+      <div class="container close__row">
+        <h2 id="close-title">One line, then let it snow.</h2>
+        <figure class="command command--small" data-snow-pile>
+          <figcaption>In your Next.js project folder</figcaption>
+          <code class="command__line" id="cmd-close">npx react-let-it-snow init</code>
+          <div class="command__actions">
+            <button class="btn btn--ghost" type="button" data-copy="cmd-close">Copy command</button>
+            <span class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <p class="footer__colophon">react-let-it-snow is free and open source under the MIT licence. The snow on this page is the package itself, loaded by its own script tag.</p>
+      <ul class="footer__links">
+        <li><a href="https://github.com/harpreetkbadhan/react-let-it-snow">Source on GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/react-let-it-snow">Package on npm</a></li>
+        <li><a href="https://github.com/harpreetkbadhan/react-let-it-snow/issues">Report a problem</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./snow.global.js" defer data-count="70" data-controls="false" data-santa-first-delay="5"></script>
+</body>
+</html>

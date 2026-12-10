@@ -14,3 +14,6 @@ playwright-report/
 # JTL plugin build copies
 integrations/jtl-shop/let_it_snow/frontend/js/snow.global.js
 integrations/jtl-shop/let_it_snow/LICENSE
+site/snow.global.js
+site/.hallmark/
+.hallmark/

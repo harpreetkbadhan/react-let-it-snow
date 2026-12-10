@@ -1,0 +1,40 @@
+name: Landing page
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "src/**", "package.json", "tsup.config.ts", "scripts/build-site.mjs", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Builds the package and copies dist/snow.global.js into site/, so the page snows with main's code.
+      - run: npm run site
+      - name: Keep only the page's files
+        run: rm -rf site/.hallmark
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

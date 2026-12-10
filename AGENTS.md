@@ -35,7 +35,7 @@ Links:
 | Spec 004 snow on hover | Merged to `main`, not released: `data-snow-hover` / `hoverSelector` bursts snow off an element's top edge when the cursor enters. Kicked-up flakes are no longer pushed by the cursor. Ships with 0.5.0 |
 | Spec 003 theme presets | Merged to `main`, not released: `theme` option + `data-theme` (`icy`, `candy-cane`, `gold`). Ships with 0.5.0 |
 | Release workflow | `.github/workflows/release.yml` written, **never run** (needs `NPM_TOKEN` secret) |
-| Live demo | **Not deployed**. README "Live demo" link and `package.json` `homepage` still point to GitHub |
+| Landing page | **Live** at https://harpreetkbadhan.github.io/react-let-it-snow/ (GitHub Pages). Source in `site/`; `.github/workflows/pages.yml` redeploys on pushes to `main` touching `site/` or `src/`. README "Live demo" and `package.json` `homepage` point to it |
 
 ## Next steps, in order
 
@@ -44,7 +44,7 @@ Links:
    - Watch the "Release" workflow.
    - Then check `npm view react-let-it-snow version` and the unpkg URL `https://unpkg.com/react-let-it-snow/dist/snow.global.js`.
    - Fallback without CI: `npm version 0.5.0 && npm publish && git push --follow-tags`.
-3. **Owner:** deploy `examples/next-demo` on Vercel (Root Directory `examples/next-demo`). Then replace the GitHub link in README's "Live demo" and in `package.json` `homepage`. Release a patch.
+3. ~~Deploy a demo~~ Done: the landing page in `site/` is live on GitHub Pages (spec 007). `homepage` changes reach npm with the next release. The Next.js demo (`examples/next-demo`) is optional to deploy now.
 4. Re-record `docs/preview.gif` against the live demo if visuals changed: `node scripts/record-preview.mjs <url>`.
 5. After about a week without issues, release **1.0.0**.
 6. Backlog (not specced yet; start each with `/speckit-specify`):
@@ -123,6 +123,13 @@ specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 
 - **npm `publish` → "processing"**: a new version can take 1–2 minutes to appear. You can't republish an existing version.
 - **The demo links the local package** via `"react-let-it-snow": "file:../.."` in the workspace. Run `npm run build` at the root before building the demo (its build script does this).
 - The owner's own site uses `<LetItSnow />` in `src/app/layout.tsx` (Next.js 16, dark theme, cards with inner `<header>`/`<footer>`, a bottom nav bar). Don't reintroduce auto-piling on `header`/`footer`.
+
+## Landing page (`site/`)
+
+- Plain HTML/CSS/JS, no framework: `site/index.html`, `site/styles.css` (first lines are a Hallmark design stamp: shape, theme, decisions), `site/tokens.css` (all colours and fonts), `site/base.css`, `site/app.js`, `site/settled.jpg` (a real capture).
+- It snows with the package's own script tag: `npm run site` builds and copies `dist/snow.global.js` into `site/` (gitignored); the Pages workflow does the same, so the page always runs `main`'s code.
+- Preview locally: `npm run site && npx serve site`.
+- Design rules it was built to (Hallmark skill): every colour/font via tokens, no eyebrows or tracked caps, ≤ about 80 words per screen, one red fill (the Copy button), never invent numbers or quotes. Keep the copy factual (e.g. Santa "every 20 to 30 seconds" must match `SantaSleigh` defaults; update the page if defaults change).
 
 ## Spec Kit workflow
 
