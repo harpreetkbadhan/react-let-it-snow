@@ -1,7 +1,7 @@
 # AGENTS.md: handoff for any coding agent
 
 Read this first. It is the single source of truth for continuing work on this repo on any machine,
-with any agent (Claude Code, Codex, Cursor, Copilot, Gemini…). Last updated: 2026-12-10.
+with any agent (Claude Code, Codex, Cursor, Copilot, Gemini…). Last updated: 2026-12-11.
 
 ## What this is
 
@@ -27,9 +27,10 @@ Links:
 |------|-------|
 | npm `latest` | **0.7.0**: Santa every 20–30 s by default (was 5–10). 0.6.0: ❄ menu colour + switches, `init` asks for options. Published manually (`npm publish`, owner's browser login) |
 | `main` branch | Features through **0.9** scope done (spec 002: script tag, presents, countdown, fireworks, icicles, snowman, CI/release). `package.json` still says `0.4.0` |
-| Tests | 154 passing (Vitest), 96% line coverage; 1 Playwright e2e passing |
+| Tests | 277 passing (Vitest), 96.8% line coverage; 1 Playwright e2e passing |
 | CI | `.github/workflows/ci.yml` green on `main` |
 | JTL-Shop 5 plugin | `integrations/jtl-shop/`: plugin `let_it_snow` (German settings page, script bundled, no CDN). `bash integrations/jtl-shop/build.sh` makes the zip. Tested by upload + install in a local JTL-Shop 5.8.3 (Docker; public GitLab source + `install/initial_schema.sql` from tag v5.2.7, then `php cli migration:migrate`). Not in the Extension Store |
+| Spec 008 excavator | Done on branch `008-snow-excavator`, not released (next MINOR): opt-in `digger` prop / `data-digger` / ❄ switch / `init` question / `dig()` control. An excavator digs the ground snow at its deepest spots when the average reaches 70%, and comes back after as much fresh snow has fallen again. Click it to wave. Size budgets raised for it (index 23 kB, CDN 30 kB) |
 | Spec 006 menu extras + init options | Released in 0.6.0: ❄ menu gets Colour and on/off switches for every extra (visitors can switch any); `init` asks about every option and prints a summary last; `init --yes` skips questions |
 | Spec 005 menu placement | Done on branch `005-menu-placement`: the ❄ menu avoids corners where the page has a clickable or fixed/sticky element; falls back to a slim edge tab (`src/react/menuPlacement.ts`). Ships with 0.5.0 |
 | Spec 004 snow on hover | Merged to `main`, not released: `data-snow-hover` / `hoverSelector` bursts snow off an element's top edge when the cursor enters. Kicked-up flakes are no longer pushed by the cursor. Ships with 0.5.0 |
@@ -49,7 +50,8 @@ Links:
 5. After about a week without issues, release **1.0.0**.
 6. Backlog (not specced yet; start each with `/speckit-specify`):
    - Vue and Svelte wrappers;
-   - better Christmas lights (visible wire on dark pages, glass bulbs, chase patterns), if the owner wants lights again. They removed them, so they stay off by default.
+   - better Christmas lights (visible wire on dark pages, glass bulbs, chase patterns), if the owner wants lights again. They removed them, so they stay off by default;
+   - excavator follow-ups from spec 008: a setting in the JTL-Shop plugin (`EXTRAS` in `integrations/jtl-shop/let_it_snow/Bootstrap.php`, `info.xml`) and a key on the landing page's "Dress this page" panel (`site/index.html`, `site/app.js`).
 
 ## Set up on a new machine
 
@@ -71,7 +73,7 @@ Requires Node 22+ (developed on 26) and npm 11. Optional: ffmpeg (preview GIF) a
 | `npm test` / `npm run coverage` | Vitest (jsdom). Coverage threshold: 80% lines |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run build` | tsup → `dist/index.{js,cjs,d.ts}` ("use client"), `dist/cli.js`, `dist/snow.global.js` (IIFE, Preact) |
-| `npm run size` | Minified + gzipped budgets: index ≤ 20 kB, CDN ≤ 25 kB (`REQUIRE_ALL_BUILDS=1` in CI) |
+| `npm run size` | Minified + gzipped budgets: index ≤ 23 kB, CDN ≤ 30 kB (`REQUIRE_ALL_BUILDS=1` in CI). Raised from 20 / 25 kB for the excavator (spec 008, owner's decision): 0.7.0 was 17.2 / 24.5 kB and the excavator adds about 3.2 kB to each |
 | `npm run e2e` | Playwright: `e2e/script-tag.spec.ts` against `examples/plain-html/index.html` |
 | `npm run demo` | Next.js demo (workspace `next-demo`) |
 | `node scripts/record-preview.mjs <url>` | Re-record `docs/preview.gif` (needs ffmpeg + a running demo) |
@@ -83,7 +85,8 @@ src/
   index.ts            public API (only exports here are public)
   engine/             framework-free: engine.ts (loop, controls, piles, presents, cursor), flakes, piles,
                       pointer (cursor push + sweep), draw (sprites), color (auto palette), presents,
-                      fireworks (own engine), snowman, themes, hover (bursts), defaults, types
+                      fireworks (own engine), snowman, digger (excavator trips, drawing, click test),
+                      themes, hover (bursts), defaults, types
   react/              LetItSnow (all-in-one), Snowfall, SnowProvider/useSnow, SnowMenu, SnowControls,
                       SantaSleigh + SantaArt, Countdown + christmasDate, Fireworks, Icicles, ChristmasLights
   script/             CDN entry: options.ts (data-* parsing), index.ts (window.LetItSnow)
@@ -93,7 +96,7 @@ tests/                one file per area; see names
 e2e/                  Playwright
 examples/next-demo/   Next.js demo (workspace); examples/plain-html/ (script tag + New Year preview);
                       examples/playground/ (try every option, copy the code; loads snow.global.js beside it, else ../../dist, else unpkg)
-specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 (theme presets), 004 (snow on hover), 005 (menu placement); all tasks [X]
+specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 (theme presets), 004 (snow on hover), 005 (menu placement), 006, 007, 008 (excavator); all tasks [X]
 .specify/             Spec Kit config, constitution (.specify/memory/constitution.md), templates
 ```
 
@@ -103,7 +106,7 @@ specs/                Spec Kit: 001 (shipped package), 002 (next features), 003 
   - decorations use `pointer-events: none` and `aria-hidden`;
   - nothing renders on the server;
   - nothing animates under `prefers-reduced-motion`;
-  - only Santa's drawn `<g>` may take clicks.
+  - only Santa's drawn `<g>` and the excavator's drawn shape may take clicks. The excavator has no element: while it is out, the engine hit-tests window capture-phase `pointerdown`/`pointerup`/`click` against its shape and stops only the events of a press that lands on it (spec 008).
 - **Calm by default.** The owner found early versions "too crowded". Defaults are 90 flakes, the small ❄ menu (not the button bar), piles only on `[data-snow-pile]`, lights off, and every extra off.
 - **Test first.** Write a failing test, then the code. Keep coverage ≥ 80%. Every public control has a test.
 - **Zero runtime dependencies** in the npm package (React is a peer). Preact exists only inside `snow.global.js`.
@@ -138,5 +141,5 @@ The project is managed with GitHub Spec Kit ("speckit" commands).
 
 - Claude Code: the skills are committed in `.claude/skills/speckit-*`, so `/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement` work right away.
 - Other agents: install your agent's commands with `uvx --from git+https://github.com/github/spec-kit.git specify init --here --integration <agent> --non-interactive` (e.g. `codex`, `cursor`, `copilot`, `gemini`). This adds that agent's files without touching `specs/`.
-- `.specify/feature.json` points at the active feature (`specs/002-next-features`, finished). **Start new work with `/speckit-specify <description>`**; it creates `specs/003-…` and repoints the file. Don't run `/speckit-plan` before that, or it overwrites 002's plan.
+- `.specify/feature.json` (local, gitignored) points at the active feature (last: `specs/008-snow-excavator`, finished). **Start new work with `/speckit-specify <description>`**; it creates the next `specs/NNN-…` and repoints the file. Don't run `/speckit-plan` before that, or it overwrites the last feature's plan.
 - The constitution is in `.specify/memory/constitution.md` (v1.0.0). Every plan needs a Constitution Check.
