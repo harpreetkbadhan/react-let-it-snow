@@ -17,6 +17,7 @@ export interface Answers {
   countdown: boolean;
   icicles: boolean;
   snowman: boolean;
+  digger: boolean;
   lights: boolean;
   hover: boolean;
   piles: boolean;
@@ -37,6 +38,7 @@ export const DEFAULT_ANSWERS: Readonly<Answers> = {
   countdown: false,
   icicles: false,
   snowman: false,
+  digger: false,
   lights: false,
   hover: true,
   piles: true,
@@ -93,6 +95,7 @@ export const QUESTIONS: readonly Question[] = [
   { key: "countdown", kind: "yesno", text: "Countdown badge (\"15 days to Christmas\")" },
   { key: "icicles", kind: "yesno", text: "Icicles along the top edge" },
   { key: "snowman", kind: "yesno", text: "Snowman in a corner who gets buried by the snow" },
+  { key: "digger", kind: "yesno", text: "Excavator that digs away the snow when it gets deep" },
   { key: "lights", kind: "yesno", text: "Christmas lights along the top" },
   { key: "hover", kind: "yesno", text: "Snow puffs off elements marked data-snow-hover when hovered" },
   { key: "piles", kind: "yesno", text: "Snow piles up on elements marked data-snow-pile" },
@@ -115,7 +118,7 @@ export function toProps(a: Answers): [string, PropValue][] {
   add("count", a.count, a.count !== d.count);
   add("wind", a.wind, a.wind !== d.wind);
   add("santa", false, !a.santa);
-  for (const k of ["countdown", "icicles", "snowman", "lights"] as const) add(k, true, a[k]);
+  for (const k of ["countdown", "icicles", "snowman", "digger", "lights"] as const) add(k, true, a[k]);
   add("hoverSelector", "", !a.hover);
   add("pileSelector", "", !a.piles);
   add("ground", false, !a.ground);
@@ -159,6 +162,7 @@ export function describeAnswers(a: Answers): string[] {
     `Countdown: ${onOff(a.countdown)}`,
     `Icicles: ${onOff(a.icicles)}`,
     `Snowman: ${onOff(a.snowman)}`,
+    `Excavator: ${onOff(a.digger)}`,
     `Lights: ${onOff(a.lights)}`,
     `Snow on hover: ${onOff(a.hover)}`,
     `Piles on cards: ${onOff(a.piles)}`,

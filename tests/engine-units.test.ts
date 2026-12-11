@@ -33,6 +33,12 @@ describe("resolveOptions", () => {
     expect(o.speed).toEqual([10, 90]);
   });
 
+  it("leaves the excavator off by default and keeps it when asked", () => {
+    expect(DEFAULT_OPTIONS.digger).toBe(false);
+    expect(resolveOptions({}).digger).toBe(false);
+    expect(resolveOptions({ digger: true }).digger).toBe(true);
+  });
+
   it("clamp treats NaN as min", () => {
     expect(clamp(Number.NaN, 2, 5)).toBe(2);
   });

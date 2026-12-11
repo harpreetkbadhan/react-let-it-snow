@@ -28,7 +28,7 @@ Run this in your Next.js project folder:
 npx react-let-it-snow init
 ```
 
-It asks a few questions (colour, flake style, amount, wind, Santa, countdown, icicles, snowman, lights,
+It asks a few questions (colour, flake style, amount, wind, Santa, countdown, icicles, snowman, excavator, lights,
 snow on hover, piles, cursor effects, controls and their menu items, and when to show it; press Enter to keep
 each default). Then it installs the package, adds `<LetItSnow … />` with your choices to `app/layout` (or
 `pages/_app`), and ends with a summary of what you picked and the exact code it added.
@@ -73,6 +73,7 @@ light sites.
 | `lights` | `false` | `true` to add twinkling lights along the top, or [ChristmasLights props](#christmaslights) |
 | `controls` | `"menu"` | `"menu"` = one small ❄ button in a corner; `"bar"` = the full row of buttons; `false` = none |
 | `snowman` | `false` | `true` puts a small snowman in the bottom-left corner who gets buried as the ground snow piles up (Melt uncovers him); or `{ corner: "bottom-right", height: 80 }`. Raise `maxGroundHeight` to bury him deeper. Hidden below 480 px wide |
+| `digger` | `false` | `true` sends a small excavator along the bottom edge when the ground snow gets deep: it stops at the deepest spots, scoops the snow out and drives off with a full bucket. It comes back once as much fresh snow has fallen again. Click it and it waves its bucket. Needs ground snow (`ground`), hidden below 480 px wide. See [The excavator](#the-excavator) |
 | `icicles` | `false` | `true` hangs a row of icicles along the top edge, coloured to match the page; or `{ density, maxLength, color }` |
 | `countdown` | `false` | `true` shows a small "🎄 16 days to Christmas" badge (Merry Christmas! on 24–26 Dec); or [Countdown props](#countdown) |
 | `santa` | `true` | Santa's sleigh flies across every 20–30 s. `false` to hide, or [SantaSleigh props](#santasleigh) |
@@ -216,17 +217,18 @@ function WindButton() {
 | `setFlakeStyle(style)`, `cycleFlakeStyle()` | `"dot"`, `"crystal"` or `"sparkle"` |
 | `melt()` | Fade the flakes and melt the piles. `restart()` brings the snow back |
 | `dropPresent(x, y)` | Drop a present at a point on the screen (viewport coordinates) |
+| `dig()` | Send the excavator out now, however deep the snow is (needs `digger` and ground snow) |
 
 For a compact version, use `<SnowMenu />`: one small ❄ button that opens the same actions. Inside `<LetItSnow />`
 the menu also has **Colour** (cycles Auto, Icy, Candy cane, Gold) and on/off switches for **Santa's sleigh,
-Countdown, Icicles, Snowman, Lights and Snow on buttons**. Visitors can switch any of them, including ones you left off.
+Countdown, Icicles, Snowman, Excavator, Lights and Snow on buttons** (Excavator only when there is ground snow). Visitors can switch any of them, including ones you left off.
 To choose the items: `<LetItSnow menu={{ actions: ["pause", "theme", "countdown"] }} />`.
 Props: `corner`, `actions`, `labels`, `zIndex`, `className`, `style`. `corner` is where it would like to sit;
 if a clickable or floating element is already there (checked on load, again after 1.5 s and 5 s for widgets that load
 late, and on resize) it moves to a free corner, else to a tab on the right or left edge.
 
 `<SnowControls>` props: `actions` (which buttons, in order: `"pause" | "restart" | "gust" | "more" | "style" | "melt"`;
-inside `<LetItSnow />` also `"theme" | "santa" | "countdown" | "icicles" | "snowman" | "lights" | "hover"`),
+inside `<LetItSnow />` also `"theme" | "santa" | "countdown" | "icicles" | "snowman" | "digger" | "lights" | "hover"`),
 `position` (`"bottom"` (default), `"top"` or `"inline"`), `labels`, `className`, `style`, `buttonClassName`, `buttonStyle`.
 
 ## Snow inside one section
@@ -319,7 +321,26 @@ A small badge counting the days to 25 December in the visitor's own time zone. I
 <LetItSnow countdown={{ texts: { days: "Noch {n} Tage bis Weihnachten", greeting: "Frohe Weihnachten!" } }} />
 ```
 
-Script tag: `data-countdown="true"`, `data-icicles="true"`, `data-snowman="true"`. Helpers `daysUntilChristmas(date)` and `countdownText(date, texts)` are exported too.
+Script tag: `data-countdown="true"`, `data-icicles="true"`, `data-snowman="true"`, `data-digger="true"`. Helpers `daysUntilChristmas(date)` and `countdownText(date, texts)` are exported too.
+
+## The excavator
+
+```tsx
+<LetItSnow digger />
+```
+
+When the snow along the bottom edge averages 70% of `maxGroundHeight`, a small excavator drives in from the left
+or right. It stops at the 2 to 4 deepest spots (more on wider windows), drags its bucket through the snow there and
+drives off the other side with the snow. The dug patches stay until new snow fills them. It comes back once as much
+fresh snow has fallen as first called it: with default settings, about every 1.5 minutes on an 800 px window and
+every 4 minutes at 1440 px. It never comes on a timer, so paused snow means no excavator.
+
+Clicking the machine makes it stop and wave its bucket for a second. Only the drawn machine takes that click;
+anything next to it works as usual. It is decoration like the rest: hidden from screen readers, never focusable,
+and never shown to visitors who ask for reduced motion.
+
+`useSnow().dig()` (or `LetItSnow.controls()?.dig()` with the script tag) sends it out straight away, handy for
+demos. Script tag: `data-digger="true"`.
 
 ## New Year fireworks
 
@@ -368,7 +389,7 @@ npm run typecheck
 npm run build       # dist/ (ESM + CJS + types)
 ```
 
-Planning docs (GitHub Spec Kit) are in `specs/` (001 = the package, 002 = script tag, presents, countdown, fireworks, icicles, snowman, CI).
+Planning docs (GitHub Spec Kit) are in `specs/` (001 = the package, 002 = script tag, presents, countdown, fireworks, icicles, snowman, CI, 008 = the excavator).
 Contributors and coding agents: start with [AGENTS.md](./AGENTS.md).
 
 ## Publishing (maintainers)

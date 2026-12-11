@@ -44,6 +44,19 @@ describe("<LetItSnow />", () => {
     expect(container.querySelector(".rlis-bulb")).toBeNull();
   });
 
+  it("passes digger to the snow: off by default, on with the prop", async () => {
+    const { SnowEngine } = await import("../src/engine/engine");
+    const setOptions = vi.spyOn(SnowEngine.prototype, "setOptions");
+    const lastDigger = () => setOptions.mock.calls[setOptions.mock.calls.length - 1]?.[0].digger;
+    const { unmount } = render(<LetItSnow />);
+    await screen.findByRole("button", { name: "Snow controls" });
+    expect(lastDigger()).toBe(false);
+    unmount();
+    render(<LetItSnow digger />);
+    await screen.findByRole("button", { name: "Snow controls" });
+    expect(lastDigger()).toBe(true);
+  });
+
   it("lights={true} adds the lights", async () => {
     const { container } = render(<LetItSnow lights />);
     await screen.findByRole("button", { name: "Snow controls" });

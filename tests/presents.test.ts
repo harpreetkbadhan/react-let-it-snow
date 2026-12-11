@@ -42,6 +42,16 @@ describe("presents", () => {
     expect(later.y).toBe(p.y);
   });
 
+  it("sink when the snow under them drops, but never rise with new snow", () => {
+    let p = createPresent(100, 0, rng);
+    for (let i = 0; i < 100 && !p.landed; i++) p = stepPresent(p, 0.05, flat);
+    const lower = stepPresent(p, 0.05, () => 512);
+    expect(lower.y + lower.size / 2).toBeCloseTo(512);
+    expect(lower.age).toBeCloseTo(0.05);
+    const higher = stepPresent(lower, 0.05, () => 480);
+    expect(higher.y).toBe(lower.y);
+  });
+
   it("stay for 8 s after landing, then fade over 1 s and go", () => {
     const landed = { ...createPresent(0, 0, rng), landed: true, age: 0 };
     expect(presentAlpha(landed)).toBe(1);

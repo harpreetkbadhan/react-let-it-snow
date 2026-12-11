@@ -17,11 +17,24 @@ import { drawFlakes, drawPiles } from "./draw";
 import { createFlake, isBelow, stepFlake } from "./flakes";
 import { addPresent, createPresent, drawPresents, isGone, stepPresent } from "./presents";
 import { drawSnowman, snowmanRect } from "./snowman";
+import {
+  MIN_VIEW_WIDTH,
+  TRIGGER,
+  averageDepth,
+  createTrip,
+  diggerPose,
+  drawDigger,
+  hitDigger,
+  stepTrip,
+  waveTrip,
+} from "./digger";
+import type { Trip } from "./digger";
 import type { Present } from "./presents";
 import {
   containsX,
   createPile,
   deposit,
+  depositArea,
   isEmpty,
   meltPile,
   placePile,
@@ -39,6 +52,11 @@ export interface EngineConfig {
 }
 
 type Listener = (state: SnowState) => void;
+
+/** Events of one press that the excavator takes when the press lands on it. */
+const CLAIMED_EVENTS = ["pointerdown", "pointerup", "click"] as const;
+/** A claimed press's pointerup/click must come within this many ms. */
+const CLAIM_MS = 600;
 
 /**
  * Runs the snow animation on a canvas. Framework-free: the React layer only wraps it.
@@ -77,6 +95,12 @@ export class SnowEngine {
   private originY = 0;
   /** The [data-snow-hover] element the cursor is in, so moving inside it doesn't burst again. */
   private hovered: Element | null = null;
+  /** The excavator's current trip, if it is out. */
+  private trip: Trip | null = null;
+  /** px² of snow that has landed on the ground since the last trip ended (or since the start). */
+  private fallen = 0;
+  /** performance.now() of a press the excavator took; its pointerup/click are stopped too. 0 = none. */
+  private claimed = 0;
 
   constructor(canvas: HTMLCanvasElement, options: Partial<SnowOptions> = {}, config: EngineConfig = {}) {
     this.canvas = canvas;
@@ -108,6 +132,7 @@ export class SnowEngine {
   destroy(): void {
     this.destroyed = true;
     this.stopLoop();
+    this.setTrip(null);
     this.detachListeners();
     this.listeners.clear();
   }
@@ -144,6 +169,8 @@ export class SnowEngine {
   /** Clear all snow and start falling again from the top. */
   restart(): void {
     this.presents = [];
+    this.setTrip(null);
+    this.fallen = 0;
     this.piles = [];
     this.ground = null;
     this.rectsDirty = true;
@@ -199,6 +226,7 @@ export class SnowEngine {
       patch.flakeStyle = this.options.flakeStyle;
     }
     if (partial.pileSelector !== undefined || partial.ground !== undefined) this.rectsDirty = true;
+    if (!this.options.digger || !this.options.ground) this.setTrip(null);
     if (this.options.color !== prev.color || this.options.theme !== prev.theme) this.updatePalette();
     if (Object.keys(patch).length > 0) this.setState(patch);
     if (this.regularCount() > this.state.count) {
@@ -219,6 +247,19 @@ export class SnowEngine {
     this.renderIfStill();
   }
 
+  /**
+   * Send the excavator out now, however deep the snow is. Only when it is turned on, there is ground
+   * snow, the area is at least 480 px wide, the snow isn't melting and no trip is running.
+   */
+  dig(): void {
+    if (this.destroyed || this.trip || this.state.melting) return;
+    // Re-read the area first: dig() may come before the first frame.
+    this.refreshPiles();
+    if (!this.diggerAllowed() || !this.ground) return;
+    this.setTrip(createTrip(this.width, this.ground, this.rng));
+    this.renderIfStill();
+  }
+
   /** Y (px, in the snow area) of the ground snow surface above x; the bottom edge if there's no ground snow. */
   groundSurfaceAt(x: number): number {
     return this.ground ? surfaceAt(this.ground, x) : this.height;
@@ -233,14 +274,23 @@ export class SnowEngine {
     if (this.options.interactive) this.applyPointer(t);
     this.updateFlakes(t);
     this.updatePresents(t);
+    this.updateDigger(t);
     if (this.state.melting) this.updateMelt(t);
     else this.topUpFlakes();
   }
 
   /** Snapshot for tests and debugging. */
-  inspect(): { flakes: readonly Flake[]; piles: readonly Pile[]; presents: readonly Present[]; wind: number; fade: number } {
+  inspect(): {
+    flakes: readonly Flake[];
+    piles: readonly Pile[];
+    presents: readonly Present[];
+    digger: Trip | null;
+    wind: number;
+    fade: number;
+  } {
     return {
       flakes: this.flakes,
+      digger: this.trip,
       presents: this.presents,
       piles: this.allPiles(),
       wind: this.options.wind + this.gustVelocity,
@@ -277,7 +327,7 @@ export class SnowEngine {
   }
 
   private isFinished(): boolean {
-    return this.state.melting && this.fade <= 0 && this.allPiles().every(isEmpty);
+    return this.state.melting && this.fade <= 0 && this.trip === null && this.allPiles().every(isEmpty);
   }
 
   private spawn(n: number, anywhere: boolean): Flake[] {
@@ -334,6 +384,79 @@ export class SnowEngine {
     if (this.presents.length === 0) return;
     const surface = (x: number) => this.groundSurfaceAt(x);
     this.presents = this.presents.map((p) => stepPresent(p, dt, surface)).filter((p) => !isGone(p));
+  }
+
+  // ---------- excavator ----------
+
+  /** The one place a trip starts or ends, so click listeners exist exactly while it is out. */
+  private setTrip(next: Trip | null): void {
+    if (!this.trip && next) {
+      for (const type of CLAIMED_EVENTS) window.addEventListener(type, this.onClaim, true);
+    } else if (this.trip && !next) {
+      for (const type of CLAIMED_EVENTS) window.removeEventListener(type, this.onClaim, true);
+      this.claimed = 0;
+    }
+    this.trip = next;
+  }
+
+  /**
+   * Window capture listener while a trip is out: a press on the drawn machine makes it wave, and
+   * that press, its pointerup and its click don't reach the page (like Santa's clickable shape).
+   * Everything else passes untouched. stopPropagation, not stopImmediatePropagation, so the page's
+   * own window listeners still see the event.
+   */
+  private onClaim = (e: Event): void => {
+    const now = performance.now();
+    if (e.type !== "pointerdown") {
+      if (!this.claimed) return;
+      if (now - this.claimed > CLAIM_MS) {
+        this.claimed = 0;
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.type === "click") this.claimed = 0;
+      return;
+    }
+    const trip = this.trip;
+    const p = e as PointerEvent;
+    if (!trip || !this.ground) return;
+    const pose = diggerPose(trip, this.ground.top, this.options.maxGroundHeight);
+    if (!hitDigger(pose, p.clientX - this.originX, p.clientY - this.originY)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    this.claimed = now;
+    this.trip = waveTrip(trip);
+    this.renderIfStill();
+  };
+
+  /** Can the excavator be out at all right now? */
+  private diggerAllowed(): boolean {
+    return this.options.digger && this.options.ground && this.ground !== null && this.width >= MIN_VIEW_WIDTH;
+  }
+
+  private updateDigger(dt: number): void {
+    if (!this.diggerAllowed() || !this.ground) {
+      this.setTrip(null);
+      return;
+    }
+    if (this.trip) {
+      const res = stepTrip(this.trip, dt, { ground: this.ground, width: this.width, maxDepth: this.options.maxGroundHeight });
+      this.ground = res.ground;
+      this.setTrip(res.done ? null : res.trip);
+      if (res.done) this.fallen = 0;
+      return;
+    }
+    // The average only changes slowly; look at it when element positions are re-read.
+    if (this.frame % RECT_REFRESH_FRAMES !== 0) return;
+    // Deep snow, and as much fresh snow as first called it has fallen since the last trip: a trip
+    // only dents the average, so the depth alone would bring it straight back. Snowfall, not a
+    // timer: no snow, no excavator.
+    const need = TRIGGER * this.options.maxGroundHeight;
+    const deep = averageDepth(this.ground) >= need;
+    if (deep && this.fallen >= need * this.width && !this.state.melting) {
+      this.setTrip(createTrip(this.width, this.ground, this.rng));
+    }
   }
 
   // ---------- cursor ----------
@@ -435,6 +558,7 @@ export class SnowEngine {
     }
     if (this.ground && bottomAfter >= surfaceAt(this.ground, after.x)) {
       this.ground = deposit(this.ground, after.x, after.r * 0.45);
+      this.fallen += depositArea(after.r * 0.45);
       return true;
     }
     return false;
@@ -470,6 +594,7 @@ export class SnowEngine {
     this.canvas.style.width = `${w}px`;
     this.canvas.style.height = `${h}px`;
     this.rectsDirty = true;
+    if (w < MIN_VIEW_WIDTH) this.setTrip(null);
     this.updatePalette();
   }
 
@@ -581,6 +706,9 @@ export class SnowEngine {
     }
     drawPiles(ctx, this.allPiles(), this.look.pile, this.look.pileShadow);
     drawPresents(ctx, this.presents);
+    if (this.trip && this.ground) {
+      drawDigger(ctx, diggerPose(this.trip, this.ground.top, this.options.maxGroundHeight), this.look);
+    }
     drawFlakes(ctx, this.flakes, this.state.flakeStyle, this.look.flakes, this.dpr, this.fade);
   }
 }

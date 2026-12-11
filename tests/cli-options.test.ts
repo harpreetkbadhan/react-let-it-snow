@@ -42,13 +42,25 @@ describe("answer parsing", () => {
 describe("the init questions", () => {
   it("ask about everything a site owner can set", () => {
     expect(QUESTIONS.map((q) => q.key)).toEqual([
-      "theme", "flakeStyle", "count", "wind", "santa", "countdown", "icicles", "snowman", "lights",
+      "theme", "flakeStyle", "count", "wind", "santa", "countdown", "icicles", "snowman", "digger", "lights",
       "hover", "piles", "ground", "interactive", "controls", "menuItems", "season",
     ]);
   });
 
   it("defaults make the plain tag", () => {
     expect(toTag(DEFAULT_ANSWERS)).toBe("<LetItSnow />");
+  });
+
+  it("asks about the excavator (default no), puts it in the tag and the summary", () => {
+    const q = QUESTIONS.find((x) => x.key === "digger");
+    expect(q).toMatchObject({ kind: "yesno" });
+    expect(q?.text).toMatch(/excavator/i);
+    expect(DEFAULT_ANSWERS.digger).toBe(false);
+    expect(toTag({ ...DEFAULT_ANSWERS, snowman: true, digger: true })).toBe("<LetItSnow snowman digger />");
+    const lines = describeAnswers({ ...DEFAULT_ANSWERS, digger: true });
+    expect(lines[lines.indexOf("Snowman: off") + 1]).toBe("Excavator: on");
+    expect(describeAnswers(DEFAULT_ANSWERS)).toContain("Excavator: off");
+    expect(DEFAULT_ANSWERS.menuItems).toContain("digger");
   });
 
   it("only changed settings go into the tag, in a readable form", () => {
@@ -81,7 +93,7 @@ describe("the init questions", () => {
     expect(lines).toContain("Wind: 15 px/s to the right");
     expect(lines).toContain("Countdown: on");
     expect(lines).toContain("Santa's sleigh: on");
-    expect(lines).toContain("Controls: ❄ menu with all 13 items");
+    expect(lines).toContain("Controls: ❄ menu with all 14 items");
   });
 });
 
@@ -89,8 +101,8 @@ describe("askAll", () => {
   it("asks each question, skips menu items unless the ❄ menu is chosen, and retries bad answers", async () => {
     const asked: string[] = [];
     const logs: string[] = [];
-    // theme, flake, count (bad then good), wind, santa, countdown, icicles, snowman, lights, hover, piles, ground, interactive, controls=bar, season
-    const replies = ["3", "", "lots", "120", "", "n", "y", "", "", "", "", "", "", "", "2", "december"];
+    // theme, flake, count (bad then good), wind, santa, countdown, icicles, snowman, digger, lights, hover, piles, ground, interactive, controls=bar, season
+    const replies = ["3", "", "lots", "120", "", "n", "y", "", "", "", "", "", "", "", "", "2", "december"];
     const answers = await askAll(async (q) => {
       asked.push(q);
       return replies.shift() ?? "";

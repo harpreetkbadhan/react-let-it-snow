@@ -19,6 +19,7 @@ export const DEFAULT_OPTIONS: Readonly<SnowOptions> = Object.freeze({
   sweepRadius: 28,
   hoverSelector: "[data-snow-hover]",
   snowman: false,
+  digger: false,
 });
 
 /** Width of one pile column in px. */

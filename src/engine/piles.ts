@@ -69,6 +69,13 @@ export function containsX(pile: Pile, x: number): boolean {
 
 const SPREAD = [1, 0.85, 0.6, 0.38, 0.2, 0.08] as const;
 
+/** px² of snow one `deposit(pile, x, amount)` adds before any column hits its cap. */
+export function depositArea(amount: number): number {
+  let shares = 0;
+  for (let d = -(SPREAD.length - 1); d < SPREAD.length; d++) shares += SPREAD[Math.abs(d)] ?? 0;
+  return amount * shares * PILE_RESOLUTION;
+}
+
 /** Add snow around x, spread over neighbouring columns. Returns a new pile. */
 export function deposit(pile: Pile, x: number, amount: number): Pile {
   const heights = pile.heights.slice();
@@ -94,4 +101,30 @@ export function meltPile(pile: Pile, dt: number): Pile {
 
 export function isEmpty(pile: Pile): boolean {
   return pile.heights.every((h) => h <= 0.01);
+}
+
+/** Width (px) over which a dug patch slopes back up to the snow beside it. */
+export const DIG_SLOPE = 12;
+
+/**
+ * Dig snow out between two x values (either order): columns there drop to `floor`, columns within
+ * DIG_SLOPE px outside blend smoothly back up. Never raises snow. Returns a new pile and the px² taken.
+ */
+export function digPile(pile: Pile, fromX: number, toX: number, floor: number): { pile: Pile; removed: number } {
+  const lo = Math.max(Math.min(fromX, toX), pile.left);
+  const hi = Math.min(Math.max(fromX, toX), pile.left + pile.width);
+  const heights = pile.heights.slice();
+  let removed = 0;
+  for (let i = 0; i < heights.length; i++) {
+    const x = pile.left + i * PILE_RESOLUTION;
+    const dist = x < lo ? lo - x : x > hi ? x - hi : 0;
+    if (dist >= DIG_SLOPE) continue;
+    const h = heights[i] ?? 0;
+    if (h <= floor) continue;
+    const t = dist / DIG_SLOPE;
+    const next = floor + (h - floor) * t * t * (3 - 2 * t);
+    removed += (h - next) * PILE_RESOLUTION;
+    heights[i] = next;
+  }
+  return { pile: { ...pile, heights }, removed };
 }

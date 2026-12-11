@@ -6,9 +6,11 @@ import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 export const BUDGETS = [
-  { file: "dist/index.js", maxKb: 20 },
+  // Raised from 20 kB for the excavator (spec 008), which adds about 3.2 kB to each build.
+  { file: "dist/index.js", maxKb: 23 },
   // Optional locally; CI sets REQUIRE_ALL_BUILDS=1 so a missing CDN build fails.
-  { file: "dist/snow.global.js", maxKb: 25, optional: process.env.REQUIRE_ALL_BUILDS !== "1" },
+  // Raised from 25 kB for the excavator (spec 008): 0.7.0 was already within ~450 bytes of 25 kB.
+  { file: "dist/snow.global.js", maxKb: 30, optional: process.env.REQUIRE_ALL_BUILDS !== "1" },
 ];
 
 export function gzipSize(file) {

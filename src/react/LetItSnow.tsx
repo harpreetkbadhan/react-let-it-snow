@@ -142,6 +142,7 @@ export function LetItSnow({
   countdown = false,
   icicles = false,
   snowman = false,
+  digger = false,
   pileSelector = AUTO_PILE_SELECTOR,
   controlsRef,
   ...snowProps
@@ -157,6 +158,7 @@ export function LetItSnow({
     countdown: Boolean(countdown),
     icicles: Boolean(icicles),
     snowman: Boolean(snowman),
+    digger: Boolean(digger),
     lights: Boolean(lights),
     hover: snowProps.hoverSelector !== "",
   };
@@ -166,6 +168,7 @@ export function LetItSnow({
   const extras: SnowExtras = {
     theme,
     canTheme,
+    canDig: snowProps.ground !== false,
     on,
     // From the latest overrides, so two quick clicks both count.
     cycleTheme: () => setOverrides((o) => ({ ...o, theme: nextTheme(o.theme ?? snowProps.theme ?? "auto") })),
@@ -197,6 +200,7 @@ export function LetItSnow({
         pileSelector={pileSelector}
         {...snowProps}
         snowman={on.snowman ? (typeof snowman === "object" ? snowman : {}) : false}
+        digger={on.digger}
         theme={theme}
         hoverSelector={on.hover ? snowProps.hoverSelector || "[data-snow-hover]" : ""}
       />

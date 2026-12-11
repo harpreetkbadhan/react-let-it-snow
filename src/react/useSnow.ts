@@ -17,6 +17,8 @@ export interface SnowControls extends SnowState {
   melt: () => void;
   /** Drop a present at (x, y) in viewport coordinates. */
   dropPresent: (x: number, y: number) => void;
+  /** Send the excavator out now (needs `digger` on and ground snow). */
+  dig: () => void;
 }
 
 const IDLE_STATE: SnowState = {
@@ -50,6 +52,7 @@ export function useSnow(): SnowControls {
       },
       melt: () => engine?.melt(),
       dropPresent: (x: number, y: number) => engine?.dropPresent(x, y),
+      dig: () => engine?.dig(),
     }),
     [engine, state],
   );

@@ -31,6 +31,8 @@ p{margin:0 0 12px}
 .cmd div{flex:1}
 .cmd small{display:block;color:#9fb0c8;font-size:13px}
 .cmd code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.dig{font:600 13px Figtree,sans-serif;color:#0b1426;background:#e8eef8;border:0;border-radius:8px;padding:0 12px;min-height:36px;cursor:pointer;margin-top:8px}
+.dig:disabled{opacity:.5;cursor:default}
 .copy{flex:none;font:600 13px Figtree,sans-serif;color:#0b1426;background:#e8eef8;border:0;border-radius:8px;padding:0 12px;min-height:36px;cursor:pointer}
 .copy:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #6ea8fe;outline-offset:2px}
 .main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -128,9 +130,12 @@ select{font:15px Figtree,sans-serif;width:100%;min-height:42px;border-radius:10p
           <label><input type="checkbox" id="countdown"> Countdown</label>
           <label><input type="checkbox" id="icicles"> Icicles</label>
           <label><input type="checkbox" id="snowman"> Snowman</label>
+          <label><input type="checkbox" id="digger"> Excavator</label>
           <label><input type="checkbox" id="lights"> Lights</label>
           <label><input type="checkbox" id="hover" checked> Snow on hover</label>
         </div>
+        <button type="button" class="dig" id="dig" disabled>Dig now</button>
+        <p class="hint">The excavator comes by itself once the snow along the bottom is deep, after a few minutes. "Dig now" sends it straight away.</p>
       </div>
       <div class="row"><label class="t" for="fabs">Your site's own floating buttons</label>
         <select id="fabs"><option value="none">None</option><option value="chat">A chat bubble, bottom right</option><option value="all">Something in every corner</option></select>
@@ -154,7 +159,7 @@ select{font:15px Figtree,sans-serif;width:100%;min-height:42px;border-radius:10p
   const CHAT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
 
   const prefersDark = document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-  const state = { theme: "auto", flakeStyle: "dot", stage: prefersDark ? "dark" : "light", count: 90, wind: 0, santa: true, countdown: false, icicles: false, snowman: false, lights: false, hover: true, fabs: "none" };
+  const state = { theme: "auto", flakeStyle: "dot", stage: prefersDark ? "dark" : "light", count: 90, wind: 0, santa: true, countdown: false, icicles: false, snowman: false, digger: false, lights: false, hover: true, fabs: "none" };
   const $ = (id) => document.getElementById(id);
 
   function seg(id, items, key, swatch) {
@@ -169,12 +174,12 @@ select{font:15px Figtree,sans-serif;width:100%;min-height:42px;border-radius:10p
   }
 
   function props() {
-    const p = { count: state.count, wind: state.wind, flakeStyle: state.flakeStyle, theme: state.theme, santa: state.santa, countdown: state.countdown, icicles: state.icicles, snowman: state.snowman, lights: state.lights };
+    const p = { count: state.count, wind: state.wind, flakeStyle: state.flakeStyle, theme: state.theme, santa: state.santa, countdown: state.countdown, icicles: state.icicles, snowman: state.snowman, digger: state.digger, lights: state.lights };
     if (!state.hover) p.hoverSelector = "";
     return p;
   }
 
-  const DEFAULTS = { count: 90, wind: 0, flakeStyle: "dot", theme: "auto", santa: true, countdown: false, icicles: false, snowman: false, lights: false };
+  const DEFAULTS = { count: 90, wind: 0, flakeStyle: "dot", theme: "auto", santa: true, countdown: false, icicles: false, snowman: false, digger: false, lights: false };
   function changed() {
     const p = props();
     return Object.keys(p).filter((k) => !(k in DEFAULTS) || p[k] !== DEFAULTS[k]).map((k) => [k, p[k]]);
@@ -199,6 +204,7 @@ select{font:15px Figtree,sans-serif;width:100%;min-height:42px;border-radius:10p
     $("windV").textContent = state.wind === 0 ? "calm" : `${Math.abs(state.wind)} px/s ${state.wind > 0 ? "to the right" : "to the left"}`;
     renderFabs();
     renderCode();
+    $("dig").disabled = !state.digger;
     if (window.LetItSnow) window.LetItSnow.start(props());
   }
 
@@ -207,7 +213,8 @@ select{font:15px Figtree,sans-serif;width:100%;min-height:42px;border-radius:10p
   seg("stage", STAGES, "stage");
   for (const id of ["count", "wind"]) $(id).addEventListener("change", () => { state[id] = Number($(id).value); apply(); });
   for (const id of ["count", "wind"]) $(id).addEventListener("input", () => { state[id] = Number($(id).value); $("countV").textContent = state.count; });
-  for (const id of ["santa", "countdown", "icicles", "snowman", "lights", "hover"]) $(id).addEventListener("change", () => { state[id] = $(id).checked; apply(); });
+  for (const id of ["santa", "countdown", "icicles", "snowman", "digger", "lights", "hover"]) $(id).addEventListener("change", () => { state[id] = $(id).checked; apply(); });
+  $("dig").addEventListener("click", () => window.LetItSnow?.controls()?.dig());
   $("fabs").addEventListener("change", () => { state.fabs = $("fabs").value; apply(); });
   $("panel").addEventListener("submit", (e) => e.preventDefault());
 

@@ -39,6 +39,10 @@ describe("readScriptOptions", () => {
     expect(readScriptOptions(tag({ controls: "false" }))).toEqual({ controls: false });
     expect(readScriptOptions(tag({ countdown: "true" }))).toEqual({ countdown: true });
     expect(readScriptOptions(tag({ icicles: "true", snowman: "true" }))).toEqual({ icicles: true, snowman: true });
+    expect(readScriptOptions(tag({ digger: "" }))).toEqual({ digger: true });
+    expect(readScriptOptions(tag({ digger: "true" }))).toEqual({ digger: true });
+    expect(readScriptOptions(tag({ digger: "false" }))).toEqual({ digger: false });
+    expect(readScriptOptions(tag({ digger: "maybe" }))).toEqual({});
   });
 
   it("santa-* attributes become santa options", () => {

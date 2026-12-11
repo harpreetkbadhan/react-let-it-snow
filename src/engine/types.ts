@@ -78,6 +78,11 @@ export interface SnowOptions {
   hoverSelector: string;
   /** A small snowman in a bottom corner who gets buried by the ground snow. Default false. */
   snowman: false | SnowmanOptions;
+  /**
+   * An excavator that drives along the bottom edge and digs away the ground snow when it gets deep.
+   * Needs `ground`; hidden below 480 px wide. Default false.
+   */
+  digger: boolean;
 }
 
 export interface SnowState {

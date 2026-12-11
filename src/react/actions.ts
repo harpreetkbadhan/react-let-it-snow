@@ -3,13 +3,13 @@ import type { SnowThemeName } from "../engine/themes";
 import type { SnowControls } from "./useSnow";
 
 /** Decorations a visitor can switch on and off from the ❄ menu. */
-export type ExtraName = "santa" | "countdown" | "icicles" | "snowman" | "lights" | "hover";
+export type ExtraName = "santa" | "countdown" | "icicles" | "snowman" | "digger" | "lights" | "hover";
 
 export type SnowAction = "pause" | "restart" | "gust" | "more" | "style" | "theme" | "melt" | ExtraName;
 
 /** The snow actions: what the button bar shows by default. */
 export const SNOW_ACTIONS: readonly SnowAction[] = ["pause", "restart", "gust", "more", "style", "melt"];
-export const EXTRA_ACTIONS: readonly ExtraName[] = ["santa", "countdown", "icicles", "snowman", "lights", "hover"];
+export const EXTRA_ACTIONS: readonly ExtraName[] = ["santa", "countdown", "icicles", "snowman", "digger", "lights", "hover"];
 /** Everything, in menu order: what the ❄ menu shows by default. */
 export const ALL_ACTIONS: readonly SnowAction[] = ["pause", "restart", "gust", "more", "style", "theme", "melt", ...EXTRA_ACTIONS];
 
@@ -28,6 +28,7 @@ export const DEFAULT_LABELS: ActionLabels = {
   countdown: "Countdown",
   icicles: "Icicles",
   snowman: "Snowman",
+  digger: "Excavator",
   lights: "Lights",
   hover: "Snow on buttons",
 };
@@ -37,6 +38,8 @@ export interface SnowExtras {
   theme: SnowThemeName;
   /** false when the site set a fixed `color` (it wins over any theme). */
   canTheme: boolean;
+  /** false without ground snow: the excavator has nothing to dig. */
+  canDig: boolean;
   on: Readonly<Record<ExtraName, boolean>>;
   cycleTheme: () => void;
   toggle: (name: ExtraName) => void;
@@ -67,6 +70,7 @@ export function actionHandlers(snow: SnowControls, labels?: Partial<ActionLabels
     countdown: toggle("countdown"),
     icicles: toggle("icicles"),
     snowman: toggle("snowman"),
+    digger: toggle("digger"),
     lights: toggle("lights"),
     hover: toggle("hover"),
   };
@@ -78,6 +82,10 @@ export function actionHandlers(snow: SnowControls, labels?: Partial<ActionLabels
   /** true/false for on/off switches, undefined for plain actions. */
   const checked = (a: SnowAction) => (isExtra(a) && extras ? extras.on[a] : undefined);
   // Colour and decorations need <LetItSnow /> around the menu; colour also needs no fixed `color`.
-  const available = (a: SnowAction) => (a === "theme" ? Boolean(extras?.canTheme) : isExtra(a) ? Boolean(extras) : true);
+  const available = (a: SnowAction) => {
+    if (a === "theme") return Boolean(extras?.canTheme);
+    if (a === "digger") return Boolean(extras?.canDig);
+    return isExtra(a) ? Boolean(extras) : true;
+  };
   return { run, label, checked, available };
 }

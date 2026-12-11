@@ -32,11 +32,37 @@ describe("❄ menu extras", () => {
     const names = itemNames();
     expect(names).toEqual([
       "Pause", "Restart", "Gust of wind", "More snow", "Flake style", "Colour: Auto", "Melt the snow",
-      "Santa's sleigh", "Countdown", "Icicles", "Snowman", "Lights", "Snow on buttons",
+      "Santa's sleigh", "Countdown", "Icicles", "Snowman", "Excavator", "Lights", "Snow on buttons",
     ]);
     expect(screen.getByRole("separator")).toBeInTheDocument();
     expect(item("Santa's sleigh")).toHaveAttribute("aria-checked", "false");
     expect(item("Snow on buttons")).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("has an Excavator switch that turns the excavator on in the snow, whatever the site set", async () => {
+    const { SnowEngine } = await import("../src/engine/engine");
+    const setOptions = vi.spyOn(SnowEngine.prototype, "setOptions");
+    const lastDigger = () => setOptions.mock.calls[setOptions.mock.calls.length - 1]?.[0].digger;
+    render(<LetItSnow santa={false} />);
+    await screen.findByRole("button", { name: "Snow controls" });
+    openMenu();
+    expect(item("Excavator")).toHaveAttribute("aria-checked", "false");
+    expect(lastDigger()).toBe(false);
+    act(() => fireEvent.click(item("Excavator")));
+    expect(item("Excavator")).toHaveAttribute("aria-checked", "true");
+    expect(lastDigger()).toBe(true);
+  });
+
+  it("hides the Excavator switch without ground snow, and lets sites relabel it", async () => {
+    const { unmount } = render(<LetItSnow santa={false} ground={false} />);
+    await screen.findByRole("button", { name: "Snow controls" });
+    openMenu();
+    expect(screen.queryByRole("menuitemcheckbox", { name: "Excavator" })).toBeNull();
+    unmount();
+    render(<LetItSnow santa={false} menu={{ labels: { digger: "Bagger" } }} />);
+    await screen.findByRole("button", { name: "Snow controls" });
+    openMenu();
+    expect(item("Bagger")).toBeInTheDocument();
   });
 
   it("visitors can switch on an extra the site left off, and switch it off again", async () => {

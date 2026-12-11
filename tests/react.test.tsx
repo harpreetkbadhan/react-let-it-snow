@@ -24,6 +24,22 @@ describe("React components", () => {
     expect(canvas?.style.position).toBe("fixed");
   });
 
+  it("useSnow().dig() asks the engine to send the excavator, and is safe before it is ready", async () => {
+    const { SnowEngine } = await import("../src/engine/engine");
+    const dig = vi.spyOn(SnowEngine.prototype, "dig");
+    let controls: ReturnType<typeof useSnow> | null = null;
+    function Grab() {
+      controls = useSnow();
+      return null;
+    }
+    render(<SnowProvider><Grab /></SnowProvider>);
+    expect(() => controls?.dig()).not.toThrow();
+    expect(dig).not.toHaveBeenCalled();
+    render(<SnowProvider><Snowfall digger /><Grab /></SnowProvider>);
+    act(() => controls?.dig());
+    expect(dig).toHaveBeenCalledTimes(1);
+  });
+
   it("Snowfall in a container is absolute", () => {
     const { container } = render(<div style={{ position: "relative" }}><Snowfall fullScreen={false} /></div>);
     expect(container.querySelector("canvas")?.style.position).toBe("absolute");

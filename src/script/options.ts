@@ -7,7 +7,7 @@ import { SNOW_THEME_NAMES } from "../engine/themes";
 /** Turns `data-*` attributes on the <script> tag into <LetItSnow> props. Unknown or invalid ones are ignored. */
 
 const NUMBERS = ["count", "maxCount", "wind", "maxPileHeight", "maxGroundHeight", "stickiness", "pointerRadius", "sweepRadius", "zIndex"] as const;
-const BOOLEANS = ["ground", "interactive", "lights", "countdown", "icicles", "snowman", "fullScreen", "respectReducedMotion"] as const;
+const BOOLEANS = ["ground", "interactive", "lights", "countdown", "icicles", "snowman", "digger", "fullScreen", "respectReducedMotion"] as const;
 const RANGES = ["radius", "speed"] as const;
 const SEASONS: readonly Season[] = ["always", "december", "winter", "new-year"];
 

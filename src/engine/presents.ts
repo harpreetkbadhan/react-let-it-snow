@@ -38,7 +38,11 @@ export function createPresent(x: number, y: number, rng: Rng = Math.random): Pre
 
 /** Advance by dt seconds. `surfaceAt(x)` is the y of whatever the present lands on. */
 export function stepPresent(p: Present, dt: number, surfaceAt: (x: number) => number): Present {
-  if (p.landed) return { ...p, age: p.age + dt };
+  if (p.landed) {
+    // Follow the snow down when it is dug or swept away underneath; new snow doesn't lift it.
+    const rest = surfaceAt(p.x) - p.size / 2;
+    return { ...p, y: Math.max(p.y, rest), age: p.age + dt };
+  }
   const vy = Math.min(p.vy + GRAVITY * dt, TERMINAL_SPEED);
   const vx = p.vx * Math.exp(-DRAG * dt);
   const x = p.x + vx * dt;
